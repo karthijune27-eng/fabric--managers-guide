@@ -1,1 +1,0 @@
-Tiruppur industry directory 
