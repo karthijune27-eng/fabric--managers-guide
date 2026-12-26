@@ -173,6 +173,127 @@
       </div>
     </section>
 
+<!-- ===== Daily Updates: insert this whole block after the hero </section> ===== -->
+<section id="daily-updates" class="rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/90 shadow-xl shadow-slate-900/5 dark:shadow-blue-950/30 p-5 sm:p-8 space-y-5 scroll-mt-20">
+  <div class="flex flex-wrap items-end justify-between gap-2">
+    <div>
+      <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">இன்றைய அப்டேட்</h2>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">பருத்தி தொழில் செய்திகள் மற்றும் நூல் விலை நிலவரம்</p>
+    </div>
+    <p id="daily-updates-date" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300"></p>
+  </div>
+
+  <div id="daily-updates-body" class="space-y-6">
+    <p class="text-sm text-slate-500 dark:text-slate-400">அப்டேட் ஏற்றப்படுகிறது…</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  var bodyEl = document.getElementById('daily-updates-body');
+  var dateEl = document.getElementById('daily-updates-date');
+  if (!bodyEl) return;
+
+  function esc(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeUrl(value) {
+    try {
+      var url = new URL(String(value || ''));
+      return (url.protocol === 'https:' || url.protocol === 'http:') ? url.href : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function money(value) {
+    var n = Number(value);
+    return isFinite(n) ? '₹' + n.toLocaleString('en-IN') : esc(value);
+  }
+
+  function sourceLink(name, url) {
+    var href = safeUrl(url);
+    if (!href) return esc(name);
+    return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" ' +
+      'class="font-semibold text-blue-600 dark:text-cyan-400 hover:underline">' + esc(name) + '</a>';
+  }
+
+  function render(data) {
+    if (dateEl) dateEl.textContent = data && data.date ? data.date : '';
+
+    var html = '';
+    var yarn = (data && data.yarn_rates) || {};
+    var rows = Array.isArray(yarn.rows) ? yarn.rows : [];
+
+    if (rows.length) {
+      html += '<div class="space-y-3">';
+      html += '<div class="flex flex-wrap items-center justify-between gap-2">' +
+        '<h3 class="text-base sm:text-lg font-bold">நூல் விலை நிலவரம்</h3>' +
+        '<span class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">' +
+        esc(yarn.as_of || '') + ' நிலவரம் · ' + sourceLink(yarn.source_name || '', yarn.source_url) +
+        '</span></div>';
+      html += '<div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-800">' +
+        '<table class="w-full min-w-[340px] text-sm">' +
+        '<thead><tr class="bg-slate-100 dark:bg-slate-950/70 text-left">' +
+        '<th class="px-3 sm:px-4 py-2.5 font-bold">கவுண்ட்</th>' +
+        '<th class="px-3 sm:px-4 py-2.5 font-bold">கோம்ப்ட் (' + esc(yarn.unit || '₹/kg') + ')</th>' +
+        '<th class="px-3 sm:px-4 py-2.5 font-bold">செமி-கோம்ப்ட் (' + esc(yarn.unit || '₹/kg') + ')</th>' +
+        '</tr></thead><tbody>';
+      rows.forEach(function (row, i) {
+        html += '<tr class="' + (i % 2 ? 'bg-slate-50 dark:bg-slate-950/40' : '') +
+          ' border-t border-slate-200/70 dark:border-slate-800/70">' +
+          '<td class="px-3 sm:px-4 py-2.5 font-semibold">' + esc(row.count) + '</td>' +
+          '<td class="px-3 sm:px-4 py-2.5">' + money(row.combed) + '</td>' +
+          '<td class="px-3 sm:px-4 py-2.5">' + money(row.semi_combed) + '</td></tr>';
+      });
+      html += '</tbody></table></div>';
+      if (yarn.note_ta) {
+        html += '<p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">' + esc(yarn.note_ta) + '</p>';
+      }
+      html += '</div>';
+    }
+
+    var news = (data && Array.isArray(data.news)) ? data.news : [];
+    if (news.length) {
+      html += '<div class="space-y-3"><h3 class="text-base sm:text-lg font-bold">பருத்தி தொழில் செய்திகள்</h3>' +
+        '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">';
+      news.forEach(function (item) {
+        html += '<article class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-4 space-y-2">' +
+          '<p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">' + esc(item.date) + '</p>' +
+          '<h4 class="font-bold leading-snug">' + esc(item.headline_ta) + '</h4>' +
+          '<p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">' + esc(item.summary_ta) + '</p>' +
+          '<p class="text-xs text-slate-500 dark:text-slate-400">ஆதாரம்: ' +
+          sourceLink(item.source_name || '', item.source_url) + '</p></article>';
+      });
+      html += '</div></div>';
+    }
+
+    bodyEl.innerHTML = html ||
+      '<p class="text-sm text-slate-500 dark:text-slate-400">இன்றைக்கு அப்டேட் எதுவும் இல்லை.</p>';
+  }
+
+  fetch('updates.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(render)
+    .catch(function () {
+      if (dateEl) dateEl.textContent = '';
+      bodyEl.innerHTML =
+        '<p class="text-sm text-slate-500 dark:text-slate-400">' +
+        'இன்றைய அப்டேட்டை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.</p>';
+    });
+})();
+</script>
+<!-- ===== /Daily Updates ===== -->
+
     <!-- Section-Wise Browser -->
     <section id="sections" class="space-y-5 scroll-mt-20">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
