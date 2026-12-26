@@ -86,16 +86,24 @@
     }
     .fade-up { animation: fadeUp 0.25s ease forwards; }
 
+
     .brand-3d {
-      background: linear-gradient(100deg,#1d4ed8 0%,#2563eb 22%,#06b6d4 42%,#a5f3fc 50%,#06b6d4 58%,#4f46e5 78%,#1d4ed8 100%);
+      position: relative; display: inline-block;
+      background: linear-gradient(100deg,#1e40af 0%,#2563eb 25%,#0891b2 45%,#67e8f9 52%,#0891b2 60%,#4f46e5 80%,#1e40af 100%);
       background-size: 220% 100%;
       -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent; color: transparent;
-      filter: drop-shadow(0 1px 0 rgba(30,64,175,.55)) drop-shadow(0 2px 1px rgba(2,6,23,.35)) drop-shadow(0 4px 6px rgba(37,99,235,.35));
-      animation: brandShine 3.2s linear infinite;
-      letter-spacing: .01em;
+      animation: brandShine 3s linear infinite, brandFloat 3s ease-in-out infinite;
+      letter-spacing: .01em; line-height: 1.15; padding-bottom: 2px;
     }
+    .brand-3d::before, .brand-3d::after {
+      content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%;
+      background: none; -webkit-text-fill-color: currentColor; pointer-events: none;
+    }
+    .brand-3d::before { color: rgba(30,58,138,.85); transform: translate(1.5px,2px); z-index: -1; }
+    .brand-3d::after { color: rgba(2,6,23,.28); transform: translate(3px,4px); z-index: -2; filter: blur(1px); }
     @keyframes brandShine { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+    @keyframes brandFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
     @media (prefers-reduced-motion: reduce) { .brand-3d { animation: none; } }
   </style>
 </head>
@@ -112,7 +120,7 @@
           <i data-lucide="layers" class="w-5 h-5 text-white"></i>
         </div>
         <div class="min-w-0">
-          <div class="brand-3d font-display text-base sm:text-xl font-extrabold truncate">Fabric Manager's Guide</div>
+          <div class="brand-3d font-display text-lg sm:text-2xl font-extrabold truncate" data-text="Fabric Manager's Guide">Fabric Manager's Guide</div>
           <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1 truncate">
             <i data-lucide="shield-check" class="w-3 h-3"></i> Protected Directory
           </div>
