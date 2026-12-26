@@ -20,10 +20,10 @@
   "yarn_rates": {
     "as_of": "2026-12",
     "reported_on": "2026-12-26",
-    "source_name": "SSM Group",
+    "source_name": "",
     "source_url": "",
     "unit": "₹/kg (GST உட்பட)",
-    "note_ta": "SSM Group (Sri Shanmugavel Mills, Sri Lalithambigai Textiles, Vedha Spinning Mills) — டிசம்பர் 2026 விலை பட்டியல். எல்லா விலைகளும் ஒரு கிலோவுக்கு, GST உட்பட (including GST). BCI Cotton Yarn கிலோவுக்கு ₹5 extra, COMPACT Yarn கிலோவுக்கு ₹5 extra. Organic GOTS/OCS கிடைக்கும். தொடர்பு: 9442630086.",
+    "note_ta": "குறிப்பு: எல்லா விலைகளும் ஒரு கிலோவுக்கு, GST உட்பட (including GST).",
     "rows": [
       {
         "count": "10s",
