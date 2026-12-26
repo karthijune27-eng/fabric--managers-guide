@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" />
-  <title>Fabric Manager's Guide — Protected Section-Wise Textile Directory</title>
+  <title>Fabric Manager's Guide — Tirupur Textile Directory</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -87,24 +87,6 @@
     .fade-up { animation: fadeUp 0.25s ease forwards; }
 
 
-    .brand-3d {
-      position: relative; display: inline-block;
-      background: linear-gradient(100deg,#1e40af 0%,#2563eb 25%,#0891b2 45%,#67e8f9 52%,#0891b2 60%,#4f46e5 80%,#1e40af 100%);
-      background-size: 220% 100%;
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent; color: transparent;
-      animation: brandShine 3s linear infinite, brandFloat 3s ease-in-out infinite;
-      letter-spacing: .01em; line-height: 1.15; padding-bottom: 2px;
-    }
-    .brand-3d::before, .brand-3d::after {
-      content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%;
-      background: none; -webkit-text-fill-color: currentColor; pointer-events: none;
-    }
-    .brand-3d::before { color: rgba(30,58,138,.85); transform: translate(1.5px,2px); z-index: -1; }
-    .brand-3d::after { color: rgba(2,6,23,.28); transform: translate(3px,4px); z-index: -2; filter: blur(1px); }
-    @keyframes brandShine { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
-    @keyframes brandFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
-    @media (prefers-reduced-motion: reduce) { .brand-3d { animation: none; } }
   
     /* Tirupur Essentials */
     .essentials-btn { animation: essGlow 2.6s ease-in-out infinite; }
@@ -134,6 +116,26 @@
     .career-btn::after { animation-delay:1.6s; }
     @keyframes pillShine { 0%{left:-80%} 45%,100%{left:130%} }
     @media (prefers-reduced-motion: reduce) { .highlight-strip,.highlight-track,.new-badge,.essentials-btn::after,.career-btn::after { animation:none; } }
+
+    /* Premium polish (2026-12-26): clean professional look */
+    .brand-title { font-weight:800; letter-spacing:-.02em; color:#0f172a; }
+    .dark .brand-title { color:#f8fafc; }
+    .brand-accent { background:linear-gradient(90deg,#2563eb,#0891b2); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
+    body { background:linear-gradient(180deg,#f8fafc 0%,#eef2f7 100%); }
+    .dark body, html.dark body { background:linear-gradient(180deg,#070b14 0%,#0a1120 100%); }
+    header.glass { box-shadow:0 1px 0 rgba(15,23,42,.04), 0 10px 30px -18px rgba(15,23,42,.25); }
+    .hero-bg { background:radial-gradient(ellipse 70% 60% at 12% 10%, rgba(37,99,235,.10), transparent 60%), radial-gradient(ellipse 60% 55% at 92% 15%, rgba(8,145,178,.10), transparent 55%); }
+    .card-hover { border-radius:18px; }
+    .card-hover:hover { transform:translateY(-2px); box-shadow:0 16px 32px -16px rgba(15,23,42,.22); }
+    h1,h2 { letter-spacing:-.02em; }
+    .highlight-strip { background:linear-gradient(90deg,#0f2a5c,#17407f,#0f2a5c); animation:none; box-shadow:0 8px 22px -12px rgba(15,42,92,.6); }
+    .highlight-track { animation-duration:42s; }
+    .highlight-item { font-weight:650; font-size:12.5px; letter-spacing:.01em; text-shadow:none; }
+    .new-badge { background:#dc2626; box-shadow:none; animation:none; }
+    .essentials-btn,.career-btn { animation:none; box-shadow:0 6px 16px -8px rgba(15,23,42,.35); }
+    .essentials-btn::after,.career-btn::after { display:none; }
+    input,button,a { -webkit-tap-highlight-color:transparent; }
+    ::selection { background:#bfdbfe; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 min-h-screen transition-colors duration-300 protected-zone">
@@ -149,7 +151,7 @@
           <i data-lucide="layers" class="w-5 h-5 text-white"></i>
         </div>
         <div class="min-w-0">
-          <div class="brand-3d font-display text-[17px] leading-tight sm:text-2xl font-extrabold whitespace-nowrap" data-text="Fabric Manager's Guide">Fabric Manager's Guide</div>
+          <div class="brand-title font-display text-[17px] leading-tight sm:text-[22px] whitespace-nowrap">Fabric Manager's <span class="brand-accent">Guide</span></div>
           <div class="text-[9px] sm:text-[11px] font-semibold uppercase tracking-wide sm:tracking-wider text-emerald-600 dark:text-emerald-400 hidden min-[380px]:flex items-center gap-1 truncate">
             <i data-lucide="factory" class="w-3 h-3"></i> Tirupur Textile Directory
           </div>
@@ -239,7 +241,7 @@
         <div class="lg:col-span-7 space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/30">
             <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-            Section-Wise · Copy &amp; Export Protected
+            Tirupur Textile Directory · 1,266+ Verified Vendors
           </div>
           <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12]">
             Find the right mill <span class="bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-400 bg-clip-text text-transparent">section by section</span>.
