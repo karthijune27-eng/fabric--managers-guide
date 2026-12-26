@@ -18,43 +18,118 @@
   ],
   "title_ta": "இன்றைய அப்டேட்",
   "yarn_rates": {
-    "as_of": "2026-12-16",
-    "note_ta": "மில்கள் பொதுவாக மாதத்திற்கு இரண்டு முறை நூல் விலையை நிர்ணயிக்கும். மேலே உள்ளது டிசம்பர் 16 முதல் நடைமுறையில் உள்ள கடைசியாக அறிவிக்கப்பட்ட மில் விலை (கிலோவுக்கு ₹7 உயர்வுக்குப் பிறகு). டிசம்பர் 22 அன்று திருப்பூர் சந்தையில் நூல் விலை மீண்டும் உயர்ந்ததாக வர்த்தக அறிக்கைகள் கூறுகின்றன; மில்கள் பொங்கல் வரை booking நிரம்பியுள்ளதாகவும் தெரிவிக்கப்படுகிறது. எனவே spot விலை இந்த அட்டவணையை விட அதிகமாக இருக்கலாம் — வாங்கும் முன் மில்லில் உறுதி செய்யவும்.",
-    "reported_on": "2026-12-17",
+    "as_of": "2026-12",
+    "reported_on": "2026-12-26",
+    "source_name": "SSM Group",
+    "source_url": "",
+    "unit": "₹/kg (GST உட்பட)",
+    "note_ta": "SSM Group (Sri Shanmugavel Mills, Sri Lalithambigai Textiles, Vedha Spinning Mills) — டிசம்பர் 2026 விலை பட்டியல். எல்லா விலைகளும் ஒரு கிலோவுக்கு, GST உட்பட (including GST). BCI Cotton Yarn கிலோவுக்கு ₹5 extra, COMPACT Yarn கிலோவுக்கு ₹5 extra. Organic GOTS/OCS கிடைக்கும். தொடர்பு: 9442630086.",
     "rows": [
       {
-        "combed": 312,
+        "count": "10s",
+        "vl": 316,
+        "rl": null,
+        "gl": null,
+        "slub": null
+      },
+      {
+        "count": "16s",
+        "vl": 316,
+        "rl": null,
+        "gl": 305,
+        "slub": null
+      },
+      {
+        "count": "18s",
+        "vl": 318,
+        "rl": null,
+        "gl": 307,
+        "slub": null
+      },
+      {
         "count": "20s",
-        "semi_combed": 302
+        "vl": 320,
+        "rl": 327,
+        "gl": 309,
+        "slub": 345
       },
       {
-        "combed": 317,
+        "count": "22s",
+        "vl": 327,
+        "rl": null,
+        "gl": null,
+        "slub": null
+      },
+      {
         "count": "25s",
-        "semi_combed": 307
+        "vl": 329,
+        "rl": 336,
+        "gl": 318,
+        "slub": 354
       },
       {
-        "combed": 322,
+        "count": "26s",
+        "vl": 332,
+        "rl": 339,
+        "gl": null,
+        "slub": null
+      },
+      {
+        "count": "28s",
+        "vl": 340,
+        "rl": 347,
+        "gl": null,
+        "slub": null
+      },
+      {
         "count": "30s",
-        "semi_combed": 312
+        "vl": 341,
+        "rl": 348,
+        "gl": 330,
+        "slub": 366
       },
       {
-        "combed": 334,
+        "count": "32s",
+        "vl": 352,
+        "rl": 359,
+        "gl": null,
+        "slub": null
+      },
+      {
         "count": "34s",
-        "semi_combed": 324
+        "vl": 353,
+        "rl": 360,
+        "gl": 342,
+        "slub": 378
       },
       {
-        "combed": 341,
         "count": "36s",
-        "semi_combed": 331
+        "vl": 355,
+        "rl": 362,
+        "gl": null,
+        "slub": null
       },
       {
-        "combed": 348,
         "count": "40s",
-        "semi_combed": 338
+        "vl": 369,
+        "rl": 376,
+        "gl": 358,
+        "slub": 394
+      },
+      {
+        "count": "44s",
+        "vl": 397,
+        "rl": null,
+        "gl": null,
+        "slub": null
+      },
+      {
+        "count": "50s",
+        "vl": null,
+        "rl": 426,
+        "gl": null,
+        "slub": null
       }
-    ],
-    "source_name": "Kumudam Biz News",
-    "source_url": "https://kumudambiznews.com/news/world/rising-yarn-prices-add-to-knitwear-industry-woes",
-    "unit": "₹/kg"
+    ]
   }
 }
