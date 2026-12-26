@@ -113,7 +113,12 @@
       50% { box-shadow: 0 0 0 6px rgba(245,158,11,0), 0 4px 18px rgba(245,158,11,.45); }
     }
     .ess-chip.ess-active { background: linear-gradient(90deg,#d97706,#f59e0b); color: #fff; border-color: transparent; }
-    @media (prefers-reduced-motion: reduce) { .essentials-btn { animation: none; } }
+    .career-btn { animation: careerGlow 2.6s ease-in-out infinite; }
+    @keyframes careerGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,.45), 0 4px 14px rgba(16,185,129,.25); }
+      50% { box-shadow: 0 0 0 6px rgba(16,185,129,0), 0 4px 18px rgba(16,185,129,.45); }
+    }
+    @media (prefers-reduced-motion: reduce) { .essentials-btn, .career-btn { animation: none; } }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 min-h-screen transition-colors duration-300 protected-zone">
@@ -156,13 +161,18 @@
   <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 pb-20 space-y-8 relative z-10">
 
 
-    <!-- Tirupur Essentials entry (not a vendor section) -->
-    <div class="mt-3 -mb-4 flex justify-end">
+    <!-- Tirupur Essentials + Career entries (not vendor sections) -->
+    <div class="mt-3 -mb-4 flex flex-wrap justify-end gap-2">
       <button id="btn-essentials" type="button" aria-haspopup="dialog"
         class="essentials-btn inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-amber-950 px-3.5 py-1.5 text-xs sm:text-[13px] font-extrabold border border-amber-300 transition active:scale-95">
         <i data-lucide="landmark" class="w-4 h-4"></i>
         <span>Tirupur Essentials</span>
         <span class="font-bold opacity-80">· முக்கிய எண்கள்</span>
+      </button>
+      <button id="btn-career" type="button" aria-haspopup="dialog"
+        class="career-btn inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white px-3.5 py-1.5 text-xs sm:text-[13px] font-extrabold border border-emerald-400 transition active:scale-95">
+        <span>💼 Career</span>
+        <span class="font-bold opacity-90">· வேலைவாய்ப்பு</span>
       </button>
     </div>
 
@@ -972,7 +982,7 @@
       document.querySelectorAll('[data-ess-cat]').forEach(b => b.onclick = () => { essState.cat = b.getAttribute('data-ess-cat'); renderEssChips(); renderEssentials(); });
       if (window.lucide) lucide.createIcons();
     }
-    // Career (inside Essentials panel, jobs.json daily-updated)
+    // Career (own panel, jobs.json daily-updated)
     const JOB_CATS = [
       { key: 'All', ta: 'எல்லாம்', icon: 'briefcase' },
       { key: 'Knitting', ta: 'Knitting', icon: 'factory' },
@@ -1041,16 +1051,16 @@
           document.getElementById('career-count').textContent = '';
         });
     }
-    function setEssTab(tab) {
-      const career = tab === 'career';
-      document.getElementById('ess-numbers-view').classList.toggle('hidden', career);
-      document.getElementById('career-view').classList.toggle('hidden', !career);
-      const base = 'rounded-2xl px-3 py-3 text-sm sm:text-base font-extrabold shadow transition active:scale-95 ';
-      document.getElementById('ess-tab-numbers').className = base + (career ? 'bg-white dark:bg-slate-900 border-2 border-amber-500 text-amber-700 dark:text-amber-400' : 'bg-amber-500 text-white shadow-amber-500/30');
-      document.getElementById('ess-tab-career').className = base + (career ? 'bg-emerald-600 text-white shadow-emerald-600/30' : 'bg-white dark:bg-slate-900 border-2 border-emerald-500 text-emerald-700 dark:text-emerald-400');
-      document.getElementById('essentials-panel').scrollTop = 0;
-      if (career && !careerState.loaded) loadJobs();
+    function openCareer() {
+      document.getElementById('career-panel').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('career-panel').scrollTop = 0;
+      if (!careerState.loaded) loadJobs();
       if (window.lucide) lucide.createIcons();
+    }
+    function closeCareer() {
+      document.getElementById('career-panel').classList.add('hidden');
+      document.body.style.overflow = '';
     }
     function openEssentials() {
       document.getElementById('essentials-panel').classList.remove('hidden');
@@ -1063,13 +1073,15 @@
       document.body.style.overflow = '';
     }
     document.getElementById('btn-essentials').onclick = openEssentials;
-    document.getElementById('ess-tab-numbers').onclick = () => setEssTab('numbers');
-    document.getElementById('ess-tab-career').onclick = () => setEssTab('career');
+    document.getElementById('btn-career').onclick = openCareer;
+    document.getElementById('btn-career-back').onclick = closeCareer;
     document.getElementById('career-search').addEventListener('input', e => { careerState.q = e.target.value; renderJobs(); });
     document.getElementById('btn-essentials-back').onclick = closeEssentials;
     document.getElementById('ess-search').addEventListener('input', e => { essState.q = e.target.value; renderEssentials(); });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && !document.getElementById('essentials-panel').classList.contains('hidden')) closeEssentials();
+      if (e.key !== 'Escape') return;
+      if (!document.getElementById('career-panel').classList.contains('hidden')) closeCareer();
+      else if (!document.getElementById('essentials-panel').classList.contains('hidden')) closeEssentials();
     });
 
     // Init
@@ -1087,7 +1099,7 @@
         </button>
         <div class="min-w-0">
           <h2 id="essentials-title" class="font-display text-lg sm:text-2xl font-extrabold leading-tight truncate">🏛 Tirupur Essentials</h2>
-          <p class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400">திருப்பூர் முக்கிய எண்கள் + Career வேலைவாய்ப்பு</p>
+          <p class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400">திருப்பூர் முக்கிய எண்கள்</p>
         </div>
       </div>
 
@@ -1110,11 +1122,6 @@
         </a>
       </div>
 
-      <div class="grid grid-cols-2 gap-2 mt-4" role="tablist" aria-label="Essentials / Career">
-        <button id="ess-tab-numbers" type="button" role="tab" class="rounded-2xl px-3 py-3 text-sm sm:text-base font-extrabold shadow transition active:scale-95 bg-amber-500 text-white shadow-amber-500/30">🏛 முக்கிய எண்கள்</button>
-        <button id="ess-tab-career" type="button" role="tab" class="rounded-2xl px-3 py-3 text-sm sm:text-base font-extrabold shadow transition active:scale-95 bg-white dark:bg-slate-900 border-2 border-emerald-500 text-emerald-700 dark:text-emerald-400">💼 Career · வேலைவாய்ப்பு</button>
-      </div>
-
       <div id="ess-numbers-view">
       <div class="relative flex items-center rounded-2xl bg-white dark:bg-slate-950/90 border-2 border-slate-200 dark:border-slate-700 focus-within:border-amber-500 shadow mt-4 transition">
         <i data-lucide="search" class="w-5 h-5 text-slate-400 ml-4 shrink-0"></i>
@@ -1133,7 +1140,22 @@
       </p>
       </div>
 
-      <div id="career-view" class="hidden">
+    </div>
+  </div>
+
+  <!-- Career panel (வேலைவாய்ப்பு, separate from Essentials) -->
+  <div id="career-panel" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-50 dark:bg-[#070b14]" role="dialog" aria-modal="true" aria-labelledby="career-title">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
+      <div class="sticky top-0 z-10 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 bg-slate-50/95 dark:bg-[#070b14]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+        <button id="btn-career-back" type="button" class="inline-flex items-center gap-1 rounded-xl px-3 py-2 text-sm font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition active:scale-95">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> திரும்ப
+        </button>
+        <div class="min-w-0">
+          <h2 id="career-title" class="font-display text-lg sm:text-2xl font-extrabold leading-tight truncate">💼 Career · வேலைவாய்ப்பு</h2>
+          <p class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400">திருப்பூர் job openings · தினமும் update</p>
+        </div>
+      </div>
+      <div id="career-view">
         <div class="relative flex items-center rounded-2xl bg-white dark:bg-slate-950/90 border-2 border-slate-200 dark:border-slate-700 focus-within:border-emerald-500 shadow mt-4 transition">
           <i data-lucide="search" class="w-5 h-5 text-slate-400 ml-4 shrink-0"></i>
           <input id="career-search" type="text" autocomplete="off" placeholder="வேலை தேடுங்க — knitting, dyeing, tailor, quality…" class="w-full bg-transparent px-3 py-3.5 text-base outline-none placeholder:text-slate-400 select-text" />
