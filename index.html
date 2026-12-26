@@ -892,7 +892,26 @@
       { key: 'Electricity', ta: 'மின்சாரம்', icon: 'zap' },
       { key: 'Transport', ta: 'போக்குவரத்து', icon: 'bus' },
     ];
-    const essState = { cat: 'All', q: '' };
+    const ESS_CONS = [
+      { key: 'All', ta: 'எல்லாம்', en: 'All' },
+      { key: 'Avinashi', ta: 'அவிநாசி', en: 'Avinashi' },
+      { key: 'Tiruppur North', ta: 'திருப்பூர் வடக்கு', en: 'Tiruppur North' },
+      { key: 'Tiruppur South', ta: 'திருப்பூர் தெற்கு', en: 'Tiruppur South' },
+      { key: 'Palladam', ta: 'பல்லடம்', en: 'Palladam' },
+      { key: 'Kangayam', ta: 'காங்கேயம்', en: 'Kangayam' },
+      { key: 'Dharapuram', ta: 'தாராபுரம்', en: 'Dharapuram' },
+      { key: 'Madathukulam', ta: 'மடத்துக்குளம்', en: 'Madathukulam' },
+      { key: 'Udumalaipettai', ta: 'உடுமலைப்பேட்டை', en: 'Udumalaipettai' },
+      { key: 'District', ta: 'மாவட்டம் முழுவதும்', en: 'District-wide' },
+    ];
+    function essConsKey(e) {
+      const c = String(e.constituency || '').trim();
+      if (c === 'Avinashi' || c === 'Avanashi') return 'Avinashi';
+      if (c === 'Udumalaipettai' || c === 'Udumalpet') return 'Udumalaipettai';
+      if (ESS_CONS.some(x => x.key === c)) return c;
+      return 'District';
+    }
+    const essState = { cat: 'All', cons: 'All', q: '' };
     function essTel(p) {
       const raw = String(p || '').trim();
       const digits = raw.replace(/\D/g, '');
@@ -901,17 +920,19 @@
     function renderEssentials() {
       const order = {}; ESS_CATS.forEach((c, i) => order[c.key] = i);
       const q = essState.q.trim().toLowerCase();
+      const consTa = {}; ESS_CONS.forEach(c => consTa[c.key] = c.ta);
       const list = ESSENTIALS
         .filter(e => essState.cat === 'All' || e.category === essState.cat)
-        .filter(e => !q || [e.name_en, e.name_ta, e.category, e.area, e.constituency, e.address, e.phone].join(' ').toLowerCase().includes(q))
+        .filter(e => essState.cons === 'All' || essConsKey(e) === essState.cons)
+        .filter(e => !q || [e.name_en, e.name_ta, e.category, e.area, e.constituency, consTa[essConsKey(e)], e.address, e.phone].join(' ').toLowerCase().includes(q))
         .sort((a, b) => (order[a.category] - order[b.category]) || a.name_en.localeCompare(b.name_en));
       const catTa = {}; ESS_CATS.forEach(c => catTa[c.key] = c.ta);
       const catIcon = {}; ESS_CATS.forEach(c => catIcon[c.key] = c.icon);
       document.getElementById('ess-count').textContent = list.length + ' எண்கள்';
       document.getElementById('ess-empty').classList.toggle('hidden', list.length > 0);
-      document.getElementById('ess-grid').innerHTML = list.map(e => {
+      const essCard = e => {
         const tel = essTel(e.phone);
-        const place = [e.constituency, e.area].filter(Boolean).join(' · ');
+        const place = [consTa[essConsKey(e)], e.area].filter(Boolean).join(' · ');
         const src = /^https:\/\//.test(e.source_url || '')
           ? '<a href="' + escapeHtml(e.source_url) + '" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold text-slate-400 hover:text-blue-500 underline">source</a>' : '';
         return '<div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-4 flex flex-col gap-1.5">'
@@ -923,8 +944,25 @@
           + '<div class="mt-auto pt-2 flex items-center justify-between gap-2"><span class="font-extrabold text-[15px] tracking-wide">' + escapeHtml(e.phone) + '</span>'
           + '<a href="tel:' + escapeHtml(tel) + '" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-4 py-2.5 shadow shadow-emerald-600/25 active:scale-95 transition"><i data-lucide="phone" class="w-3.5 h-3.5"></i>Call</a></div>'
           + '</div>';
+      };
+      document.getElementById('ess-grid').innerHTML = ESS_CONS.filter(c => c.key !== 'All').map(c => {
+        const items = list.filter(e => essConsKey(e) === c.key);
+        if (!items.length) return '';
+        return '<div class="mt-6">'
+          + '<h3 class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 border-b-2 border-amber-400/70 pb-1.5">'
+          + '<span class="font-display text-base sm:text-lg font-extrabold">' + escapeHtml(c.ta) + '</span>'
+          + '<span class="text-xs font-bold text-slate-500 dark:text-slate-400">' + escapeHtml(c.en) + ' தொகுதி</span>'
+          + '<span class="ml-auto text-[11px] font-extrabold text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 rounded-full px-2 py-0.5">' + items.length + ' எண்கள்</span></h3>'
+          + '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">' + items.map(essCard).join('') + '</div></div>';
       }).join('');
       if (window.lucide) lucide.createIcons();
+    }
+    function renderEssConsChips() {
+      document.getElementById('ess-cons-chips').innerHTML = ESS_CONS.map(c => {
+        const n = c.key === 'All' ? ESSENTIALS.length : ESSENTIALS.filter(e => essConsKey(e) === c.key).length;
+        return '<button type="button" data-ess-cons="' + escapeHtml(c.key) + '" class="ess-chip' + (essState.cons === c.key ? ' ess-active' : '') + ' inline-flex items-center gap-1.5 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-bold hover:border-amber-400 transition active:scale-95">' + escapeHtml(c.ta) + ' <span class="opacity-70">' + n + '</span></button>';
+      }).join('');
+      document.querySelectorAll('[data-ess-cons]').forEach(b => b.onclick = () => { essState.cons = b.getAttribute('data-ess-cons'); renderEssConsChips(); renderEssentials(); });
     }
     function renderEssChips() {
       document.getElementById('ess-chips').innerHTML = ESS_CATS.map(c => {
@@ -938,7 +976,7 @@
       document.getElementById('essentials-panel').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
       document.getElementById('essentials-panel').scrollTop = 0;
-      renderEssChips(); renderEssentials();
+      renderEssConsChips(); renderEssChips(); renderEssentials();
     }
     function closeEssentials() {
       document.getElementById('essentials-panel').classList.add('hidden');
@@ -994,9 +1032,11 @@
         <input id="ess-search" type="text" autocomplete="off" placeholder="தேடுங்க — police, அவிநாசி, fire, RTO…" class="w-full bg-transparent px-3 py-3.5 text-base outline-none placeholder:text-slate-400 select-text" />
       </div>
 
+      <p class="text-[11px] font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400 mt-5">MLA தொகுதி வாரியாக</p>
+      <div id="ess-cons-chips" class="flex flex-wrap gap-2 mt-2"></div>
       <div id="ess-chips" class="flex flex-wrap gap-2 mt-4"></div>
       <p id="ess-count" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-3"></p>
-      <div id="ess-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-2"></div>
+      <div id="ess-grid"></div>
       <p id="ess-empty" class="hidden text-center text-sm font-semibold text-slate-500 dark:text-slate-400 py-10">எதுவும் கிடைக்கல — வேற வார்த்தைல தேடிப் பாருங்க.</p>
 
       <p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 mt-8 border-t border-slate-200 dark:border-slate-800 pt-4">
