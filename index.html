@@ -167,6 +167,7 @@
         <button id="btn-open-add" title="Add Unit" aria-label="Add Unit" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg shadow-blue-600/25 transition">
           <i data-lucide="plus" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i> <span class="hidden sm:inline">Add Unit</span>
         </button>
+        <button id="btn-lang-toggle" type="button" aria-label="Language / மொழி" class="h-9 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 flex items-center gap-1 text-[11px] font-extrabold hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span data-lang-label="ta">தமிழ்</span><span class="opacity-40">|</span><span data-lang-label="en" class="opacity-50">EN</span></button>
         <button id="btn-theme-toggle" aria-label="Toggle theme" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 transition">
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
           <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
@@ -706,6 +707,13 @@
       return arr;
     }
 
+    function cleanNotes(t) {
+      return String(t || '')
+        .replace(/\bSource\s*:[^.;|]*/gi, '')
+        .replace(/\bvia\s+(JustDial|IndiaMART|TradeIndia|magicpin|jobwork\.net|Google[^.;|]*)/gi, '')
+        .replace(/\b(JustDial|IndiaMART|TradeIndia|magicpin|jobwork\.net|tiruppurinfo\.in)\b/gi, '')
+        .replace(/\s{2,}/g, ' ').replace(/^[\s\-–·|.,;]+|[\s\-–·|.,;]+$/g, '').trim();
+    }
     function vendorCard(it) {
       const meta = CAT_META[it.category] || { color: '#64748b', badge: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' };
       const direct = hasDirectPhone(it.phone);
@@ -718,7 +726,7 @@
              <a href="tel:${escapeHtml(tel)}" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white transition"><i data-lucide="phone" class="w-4 h-4"></i> Call</a>
              ${waNum.length >= 10 ? `<a href="https://wa.me/${escapeHtml(waNum)}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-bold bg-green-600 hover:bg-green-500 active:bg-green-700 text-white transition"><i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp</a>` : ''}
            </div>`
-        : `<div class="text-xs italic text-slate-400 dark:text-slate-500 py-1">${escapeHtml(it.phone || 'Phone not listed / எண் இல்லை')}</div>`;
+        : `<div class="text-xs italic text-slate-400 dark:text-slate-500 py-1">Phone not listed / எண் இல்லை</div>`;
       return `<article data-id="${escapeHtml(it.id)}" class="vendor-row card-hover cursor-pointer rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col">
         <div class="h-1.5 w-full shrink-0" style="background:${escapeHtml(meta.color)}"></div>
         <div class="p-4 flex-1 flex flex-col gap-2.5">
@@ -728,7 +736,7 @@
           </div>
           <h3 class="font-display text-[15px] font-extrabold leading-snug text-slate-900 dark:text-white break-words">${escapeHtml(it.name)}</h3>
           ${it.address ? `<p class="flex items-start gap-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300"><i data-lucide="map-pin" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-blue-500"></i><span class="break-words">${escapeHtml(it.address)}</span></p>` : ''}
-          ${it.notes ? `<p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400 line-clamp-2">${escapeHtml(it.notes)}</p>` : ''}
+          ${cleanNotes(it.notes) ? `<p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400 line-clamp-2">${escapeHtml(cleanNotes(it.notes))}</p>` : ''}
           <div class="mt-auto pt-2.5 border-t border-slate-100 dark:border-slate-800 space-y-2">
             ${direct ? `<div class="flex items-center gap-1.5 text-sm font-bold text-emerald-700 dark:text-emerald-400 break-all"><i data-lucide="phone" class="w-4 h-4 shrink-0"></i>${escapeHtml(it.phone)}</div>` : ''}
             ${actions}
@@ -829,8 +837,8 @@
       catEl.textContent = it.category;
       document.getElementById('detail-name').textContent = it.name;
       document.getElementById('detail-address').textContent = it.address || 'Verified location';
-      document.getElementById('detail-phone').textContent = it.phone || 'Not listed';
-      document.getElementById('detail-notes').textContent = it.notes || '—';
+      document.getElementById('detail-phone').textContent = hasDirectPhone(it.phone) ? it.phone : 'Not listed';
+      document.getElementById('detail-notes').textContent = cleanNotes(it.notes) || '—';
 
       const emailRow = document.getElementById('detail-email-row');
       if (it.email) { emailRow.classList.remove('hidden'); document.getElementById('detail-email').textContent = it.email; }
@@ -1217,5 +1225,70 @@
       </div>
     </div>
   </div>
+
+<script>
+(function () {
+  var MAP = {
+    '· முக்கிய எண்கள்': '· Important Numbers',
+    '· வேலைவாய்ப்பு': '· Jobs',
+    'இன்றைய அப்டேட்': "Today's Update",
+    'பருத்தி தொழில் செய்திகள் மற்றும் நூல் விலை நிலவரம் (GST உட்பட)': 'Cotton industry news and yarn prices (incl. GST)',
+    'அப்டேட் ஏற்றப்படுகிறது…': 'Loading update…',
+    'நூல் விலை நிலவரம் (GST உட்பட)': 'Yarn Prices (incl. GST)',
+    'கவுண்ட்': 'Count',
+    'திரும்ப': 'Back',
+    'திருப்பூர் முக்கிய எண்கள்': 'Tirupur Important Numbers',
+    'அவசரம்': 'Emergency',
+    'தீயணைப்பு': 'Fire',
+    'ஆம்புலன்ஸ்': 'Ambulance',
+    'மாவட்ட அவசரம்': 'District Emergency',
+    'MLA தொகுதி வாரியாக': 'By MLA Constituency',
+    'எதுவும் கிடைக்கல — வேற வார்த்தைல தேடிப் பாருங்க.': 'Nothing found — try another search word.',
+    '💼 Career · வேலைவாய்ப்பு': '💼 Career · Jobs',
+    'திருப்பூர் job openings · தினமும் update': 'Tirupur job openings · updated daily',
+    'இந்த தேடலுக்கு வேலை எதுவும் கிடைக்கல — வேற வார்த்தைல தேடிப் பாருங்க.': 'No jobs for this search — try another word.',
+    'Browse by Section': 'Browse by Section',
+    'Vendor தேடுங்க — பேர், இடம், phone, 28GG…': 'Search vendors — name, place, phone, 28GG…'
+  };
+  var lang = 'ta';
+  try { lang = localStorage.getItem('fmg_lang') || 'ta'; } catch (e) {}
+  function apply() {
+    document.querySelectorAll('[data-lang-label]').forEach(function (el) {
+      el.classList.toggle('opacity-50', el.getAttribute('data-lang-label') !== lang);
+    });
+    document.documentElement.lang = lang === 'en' ? 'en' : 'ta';
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (n) {
+      if (n.parentElement && /SCRIPT|STYLE/.test(n.parentElement.tagName)) return;
+      if (n._orig === undefined) n._orig = n.nodeValue;
+      var key = n._orig.trim();
+      if (lang === 'en' && MAP[key]) n.nodeValue = n._orig.replace(key, MAP[key]);
+      else n.nodeValue = n._orig;
+    });
+    document.querySelectorAll('[placeholder]').forEach(function (el) {
+      if (el._origPh === undefined) el._origPh = el.getAttribute('placeholder');
+      el.setAttribute('placeholder', lang === 'en' && MAP[el._origPh] ? MAP[el._origPh] : el._origPh);
+    });
+    var track = document.getElementById('highlight-track');
+    if (track && lang === 'en') {
+      track.innerHTML = track.innerHTML
+        .replace('இன்றைய நூல் விலை', "Today's yarn price").replace('(GST உட்பட)', '(incl. GST)')
+        .replace('புது வேலைவாய்ப்புகள்', 'New job openings').replace('Career tab-ல பாருங்க', 'see the Career tab')
+        .replace('Police, Fire, Hospital முக்கிய எண்கள் ஒரே இடத்தில்', 'Police, Fire, Hospital numbers in one place')
+        .replace('தினமும் திருப்பூர் டெக்ஸ்டைல் செய்திகள் + நூல் விலை நிலவரம்', 'Daily Tirupur textile news + yarn prices');
+    }
+  }
+  var btn = document.getElementById('btn-lang-toggle');
+  if (btn) btn.addEventListener('click', function () {
+    lang = lang === 'ta' ? 'en' : 'ta';
+    try { localStorage.setItem('fmg_lang', lang); } catch (e) {}
+    if (lang === 'ta') { location.reload(); return; }
+    apply();
+  });
+  if (lang === 'en') apply();
+})();
+</script>
 </body>
 </html>
