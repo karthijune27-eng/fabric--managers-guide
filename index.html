@@ -474,13 +474,13 @@
       <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-cyan-500/20 blur-3xl pointer-events-none"></div>
       <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="space-y-1.5">
-          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30">Featured Sponsor Slot</span>
-          <h3 class="text-xl font-extrabold">Advertise Your Mill or Fabric Stock Here</h3>
-          <p class="text-sm text-slate-300 max-w-xl">Reach fabric managers, merchandisers, and sourcing buyers across the knitwear textile belt.</p>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30">Sponsor Slot · விளம்பர இடம்</span>
+          <h3 class="text-xl font-extrabold">உங்க Mill / Fabric Stock விளம்பரம் இங்க போடுங்க</h3>
+          <p class="text-sm text-slate-300 max-w-xl">திருப்பூர் fabric managers, merchandisers, buyers எல்லாருக்கும் உங்க விளம்பரம் போய் சேரும்.</p>
         </div>
-        <button id="btn-sponsor-cta" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-extrabold bg-white text-slate-900 hover:bg-cyan-50 shadow-lg transition self-start md:self-auto shrink-0">
-          <i data-lucide="megaphone" class="w-4 h-4 text-blue-600"></i> Reserve Sponsor Slot
-        </button>
+        <a id="btn-sponsor-cta" href="https://wa.me/919585488711?text=%E0%AE%B5%E0%AE%A3%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D%2C%20Fabric%20Manager%27s%20Guide-%E0%AE%B2%20sponsor%2Fad%20%E0%AE%AA%E0%AF%8B%E0%AE%9F%E0%AE%A3%E0%AF%81%E0%AE%AE%E0%AF%8D" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp-ல sponsor விளம்பரம் பற்றி கேளுங்க" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-extrabold bg-emerald-500 text-white hover:bg-emerald-400 shadow-lg shadow-emerald-500/30 transition self-start md:self-auto shrink-0">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp-ல கேளுங்க
+        </a>
       </div>
     </section>
 
@@ -914,7 +914,6 @@
     document.getElementById('detail-close').onclick = () => document.getElementById('detail-modal').classList.add('hidden');
     document.getElementById('detail-modal').onclick = (e) => { if (e.target.id === 'detail-modal') e.target.classList.add('hidden'); };
     document.getElementById('btn-theme-toggle').onclick = () => document.documentElement.classList.toggle('dark');
-    document.getElementById('btn-sponsor-cta').onclick = () => showToast('Sponsor enquiries: feature your mill on Fabric Manager\'s Guide!');
 
     // Add Unit Modal
     document.getElementById('add-category').innerHTML = DIV_ORDER.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
@@ -1248,6 +1247,10 @@
     'திருப்பூர் job openings · தினமும் update': 'Tirupur job openings · updated daily',
     'இந்த தேடலுக்கு வேலை எதுவும் கிடைக்கல — வேற வார்த்தைல தேடிப் பாருங்க.': 'No jobs for this search — try another word.',
     'Browse by Section': 'Browse by Section',
+    'Sponsor Slot · விளம்பர இடம்': 'Featured Sponsor Slot',
+    'உங்க Mill / Fabric Stock விளம்பரம் இங்க போடுங்க': 'Advertise Your Mill or Fabric Stock Here',
+    'திருப்பூர் fabric managers, merchandisers, buyers எல்லாருக்கும் உங்க விளம்பரம் போய் சேரும்.': 'Reach fabric managers, merchandisers, and sourcing buyers across the knitwear textile belt.',
+    'WhatsApp-ல கேளுங்க': 'Ask on WhatsApp',
     'Vendor தேடுங்க — பேர், இடம், phone, 28GG…': 'Search vendors — name, place, phone, 28GG…'
   };
   var lang = 'ta';
