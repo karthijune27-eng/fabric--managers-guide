@@ -1,6 +1,30 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "news": [
+    {
+      "date": "2026-12-26",
+      "headline_ta": "நூல் விலை உயர்வால் தேங்கிய காடா துணி விற்பனை அதிகரிப்பு",
+      "summary_ta": "பருத்தி ஒரு கேண்டி ₹68,000-லிருந்து ₹70,000 ஆகவும், நூல் விலை கிலோவுக்கு ₹7–10 வரையும் உயர்ந்துள்ளது. விலை மேலும் உயரும் என்ற எதிர்பார்ப்பில் வட மாநில வியாபாரிகள் கிடங்குகளில் தேங்கிய காடா துணியை முன்கூட்டியே வாங்கி இருப்பு வைக்க முன்வந்துள்ளதாக விசைத்தறி சங்கம் தெரிவித்துள்ளது.",
+      "source_name": "Kumudam Biz News",
+      "source_url": "https://kumudambiznews.com/news/world/grey-fabric-sales-increase-rising-yarn-prices",
+      "image_url": "https://assets.kumudam.com/biznews/world/20261226/Screenshot2026-12-26213107.webp"
+    },
+    {
+      "date": "2026-12-26",
+      "headline_ta": "கழிவுப் பஞ்சு விலை உயர்வு: ஓபன் எண்ட் மில்கள் நெருக்கடி",
+      "summary_ta": "கோம்பர் நாயில் கழிவுப் பஞ்சு கிலோ ₹123-லிருந்து சுமார் ₹135 ஆக உயர்ந்ததால் தமிழகத்தின் சுமார் 600 ஓபன் எண்ட் நூற்பாலைகள் மூலப்பொருள் தட்டுப்பாட்டைச் சந்தித்துள்ளன. பல்லடம், சோமனூர், அவிநாசி விசைத்தறிகள் பாதிக்கப்படுவதால் கழிவுப் பஞ்சு ஏற்றுமதி கொள்கையை மறுஆய்வு செய்ய மத்திய அரசிடம் சங்கம் கோரியுள்ளது.",
+      "source_name": "The Hindu",
+      "source_url": "https://www.thehindu.com/news/cities/Coimbatore/high-waste-cotton-price-hits-open-end-spinning-mills/article71859732.ece",
+      "image_url": ""
+    },
+    {
+      "date": "2026-12-25",
+      "headline_ta": "அமெரிக்கா–ஐரோப்பா ஏற்றுமதி 3 ஆண்டில் 15–20% வளர வாய்ப்பு: டீயா",
+      "summary_ta": "இந்தியா–ஐரோப்பிய ஒன்றிய ஒப்பந்தம் மற்றும் அமெரிக்க வர்த்தக பேச்சுவார்த்தை முன்னேற்றத்தால் திருப்பூரின் அமெரிக்கா, ஐரோப்பா ஏற்றுமதி மூன்று ஆண்டுகளில் தலா 15–20% வளர வாய்ப்புள்ளதாக டீயா தலைவர் கே.எம். சுப்பிரமணியன் கூறியுள்ளார். தொழிலாளர் தங்குமிடத்திற்கு 2 லட்சம் படுக்கைகள் வரை கொண்ட பொது விடுதிகளையும் அவர் கோரியுள்ளார்.",
+      "source_name": "The Hindu BusinessLine",
+      "source_url": "https://www.thehindubusinessline.com/economy/tiruppur-exports-to-us-eu-markets-may-grow-15-20-in-three-years-tea-president-km-subramanian/article71855709.ece",
+      "image_url": ""
+    },
     {
       "date": "2026-12-25",
       "headline_ta": "பருத்தி இறக்குமதி வரி விலக்கை 5 ஆண்டு நீட்டிக்க டீமா கோரிக்கை",
@@ -24,30 +48,6 @@
       "source_name": "Benny Cotts (Fibre2Fashion செய்தி அடிப்படையில்)",
       "source_url": "https://www.bennycotts.com/blog/cotton-yarn-mills-booked-to-pongal-duty-free-cotton-ends-31-december-2026",
       "image_url": "https://www.bennycotts.com/images/scenes/cotton-yarn-cones-full-shelves-sugarcane-1240.webp"
-    },
-    {
-      "date": "2026-12-17",
-      "headline_ta": "நூல் விலை கிலோவுக்கு ₹7 உயர்வு",
-      "summary_ta": "டிசம்பர் 16 முதல் திருப்பூரில் அனைத்து கவுண்ட் பருத்தி நூல்களும் கிலோவுக்கு ₹7 உயர்த்தப்பட்டுள்ளன. பஞ்சு விலை உயர்வும் தட்டுப்பாடும் காரணம் என்றும், ஏற்கனவே ஒப்புக்கொண்ட விலையில் ஆடை தர வேண்டியதால் சுமை உற்பத்தியாளர்களுக்கே என்றும் செய்தி கூறுகிறது.",
-      "source_name": "Kumudam Biz News",
-      "source_url": "https://kumudambiznews.com/news/world/rising-yarn-prices-add-to-knitwear-industry-woes",
-      "image_url": "https://assets.kumudam.com/biznews/world/20261217/Screenshot2026-12-17145448.webp"
-    },
-    {
-      "date": "2026-12-17",
-      "headline_ta": "கழிவுப் பஞ்சு விலை உயர்வு: 600 OE மில்கள் மத்திய அரசிடம் முறையீடு",
-      "summary_ta": "கோம்பர் நாயில் விலை ஒரு மாதத்தில் கிலோ ₹123-லிருந்து சுமார் ₹135 ஆக உயர்ந்துள்ளதால், தமிழ்நாட்டின் சுமார் 600 OE நூற்பாலைகள் மத்திய அரசு தலையிடக் கோரியுள்ளன. இது தொடர்ந்தால் சில மில்கள் மூடப்படலாம் என சங்கம் எச்சரித்துள்ளது.",
-      "source_name": "Textile Value Chain",
-      "source_url": "https://textilevaluechain.in/tamil-nadus-600-oe-spinning-mills-seek-central-government-intervention-over-rising-cotton-waste-prices",
-      "image_url": ""
-    },
-    {
-      "date": "2026-12-16",
-      "headline_ta": "இந்தியா–ஐரோப்பிய ஒன்றிய ஒப்பந்தம்: திருப்பூர் ஆடைகளுக்கு வரியில்லா சந்தை",
-      "summary_ta": "டிசம்பர் 16 கையெழுத்தான இந்தியா–ஐரோப்பிய ஒன்றிய தடையற்ற வர்த்தக ஒப்பந்தத்தால், 12% வரை இருந்த வரி நீங்கி திருப்பூர், கோவை பின்னலாடைகளுக்கு ஐரோப்பிய சந்தையில் வரியில்லா அணுகல் கிடைக்கும் என மத்திய அரசு தெரிவித்துள்ளது.",
-      "source_name": "PIB (மத்திய அரசு செய்தி வெளியீடு)",
-      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350706&reg=48&lang=2",
-      "image_url": ""
     }
   ],
   "title_ta": "இன்றைய அப்டேட்",
