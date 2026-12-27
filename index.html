@@ -442,6 +442,7 @@
         '<span class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">' +
         esc(yarn.as_of || '') + ' நிலவரம் · ' + sourceLink(yarn.source_name || '', yarn.source_url) +
         '</span></div>';
+      yarnHtml += '<h4 class="text-[13px] font-extrabold">Cotton</h4>';
       yarnHtml += '<div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-800">' +
         '<table class="w-full min-w-[340px] text-sm">' +
         '<thead><tr class="bg-slate-100 dark:bg-slate-950/70 text-left">' +
@@ -463,6 +464,27 @@
       yarnHtml += '</tbody></table></div>';
       if (yarn.note_ta) {
         yarnHtml += '<p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">' + esc(yarn.note_ta) + '</p>';
+      }
+      var extra = Array.isArray(yarn.extra_tables) ? yarn.extra_tables : [];
+      if (extra.length) {
+        if (yarn.extra_note_ta) yarnHtml += '<p class="text-xs font-semibold text-slate-600 dark:text-slate-300 pt-1">' + esc(yarn.extra_note_ta) + '</p>';
+        yarnHtml += '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">';
+        extra.forEach(function (t) {
+          var cols = Array.isArray(t.columns) ? t.columns : [];
+          yarnHtml += '<div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">' +
+            '<h4 class="px-3 py-2 text-[13px] font-extrabold bg-slate-100 dark:bg-slate-950/70">' + esc(t.title) + '</h4>' +
+            '<table class="w-full text-[13px]"><thead><tr class="text-left text-slate-500 dark:text-slate-400">' +
+            '<th class="px-3 py-1 font-bold">Count</th>' +
+            cols.map(function(c){return '<th class="px-3 py-1 font-bold">'+esc(c)+'</th>';}).join('') +
+            '</tr></thead><tbody>';
+          (t.rows||[]).forEach(function(r,i){
+            yarnHtml += '<tr class="'+(i%2?'bg-slate-50 dark:bg-slate-950/40':'')+' border-t border-slate-200/60 dark:border-slate-800/60">' +
+              '<td class="px-3 py-1 font-semibold">'+esc(r.count)+'</td>' +
+              (r.values||[]).map(function(v){return '<td class="px-3 py-1">'+(v==null?'–':money(v))+'</td>';}).join('') + '</tr>';
+          });
+          yarnHtml += '</tbody></table></div>';
+        });
+        yarnHtml += '</div>';
       }
       yarnHtml += '</div>';
     }
