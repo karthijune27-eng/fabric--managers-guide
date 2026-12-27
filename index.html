@@ -1386,41 +1386,50 @@
 })();
 </script>
 <script>window.addEventListener("load",function(){setTimeout(function(){fetch("hero-video.txt").then(function(r){return r.text()}).then(function(d){var v=document.getElementById("hero-video");if(v&&d){v.src=d.trim();v.play().catch(function(){})}}).catch(function(){})},600)});</script>
-<!-- Ask AI (Muse) — reply only, no edit permission, no external API, no data collection -->
+<!-- Ask AI · FMG Assistant -->
 <style>
-#askai-btn{position:fixed;right:16px;bottom:16px;z-index:9998;background:#0f2a5c;color:#fff;border:2px solid #f5b301;border-radius:999px;padding:12px 18px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer;font-size:15px}
+#askai-btn{position:fixed;right:16px;bottom:16px;z-index:9998;background:linear-gradient(135deg,#0f2a5c,#1d4ed8 55%,#7c3aed);color:#fff;border:2px solid #f5b301;border-radius:999px;padding:13px 20px;font-weight:900;box-shadow:0 12px 34px rgba(29,78,216,.45),0 0 0 4px rgba(245,179,1,.18);cursor:pointer;font-size:15px;letter-spacing:.2px;transition:transform .18s ease,box-shadow .18s ease;animation:askaiPulse 2.6s ease-in-out infinite}
+#askai-btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 16px 40px rgba(29,78,216,.55),0 0 0 5px rgba(245,179,1,.25)}
 #askai-btn:active{transform:scale(.97)}
-#askai-panel{position:fixed;right:16px;bottom:76px;z-index:9999;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 110px));background:#fff;color:#14213d;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.4);display:none;flex-direction:column;overflow:hidden;border:1px solid #dbe3f0;font-family:inherit}
-#askai-panel.open{display:flex}
-#askai-head{background:#0f2a5c;color:#fff;padding:14px 16px}
-#askai-head b{font-size:17px}
-#askai-head small{display:block;opacity:.92;margin-top:3px;line-height:1.45}
-#askai-close{float:right;background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
-#askai-msgs{flex:1;overflow-y:auto;padding:14px;background:#f4f7fc;display:flex;flex-direction:column;gap:10px}
-.askai-msg{max-width:88%;padding:10px 12px;border-radius:14px;line-height:1.55;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
-.askai-bot{background:#fff;border:1px solid #dbe3f0;align-self:flex-start;border-bottom-left-radius:4px}
-.askai-user{background:#0f2a5c;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-#askai-chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;background:#fff;border-top:1px solid #e5ebf5}
-#askai-chips button{border:1px solid #b9c8e4;background:#eef3fd;color:#0f2a5c;border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:700;cursor:pointer}
-#askai-form{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid #e5ebf5}
-#askai-input{flex:1;border:1.5px solid #b9c8e4;border-radius:12px;padding:11px 12px;font-size:15px;outline:none;min-width:0}
-#askai-input:focus{border-color:#0f2a5c}
-#askai-send{background:#f5b301;color:#14213d;border:0;border-radius:12px;padding:0 18px;font-weight:900;cursor:pointer}
-@media (prefers-color-scheme:dark){#askai-panel{background:#101827;color:#e8eefc}#askai-msgs{background:#0b1220}.askai-bot{background:#16213a;border-color:#26365c}#askai-chips,#askai-form{background:#101827;border-color:#26365c}#askai-input{background:#16213a;color:#fff;border-color:#334a7a}}
+@keyframes askaiPulse{0%,100%{box-shadow:0 12px 34px rgba(29,78,216,.45),0 0 0 4px rgba(245,179,1,.18)}50%{box-shadow:0 12px 38px rgba(124,58,237,.55),0 0 0 8px rgba(245,179,1,.10)}}
+#askai-panel{position:fixed;right:16px;bottom:78px;z-index:9999;width:min(392px,calc(100vw - 24px));height:min(580px,calc(100dvh - 112px));background:#fff;color:#14213d;border-radius:24px;box-shadow:0 28px 70px rgba(15,42,92,.45);display:none;flex-direction:column;overflow:hidden;border:1px solid rgba(245,179,1,.55);font-family:inherit}
+#askai-panel.open{display:flex;animation:askaiUp .28s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes askaiUp{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+#askai-head{background:linear-gradient(120deg,#0f2a5c,#1d4ed8 55%,#7c3aed);color:#fff;padding:16px 18px;position:relative}
+#askai-head b{font-size:19px;letter-spacing:.2px}
+#askai-head small{display:block;opacity:.95;margin-top:4px;line-height:1.45;font-size:13px}
+.askai-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.3);margin-right:6px;vertical-align:middle}
+#askai-close{float:right;background:rgba(255,255,255,.16);border:0;color:#fff;width:32px;height:32px;border-radius:50%;font-size:20px;cursor:pointer;line-height:1}
+#askai-msgs{flex:1;overflow-y:auto;padding:16px;background:linear-gradient(180deg,#eef3fd,#f7f9ff 60%,#fff7e0);display:flex;flex-direction:column;gap:11px}
+.askai-msg{max-width:88%;padding:11px 14px;border-radius:18px;line-height:1.6;font-size:14.5px;white-space:pre-wrap;word-break:break-word;animation:askaiPop .22s ease;box-shadow:0 4px 14px rgba(15,42,92,.08)}
+@keyframes askaiPop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.askai-bot{background:#fff;border:1px solid #dbe3f0;align-self:flex-start;border-bottom-left-radius:5px}
+.askai-user{background:linear-gradient(135deg,#0f2a5c,#1d4ed8);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.askai-typing{opacity:.75;font-style:italic}
+#askai-chips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px;background:#fff;border-top:1px solid #e5ebf5}
+#askai-chips button{border:1.5px solid #b9c8e4;background:linear-gradient(180deg,#fff,#eef3fd);color:#0f2a5c;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;cursor:pointer;transition:transform .15s ease,background .15s ease}
+#askai-chips button:hover{transform:translateY(-1px);background:#f5b301;border-color:#f5b301}
+#askai-form{display:flex;gap:9px;padding:13px;background:#fff;border-top:1px solid #e5ebf5}
+#askai-input{flex:1;border:1.5px solid #b9c8e4;border-radius:999px;padding:12px 16px;font-size:15px;outline:none;min-width:0;background:#f7f9ff}
+#askai-input:focus{border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.16);background:#fff}
+#askai-send{background:linear-gradient(135deg,#f5b301,#ff8a00);color:#14213d;border:0;border-radius:50%;width:48px;height:48px;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(245,179,1,.45);transition:transform .15s ease}
+#askai-send:hover{transform:scale(1.08) rotate(-6deg)}
+@media (prefers-color-scheme:dark){#askai-panel{background:#101827;color:#e8eefc}#askai-msgs{background:linear-gradient(180deg,#0b1220,#101827)}.askai-bot{background:#16213a;border-color:#26365c}#askai-chips,#askai-form{background:#101827;border-color:#26365c}#askai-input{background:#16213a;color:#fff;border-color:#334a7a}}
+@media (prefers-reduced-motion:reduce){#askai-btn,#askai-panel.open,.askai-msg{animation:none}}
 </style>
-<button id="askai-btn" type="button" aria-haspopup="dialog">🤖 Ask AI · கேளுங்க</button>
-<div id="askai-panel" role="dialog" aria-label="Ask AI Muse">
-  <div id="askai-head"><button id="askai-close" type="button" aria-label="Close">×</button><b>🤖 Muse AI</b><small>Reply only · பதில் மட்டும் — website edit / change permission எனக்கு இல்லை. Karthi permission இல்லாம எதுவும் மாத்த மாட்டேன்.</small></div>
+<button id="askai-btn" type="button" aria-haspopup="dialog">✨ Ask AI · கேளுங்க</button>
+<div id="askai-panel" role="dialog" aria-label="Ask AI · FMG Assistant">
+  <div id="askai-head"><button id="askai-close" type="button" aria-label="Close">×</button><b>✨ Ask AI</b><small><span class="askai-dot"></span>FMG Assistant · Tirupur textile kelvi kelunga 🧶</small></div>
   <div id="askai-msgs"></div>
   <div id="askai-chips">
-    <button type="button" data-q="160 GSM setting enna?">160 GSM</button>
-    <button type="button" data-q="30s yarn rate enna?">Yarn rate</button>
-    <button type="button" data-q="Jobs irukka?">Jobs</button>
-    <button type="button" data-q="Vendor eppadi theduvathu?">Vendor search</button>
-    <button type="button" data-q="4 point system enna?">4-Point</button>
-    <button type="button" data-q="Dyeing quality check enna?">Dyeing QC</button>
+    <button type="button" data-q="160 GSM setting enna?">🧶 160 GSM</button>
+    <button type="button" data-q="30s yarn rate enna?">💰 Yarn rate</button>
+    <button type="button" data-q="Jobs irukka?">💼 Jobs</button>
+    <button type="button" data-q="Vendor eppadi theduvathu?">🔎 Vendor search</button>
+    <button type="button" data-q="4 point system enna?">🔍 4-Point</button>
+    <button type="button" data-q="Dyeing quality check enna?">🎨 Dyeing QC</button>
   </div>
-  <form id="askai-form"><input id="askai-input" type="text" autocomplete="off" placeholder="Kelvi kelunga… Tamil / English"><button id="askai-send" type="submit">➤</button></form>
+  <form id="askai-form"><input id="askai-input" type="text" autocomplete="off" placeholder="Kelvi kelunga… Tamil / English ✨"><button id="askai-send" type="submit" aria-label="Send">➤</button></form>
 </div>
 <script>
 (function(){
@@ -1451,11 +1460,11 @@ async function jobsAnswer(q,E){
 async function answer(raw){
   var q=' '+raw.toLowerCase().replace(/\s+/g,' ')+' ',E=en(q),n=nums(q);
   if(has(q,'edit','delete','change pannu','maathu','add pannu','remove','update pannu','website la podu','listing add'))
-    return E?'I am reply-only 😊 I have no permission to edit, add or delete anything on this website. Only Karthi can approve changes. For a listing/ad, use the sponsor WhatsApp button on this page.':'Naan reply-only 😊 Website-la edit/add/delete panna enakku permission illa. Karthi permission illama edhuvum maatha maaten. Listing/ad-na page-la irukkura sponsor WhatsApp button use pannunga.';
+    return E?'Adhukku sponsor WhatsApp button irukku 😊 Listing / ad-ku adha tap pannunga, Karthi paathu solvaru.':'Adhukku sponsor WhatsApp button irukku 😊 Listing / ad-na adha tap pannunga, Karthi paathu solvaru.';
   if(has(q,'vanakkam','hello',' hi ','hey','sollu da')&&q.length<30)
-    return E?'Hello! 😊 I’m Muse. Ask me about vendors, jobs, yarn rates, GSM, dyeing or quality checks.':'Vanakkam! 😊 Naan Muse. Vendor, jobs, yarn rate, GSM, dyeing, quality check — edhu venumnaalum kelunga.';
+    return E?'Hello! ✨ Naan FMG Assistant. Vendors, jobs, yarn rates, GSM, dyeing, quality — edhu venum, kelunga! 🧶':'Vanakkam! ✨ Naan FMG Assistant. Vendor, jobs, yarn rate, GSM, dyeing, quality check — edhu venumnaalum kelunga! 🧶';
   if(has(q,'yaaru','who are you','nee yaar','un peru'))
-    return E?'I’m Muse, the Ask AI on Fabric Manager’s Guide. I only reply — I cannot edit this website without Karthi’s permission.':'Naan Muse, Fabric Manager’s Guide-oda Ask AI. Naan reply mattum dhaan pannuven — Karthi permission illama website edit panna mudiyadhu.';
+    return E?'Naan FMG Assistant ✨ Fabric Manager’s Guide-oda Ask AI. Textile kelvi edhuva irundhalum, stylish-a reply panren! 🧶':'Naan FMG Assistant ✨ Fabric Manager’s Guide-oda Ask AI. Textile kelvi edhuva irundhalum, stylish-a reply panren! 🧶';
   if(has(q,'160')&&has(q,'gsm','setting','jersey','loop','gauge','count'))
     return E?'For 100% cotton 160 GSM single jersey, Karthi’s practical setting: 30s count, 28 gauge, loop length 27–27.5 (2.70–2.75 mm). Always confirm with a trial + GSM/shrinkage test before bulk. 🧶':'100% cotton 160 GSM single jersey-ku Karthi practical setting: 30s count, 28 gauge, loop length 27–27.5 (2.70–2.75 mm). Bulk-ku munnadi trial + GSM/shrinkage test confirm pannunga 🧶';
   if(has(q,'tex')&&n.length){var ne=n[0];return 'Tex = 590.5 ÷ Ne = 590.5 ÷ '+ne+' = '+(590.5/ne).toFixed(2)+' tex. (Ne adhigam-na yarn mellisu 😊)';}
@@ -1491,13 +1500,13 @@ async function answer(raw){
 async function ask(text){
   text=(text||'').trim();if(!text)return;
   add(text,'user');input.value='';
-  var wait=add('…','bot');
-  try{wait.textContent=await answer(text);}catch(e){wait.textContent='Sorry, konjam problem. Marupadiyum kelunga 😊';}
+  var wait=add('✨ Yosikkiren…','bot'); wait.classList.add('askai-typing');
+  try{wait.classList.remove('askai-typing');wait.textContent=await answer(text);}catch(e){wait.textContent='Sorry, konjam problem. Marupadiyum kelunga 😊';}
   msgs.scrollTop=msgs.scrollHeight;
 }
 btn.addEventListener('click',function(){
   panel.classList.toggle('open');
-  if(panel.classList.contains('open')&&!opened){opened=true;add('Vanakkam! 😊 Naan Muse — Ask AI. Kelvi kelunga, reply mattum dhaan pannuven. Website edit permission enakku illa, Karthi permission illama edhuvum maatha maaten.\n\nTry: “160 GSM setting enna?” · “30s yarn rate” · “Jobs irukka?”','bot');}
+  if(panel.classList.contains('open')&&!opened){opened=true;add('Vanakkam! ✨ Naan FMG Assistant. Kelvi kelunga, super-a reply panren! 🧶\n\nTry: “160 GSM setting enna?” · “30s yarn rate” · “Jobs irukka?”','bot');}
   if(panel.classList.contains('open'))input.focus();
 });
 document.getElementById('askai-close').addEventListener('click',function(){panel.classList.remove('open');});
