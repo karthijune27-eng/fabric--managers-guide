@@ -1386,5 +1386,126 @@
 })();
 </script>
 <script>window.addEventListener("load",function(){setTimeout(function(){fetch("hero-video.txt").then(function(r){return r.text()}).then(function(d){var v=document.getElementById("hero-video");if(v&&d){v.src=d.trim();v.play().catch(function(){})}}).catch(function(){})},600)});</script>
+<!-- Ask AI (Muse) — reply only, no edit permission, no external API, no data collection -->
+<style>
+#askai-btn{position:fixed;right:16px;bottom:16px;z-index:9998;background:#0f2a5c;color:#fff;border:2px solid #f5b301;border-radius:999px;padding:12px 18px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer;font-size:15px}
+#askai-btn:active{transform:scale(.97)}
+#askai-panel{position:fixed;right:16px;bottom:76px;z-index:9999;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 110px));background:#fff;color:#14213d;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.4);display:none;flex-direction:column;overflow:hidden;border:1px solid #dbe3f0;font-family:inherit}
+#askai-panel.open{display:flex}
+#askai-head{background:#0f2a5c;color:#fff;padding:14px 16px}
+#askai-head b{font-size:17px}
+#askai-head small{display:block;opacity:.92;margin-top:3px;line-height:1.45}
+#askai-close{float:right;background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+#askai-msgs{flex:1;overflow-y:auto;padding:14px;background:#f4f7fc;display:flex;flex-direction:column;gap:10px}
+.askai-msg{max-width:88%;padding:10px 12px;border-radius:14px;line-height:1.55;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+.askai-bot{background:#fff;border:1px solid #dbe3f0;align-self:flex-start;border-bottom-left-radius:4px}
+.askai-user{background:#0f2a5c;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+#askai-chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;background:#fff;border-top:1px solid #e5ebf5}
+#askai-chips button{border:1px solid #b9c8e4;background:#eef3fd;color:#0f2a5c;border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:700;cursor:pointer}
+#askai-form{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid #e5ebf5}
+#askai-input{flex:1;border:1.5px solid #b9c8e4;border-radius:12px;padding:11px 12px;font-size:15px;outline:none;min-width:0}
+#askai-input:focus{border-color:#0f2a5c}
+#askai-send{background:#f5b301;color:#14213d;border:0;border-radius:12px;padding:0 18px;font-weight:900;cursor:pointer}
+@media (prefers-color-scheme:dark){#askai-panel{background:#101827;color:#e8eefc}#askai-msgs{background:#0b1220}.askai-bot{background:#16213a;border-color:#26365c}#askai-chips,#askai-form{background:#101827;border-color:#26365c}#askai-input{background:#16213a;color:#fff;border-color:#334a7a}}
+</style>
+<button id="askai-btn" type="button" aria-haspopup="dialog">🤖 Ask AI · கேளுங்க</button>
+<div id="askai-panel" role="dialog" aria-label="Ask AI Muse">
+  <div id="askai-head"><button id="askai-close" type="button" aria-label="Close">×</button><b>🤖 Muse AI</b><small>Reply only · பதில் மட்டும் — website edit / change permission எனக்கு இல்லை. Karthi permission இல்லாம எதுவும் மாத்த மாட்டேன்.</small></div>
+  <div id="askai-msgs"></div>
+  <div id="askai-chips">
+    <button type="button" data-q="160 GSM setting enna?">160 GSM</button>
+    <button type="button" data-q="30s yarn rate enna?">Yarn rate</button>
+    <button type="button" data-q="Jobs irukka?">Jobs</button>
+    <button type="button" data-q="Vendor eppadi theduvathu?">Vendor search</button>
+    <button type="button" data-q="4 point system enna?">4-Point</button>
+    <button type="button" data-q="Dyeing quality check enna?">Dyeing QC</button>
+  </div>
+  <form id="askai-form"><input id="askai-input" type="text" autocomplete="off" placeholder="Kelvi kelunga… Tamil / English"><button id="askai-send" type="submit">➤</button></form>
+</div>
+<script>
+(function(){
+"use strict";
+var btn=document.getElementById('askai-btn'),panel=document.getElementById('askai-panel'),msgs=document.getElementById('askai-msgs'),form=document.getElementById('askai-form'),input=document.getElementById('askai-input'),opened=false;
+function add(text,who){var d=document.createElement('div');d.className='askai-msg '+(who==='user'?'askai-user':'askai-bot');d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+function en(q){return /\b(what|how|why|where|when|which|please|tell|give|show)\b/.test(q)&&!/(enna|eppadi|evlo|irukka|venum|sollu)/.test(q);}
+function nums(q){return (q.match(/\d+(?:\.\d+)?/g)||[]).map(Number);}
+function has(q){for(var i=1;i<arguments.length;i++){if(q.indexOf(arguments[i])>-1)return true;}return false;}
+async function yarnAnswer(q,E){
+  try{
+    var r=await fetch('updates.json',{cache:'no-store'}),u=await r.json(),y=u.yarn_rates||{},rows=y.rows||[];
+    var m=q.match(/(\d+)\s*(?:s|\/1)?\b/),row=m?rows.filter(function(x){return x.count===m[1]+'s';})[0]:null;
+    if(row){var p=[];['vl','rl','gl','slub'].forEach(function(k){if(row[k]!=null)p.push(k.toUpperCase()+' ₹'+row[k]+'/kg');});
+      return (E?'Cotton '+row.count+' (Dec 2026, incl. GST): ':'Cotton '+row.count+' (Dec 2026, GST உட்பட): ')+p.join(' · ')+(E?'\nFull tables are in the Yarn Rates section below News. 😊':'\nFull table News-ku keela Yarn Rates section-la irukku 😊');}
+    var extra=(y.extra_tables||[]).map(function(t){return t.title;}).slice(0,8).join(', ');
+    return (E?'Yarn rates are below the News section — Cotton (incl. GST) plus separate small tables: ':'Yarn rates News-ku keela irukku — Cotton (GST உட்பட) + thani chinna tables: ')+extra+'…\n'+(E?'Ask like “30s yarn rate”.':'“30s yarn rate enna?” nu kelunga, exact-a solren.');
+  }catch(e){return E?'Yarn rates are in the Yarn Rates section below News on this page.':'Yarn rates indha page-la News-ku keela irukku.';}
+}
+async function jobsAnswer(q,E){
+  try{
+    var r=await fetch('jobs.json',{cache:'no-store'}),j=await r.json(),jobs=j.jobs||[];
+    var cats={};jobs.forEach(function(x){cats[x.category]=(cats[x.category]||0)+1;});
+    var top=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a];}).slice(0,6).map(function(k){return k+' '+cats[k];}).join(' · ');
+    return (E?'Yes! ':'Aama! ')+jobs.length+(E?' vacancies are listed now ('+(j.date||'')+').\n':' vacancies ippo irukku ('+(j.date||'')+').\n')+top+(E?'\nTap the green 💼 Career pill at the top — Fabric and Merchandiser have separate filters. All the best! 💪':'\nMela green 💼 Career pill-a tap pannunga — Fabric, Merchandiser thani filter irukku. All the best! 💪');
+  }catch(e){return E?'Tap the green 💼 Career pill at the top for today’s Tirupur jobs.':'Mela green 💼 Career pill tap panna innaiku Tirupur jobs varum.';}
+}
+async function answer(raw){
+  var q=' '+raw.toLowerCase().replace(/\s+/g,' ')+' ',E=en(q),n=nums(q);
+  if(has(q,'edit','delete','change pannu','maathu','add pannu','remove','update pannu','website la podu','listing add'))
+    return E?'I am reply-only 😊 I have no permission to edit, add or delete anything on this website. Only Karthi can approve changes. For a listing/ad, use the sponsor WhatsApp button on this page.':'Naan reply-only 😊 Website-la edit/add/delete panna enakku permission illa. Karthi permission illama edhuvum maatha maaten. Listing/ad-na page-la irukkura sponsor WhatsApp button use pannunga.';
+  if(has(q,'vanakkam','hello',' hi ','hey','sollu da')&&q.length<30)
+    return E?'Hello! 😊 I’m Muse. Ask me about vendors, jobs, yarn rates, GSM, dyeing or quality checks.':'Vanakkam! 😊 Naan Muse. Vendor, jobs, yarn rate, GSM, dyeing, quality check — edhu venumnaalum kelunga.';
+  if(has(q,'yaaru','who are you','nee yaar','un peru'))
+    return E?'I’m Muse, the Ask AI on Fabric Manager’s Guide. I only reply — I cannot edit this website without Karthi’s permission.':'Naan Muse, Fabric Manager’s Guide-oda Ask AI. Naan reply mattum dhaan pannuven — Karthi permission illama website edit panna mudiyadhu.';
+  if(has(q,'160')&&has(q,'gsm','setting','jersey','loop','gauge','count'))
+    return E?'For 100% cotton 160 GSM single jersey, Karthi’s practical setting: 30s count, 28 gauge, loop length 27–27.5 (2.70–2.75 mm). Always confirm with a trial + GSM/shrinkage test before bulk. 🧶':'100% cotton 160 GSM single jersey-ku Karthi practical setting: 30s count, 28 gauge, loop length 27–27.5 (2.70–2.75 mm). Bulk-ku munnadi trial + GSM/shrinkage test confirm pannunga 🧶';
+  if(has(q,'tex')&&n.length){var ne=n[0];return 'Tex = 590.5 ÷ Ne = 590.5 ÷ '+ne+' = '+(590.5/ne).toFixed(2)+' tex. (Ne adhigam-na yarn mellisu 😊)';}
+  if(has(q,'gsm')&&has(q,'formula','calculate','eppadi','how'))
+    return E?'GSM = fabric weight (g) ÷ area (m²). GSM cutter (100 cm²) sample weight × 100 = GSM. Example: 1.6 g sample → 160 GSM.':'GSM = fabric weight (g) ÷ area (m²). GSM cutter (100 cm²) sample weight × 100 = GSM. Example: 1.6 g-na 160 GSM.';
+  if(has(q,'gsm','loop length','gauge','count'))
+    return E?'Quick guide: higher count (30s→40s) = finer yarn, lower GSM. Higher gauge = finer fabric. Longer loop = looser/lighter fabric, more shrinkage risk. Full formulas are in the Study Guide (guide.html). Ask “160 GSM setting” for Karthi’s setting.':'Quick guide: count adhigam (30s→40s) = melliya yarn, GSM kammi. Gauge adhigam = fine fabric. Loop length adhigam = loose/light fabric, shrinkage risk adhigam. Full formulas Study Guide-la (guide.html) irukku. “160 GSM setting” nu kelunga.';
+  if(has(q,'4 point','4-point','four point')){
+    if(n.length>=3){var pts=n[0],w=n[1],l=n[2],v=(pts*3600)/(w*l);return (E?'Points/100 sq.yd = (total points × 3600) ÷ (width inch × length yd) = ':'Points/100 sq.yd = (total points × 3600) ÷ (width inch × length yd) = ')+v.toFixed(1)+(E?'. Common acceptance is ≤40 points/100 sq.yd (buyer standard decides).':'. Podhuva ≤40 points/100 sq.yd accept pannuvanga (buyer standard dhaan final).');}
+    return E?'4-Point system: defect size ≤3" = 1 pt, >3–6" = 2, >6–9" = 3, >9" = 4. Points/100 sq.yd = (total points × 3600) ÷ (width" × length yd). Give me points, width, length — I’ll calculate! 🔍':'4-Point system: defect ≤3" = 1 pt, >3–6" = 2, >6–9" = 3, >9" = 4. Points/100 sq.yd = (total points × 3600) ÷ (width" × length yd). Points, width, length sollunga — calculate panren! 🔍';
+  }
+  if(has(q,'aql'))return E?'AQL = Acceptable Quality Level. Common garment AQL: Critical 0, Major 2.5, Minor 4.0 (buyer decides). Sample size comes from lot size + inspection level (usually General II).':'AQL = Acceptable Quality Level. Garment-la podhuva Critical 0, Major 2.5, Minor 4.0 (buyer dhaan decide pannuvar). Sample size lot size + inspection level (podhuva General II) vechu varum.';
+  if(has(q,'yarn','nool','rate','vilai','price'))return yarnAnswer(q,E);
+  if(has(q,'job','velai','vacancy','career','work venum'))return jobsAnswer(q,E);
+  if(has(q,'vendor','knitting unit','dyeing unit','compacting unit','supplier','mill thedu','theduvathu','search'))
+    return E?'Use the search box at the top — type name, place, phone or “28GG”. 1,051+ phone vendors in 15 sections (Knitting, Dyeing, Compacting, Printing…). Tap Call/WhatsApp on the card. 📞':'Mela irukkura search box-la peru, idam, phone illa “28GG” type pannunga. 15 section-la 1,051+ phone vendors irukanga (Knitting, Dyeing, Compacting, Printing…). Card-la Call/WhatsApp tap pannunga 📞';
+  if(has(q,'dyeing','saayam','colour','color','shade'))
+    return E?'Dyeing checks: lab-dip approval first, shade match under D65 + store light (metamerism), rubbing/washing fastness, pH, GSM + shrinkage after dyeing, and lot-to-lot shade band. Never bulk without approved lab dip! 🎨':'Dyeing checks: first lab-dip approval, D65 + store light-la shade match (metamerism), rubbing/washing fastness, pH, dyeing-ku aprom GSM + shrinkage, lot-to-lot shade band. Lab dip approve aagama bulk podaadinga! 🎨';
+  if(has(q,'compact','shrinkage','spirality'))
+    return E?'Compacting controls shrinkage + spirality and stabilises GSM/width. Check before/after: GSM, width, length & width shrinkage %, spirality %. Target depends on buyer spec.':'Compacting shrinkage + spirality control panni GSM/width stable aakkum. Before/after check: GSM, width, length & width shrinkage %, spirality %. Target buyer spec poruthu.';
+  if(has(q,'quality','qc','check','defect','inspection'))
+    return E?'Stage-wise QC: yarn (count/CSP) → grey fabric (GSM, width, defects) → dyed fabric (shade, fastness, shrinkage) → cutting → sewing (SPI, measurements) → final AQL inspection. Details in Study Guide chapters 8–10. ✅':'Stage-wise QC: yarn (count/CSP) → grey fabric (GSM, width, defects) → dyed fabric (shade, fastness, shrinkage) → cutting → sewing (SPI, measurements) → final AQL. Details Study Guide chapter 8–10-la irukku ✅';
+  if(has(q,'guide','study','padikka','formula','material'))
+    return E?'Open the Study Guide (guide.html) — 23 chapters: fibres to synthetics, formulas, 4-point, dyeing, printing, vendor management and more. 📚':'Study Guide open pannunga (guide.html) — 23 chapters: fibres to synthetics, formulas, 4-point, dyeing, printing, vendor management ellame 📚';
+  if(has(q,'sponsor','advertise','vilambaram','ad podu'))
+    return E?'For sponsor/advertising, tap the green WhatsApp button in the sponsor slot on this page. 📣':'Sponsor/ad-ku indha page sponsor slot-la irukkura green WhatsApp button tap pannunga 📣';
+  if(has(q,'emergency','police','hospital','fire','essentials','mukkiya number'))
+    return E?'Emergency: 112 · Fire 101 · Ambulance 108. More Tirupur numbers are in the amber 🏛 Tirupur Essentials pill at the top.':'Emergency: 112 · Fire 101 · Ambulance 108. Innum Tirupur numbers mela amber 🏛 Tirupur Essentials pill-la irukku.';
+  if(has(q,'thanks','nandri','super','nalla irukku'))
+    return E?'Thank you! 😊 Ask me anything textile — I’m here to reply.':'Nandri! 😊 Textile pathi edhu venumnaalum kelunga — reply panna naan irukken.';
+  return E?'Good question! 😊 I can reply about: vendors, jobs, yarn rates, GSM/count/loop, 4-point, AQL, dyeing, compacting, quality checks and the Study Guide. Try “160 GSM setting enna?” or “30s yarn rate”.':'Nalla kelvi! 😊 Naan reply panna mudiyum: vendors, jobs, yarn rates, GSM/count/loop, 4-point, AQL, dyeing, compacting, quality checks, Study Guide. “160 GSM setting enna?” illa “30s yarn rate” nu try pannunga.';
+}
+async function ask(text){
+  text=(text||'').trim();if(!text)return;
+  add(text,'user');input.value='';
+  var wait=add('…','bot');
+  try{wait.textContent=await answer(text);}catch(e){wait.textContent='Sorry, konjam problem. Marupadiyum kelunga 😊';}
+  msgs.scrollTop=msgs.scrollHeight;
+}
+btn.addEventListener('click',function(){
+  panel.classList.toggle('open');
+  if(panel.classList.contains('open')&&!opened){opened=true;add('Vanakkam! 😊 Naan Muse — Ask AI. Kelvi kelunga, reply mattum dhaan pannuven. Website edit permission enakku illa, Karthi permission illama edhuvum maatha maaten.\n\nTry: “160 GSM setting enna?” · “30s yarn rate” · “Jobs irukka?”','bot');}
+  if(panel.classList.contains('open'))input.focus();
+});
+document.getElementById('askai-close').addEventListener('click',function(){panel.classList.remove('open');});
+form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);});
+document.querySelectorAll('#askai-chips button').forEach(function(b){b.addEventListener('click',function(){ask(b.getAttribute('data-q'));});});
+})();
+</script>
+<!-- /Ask AI -->
+
 </body>
 </html>
