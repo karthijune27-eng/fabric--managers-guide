@@ -162,7 +162,7 @@
           <i data-lucide="layers" class="w-5 h-5 text-white"></i>
         </div>
         <div class="min-w-0">
-          <div class="brand-title font-display text-[15px] leading-tight min-[400px]:text-[17px] sm:text-[22px] whitespace-nowrap">Fabric Manager's <span class="brand-accent">Guide</span></div>
+          <div class="brand-title font-display text-[14px] leading-tight min-[400px]:text-[17px] sm:text-[22px] whitespace-nowrap">Fabric Manager's <span class="brand-accent">Guide</span></div>
           <div class="text-[9px] sm:text-[11px] font-semibold uppercase tracking-wide sm:tracking-wider text-emerald-600 dark:text-emerald-400 hidden min-[380px]:flex items-center gap-1 truncate">
             <i data-lucide="factory" class="w-3 h-3"></i> Tirupur Textile Directory
           </div>
@@ -170,7 +170,9 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-1 text-xs font-semibold">
-        <a href="#sections" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition">Sections</a>
+        <a href="#sections" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition">Vendors</a>
+        <a href="#daily-updates" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition">News · Yarn</a>
+        <a href="/guide.html" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition">Study Guide</a>
         <a href="#sponsor" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition">Advertise</a>
       </nav>
 
@@ -191,11 +193,12 @@
       <a href="#daily-updates" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">📰 இன்றைய அப்டேட்</a>
       <button type="button" onclick="document.getElementById('btn-career').click()" class="px-3 py-1.5 rounded-full bg-emerald-600 text-white">💼 வேலைவாய்ப்பு</button>
       <button type="button" onclick="document.getElementById('btn-essentials').click()" class="px-3 py-1.5 rounded-full bg-amber-400 text-amber-950">🏛 முக்கிய எண்கள்</button>
+      <a href="/guide.html" class="px-3 py-1.5 rounded-full bg-blue-700 text-white">📚 Study Guide</a>
       <a href="#sponsor" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">📣 விளம்பரம்</a>
     </nav>
   </header>
 
-  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 pb-16 space-y-6 relative z-10 scroll-mt-28">
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 pb-14 space-y-5 relative z-10 scroll-mt-28">
 
 
 
@@ -227,21 +230,6 @@
     })();
     </script>
 
-    <!-- Tirupur Essentials + Career entries (not vendor sections) -->
-    <div class="flex flex-wrap justify-center sm:justify-end gap-2">
-      <button id="btn-essentials" type="button" aria-haspopup="dialog"
-        class="essentials-btn flex-1 sm:flex-none justify-center inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-amber-950 px-3.5 py-1.5 text-xs sm:text-[13px] font-extrabold border border-amber-300 transition active:scale-95">
-        <i data-lucide="landmark" class="w-4 h-4"></i>
-        <span>Tirupur Essentials</span>
-        <span class="font-bold opacity-80">· முக்கிய எண்கள்</span>
-      </button>
-      <button id="btn-career" type="button" aria-haspopup="dialog"
-        class="career-btn flex-1 sm:flex-none justify-center inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white px-3.5 py-1.5 text-xs sm:text-[13px] font-extrabold border border-emerald-400 transition active:scale-95">
-        <span>💼 Career</span> <span id="career-new-badge" class="new-badge hidden">NEW</span>
-        <span class="font-bold opacity-90">· வேலைவாய்ப்பு</span>
-      </button>
-    </div>
-
     <!-- Top Search -->
     <section>
     <div class="w-full">
@@ -257,7 +245,7 @@
 
     <!-- Hero -->
     <section class="rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/90 hero-bg relative shadow-2xl shadow-slate-900/10 dark:shadow-blue-950/40">
-      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-4 p-5 sm:p-8 lg:p-10 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-4 p-4 sm:p-6 lg:p-8 relative z-10">
         <div class="lg:col-span-7 space-y-3 sm:space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/30">
             <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
@@ -279,158 +267,13 @@
         </div>
 
         <!-- Realistic factory hero video -->
-        <div class="lg:col-span-5 relative h-40 min-[400px]:h-48 sm:h-64 lg:h-72">
+        <div class="lg:col-span-5 relative h-32 min-[400px]:h-40 sm:h-52 lg:h-60">
           <video id="hero-video" class="w-full h-full object-cover rounded-3xl shadow-xl" autoplay muted loop playsinline preload="none"  aria-label="Cotton yarn cones feeding a circular knitting machine in a Tirupur factory">
             
           </video>
         </div>
       </div>
     </section>
-
-<!-- ===== Daily Updates: insert this whole block after the hero </section> ===== -->
-<section id="daily-updates" class="rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/90 shadow-xl shadow-slate-900/5 dark:shadow-blue-950/30 p-5 sm:p-8 space-y-5 scroll-mt-32 md:scroll-mt-24">
-  <div class="flex flex-wrap items-end justify-between gap-2">
-    <div>
-      <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">இன்றைய அப்டேட்</h2>
-      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">பருத்தி தொழில் செய்திகள் மற்றும் நூல் விலை நிலவரம் (GST உட்பட)</p>
-    </div>
-    <p id="daily-updates-date" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300"></p>
-  </div>
-
-  <div id="daily-updates-body" class="space-y-6">
-    <p class="text-sm text-slate-500 dark:text-slate-400">அப்டேட் ஏற்றப்படுகிறது…</p>
-  </div>
-</section>
-
-<script>
-(function () {
-  var bodyEl = document.getElementById('daily-updates-body');
-  var dateEl = document.getElementById('daily-updates-date');
-  if (!bodyEl) return;
-
-  function esc(value) {
-    return String(value == null ? '' : value)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  function safeUrl(value) {
-    try {
-      var url = new URL(String(value || ''));
-      return (url.protocol === 'https:' || url.protocol === 'http:') ? url.href : '';
-    } catch (e) {
-      return '';
-    }
-  }
-
-  function money(value) {
-    var n = Number(value);
-    return isFinite(n) ? '₹' + n.toLocaleString('en-IN') : esc(value);
-  }
-
-  function sourceLink(name, url) {
-    var href = safeUrl(url);
-    if (!href) return esc(name);
-    return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" ' +
-      'class="font-semibold text-blue-600 dark:text-cyan-400 hover:underline">' + esc(name) + '</a>';
-  }
-
-  function render(data) {
-    if (dateEl) dateEl.textContent = data && data.date ? data.date : '';
-
-    var html = '';
-    var yarn = (data && data.yarn_rates) || {};
-    var rows = Array.isArray(yarn.rows) ? yarn.rows : [];
-
-    if (rows.length) {
-      html += '<div class="space-y-3">';
-      html += '<div class="flex flex-wrap items-center justify-between gap-2">' +
-        '<h3 class="text-base sm:text-lg font-bold">நூல் விலை நிலவரம் (GST உட்பட)</h3>' +
-        '<span class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">' +
-        esc(yarn.as_of || '') + ' நிலவரம் · ' + sourceLink(yarn.source_name || '', yarn.source_url) +
-        '</span></div>';
-      html += '<div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-800">' +
-        '<table class="w-full min-w-[340px] text-sm">' +
-        '<thead><tr class="bg-slate-100 dark:bg-slate-950/70 text-left">' +
-        '<th class="px-3 sm:px-4 py-2.5 font-bold">கவுண்ட்</th>' +
-        '<th class="px-3 sm:px-4 py-2.5 font-bold">VL</th>' +
-        '<th class="px-3 sm:px-4 py-2.5 font-bold">RL</th>' +
-        '<th class="px-3 sm:px-4 py-2.5 font-bold">GL</th>' +
-        '<th class="px-3 sm:px-4 py-2.5 font-bold">SLUB</th>' +
-        '</tr></thead><tbody>';
-      rows.forEach(function (row, i) {
-        html += '<tr class="' + (i % 2 ? 'bg-slate-50 dark:bg-slate-950/40' : '') +
-          ' border-t border-slate-200/70 dark:border-slate-800/70">' +
-          '<td class="px-3 sm:px-4 py-2.5 font-semibold">' + esc(row.count) + '</td>' +
-          '<td class="px-3 sm:px-4 py-2.5">' + (row.vl == null ? '–' : money(row.vl)) + '</td>' +
-          '<td class="px-3 sm:px-4 py-2.5">' + (row.rl == null ? '–' : money(row.rl)) + '</td>' +
-          '<td class="px-3 sm:px-4 py-2.5">' + (row.gl == null ? '–' : money(row.gl)) + '</td>' +
-          '<td class="px-3 sm:px-4 py-2.5">' + (row.slub == null ? '–' : money(row.slub)) + '</td></tr>';
-      });
-      html += '</tbody></table></div>';
-      if (yarn.note_ta) {
-        html += '<p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">' + esc(yarn.note_ta) + '</p>';
-      }
-      html += '</div>';
-    }
-
-    var news = (data && Array.isArray(data.news)) ? data.news.slice() : [];
-    news.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
-    if (news.length) {
-      html += '<div class="space-y-3"><h3 class="text-base sm:text-lg font-bold">பருத்தி தொழில் செய்திகள்</h3>' +
-        '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">';
-      news.forEach(function (item) {
-        var href = safeUrl(item.source_url);
-        var img = '';
-        try {
-          var iu = new URL(String(item.image_url || ''));
-          if (iu.protocol === 'https:') img = iu.href;
-        } catch (e) { img = ''; }
-        var thumb = '<span class="relative block shrink-0 w-24 h-24 sm:w-full sm:h-32 rounded-xl overflow-hidden bg-gradient-to-br from-blue-600 via-cyan-500 to-teal-400">' +
-          '<svg class="absolute inset-0 m-auto w-9 h-9 text-white/90" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 0 2-2V7m-14 3h8M7 14h8M7 17h5"/></svg>' +
-          (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />' : '') +
-          '</span>';
-        var inner = thumb +
-          '<span class="block min-w-0 space-y-1.5">' +
-          '<span class="inline-flex items-center gap-1.5"><span class="inline-block rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-cyan-300 px-2 py-0.5 text-[11px] font-extrabold">' + esc(item.date) + '</span>' + ((Date.now() - new Date(item.date + 'T00:00:00').getTime()) < 2 * 864e5 ? '<span class="new-badge">NEW</span>' : '') + '</span>' +
-          '<span class="block font-bold leading-snug text-[15px]">' + esc(item.headline_ta) + '</span>' +
-          '<span class="block text-[13px] leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2">' + esc(item.summary_ta) + '</span>' +
-          '<span class="flex flex-wrap items-center justify-between gap-2 pt-0.5">' +
-          '<span class="text-[11px] text-slate-500 dark:text-slate-400">ஆதாரம்: ' + esc(item.source_name || '') + '</span>' +
-          '<span class="text-xs font-extrabold text-blue-600 dark:text-cyan-400">முழுசா படிக்க \u2192</span></span></span>';
-        var cls = 'flex sm:flex-col gap-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-3';
-        if (href) {
-          html += '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(item.headline_ta) + ' — முழுசா படிக்க" class="' + cls +
-            ' cursor-pointer transition hover:border-blue-400 hover:shadow-md active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-blue-500">' + inner + '</a>';
-        } else {
-          html += '<article class="' + cls + '">' + inner + '</article>';
-        }
-      });
-      html += '</div></div>';
-    }
-
-    bodyEl.innerHTML = html ||
-      '<p class="text-sm text-slate-500 dark:text-slate-400">இன்றைக்கு அப்டேட் எதுவும் இல்லை.</p>';
-  }
-
-  fetch('updates.json?v=' + Date.now(), { cache: 'no-store' })
-    .then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    })
-    .then(render)
-    .catch(function () {
-      if (dateEl) dateEl.textContent = '';
-      bodyEl.innerHTML =
-        '<p class="text-sm text-slate-500 dark:text-slate-400">' +
-        'இன்றைய அப்டேட்டை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.</p>';
-    });
-})();
-</script>
-<!-- ===== /Daily Updates ===== -->
 
     <!-- Section-Wise Browser -->
     <section id="sections" class="space-y-5 scroll-mt-32 md:scroll-mt-24">
@@ -488,10 +331,179 @@
     </section>
 
 
+    <!-- Tirupur Essentials + Career entries (not vendor sections) -->
+    <div class="flex flex-wrap justify-center sm:justify-end gap-2">
+      <button id="btn-essentials" type="button" aria-haspopup="dialog"
+        class="essentials-btn flex-1 sm:flex-none justify-center inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-amber-950 px-3.5 py-1.5 text-xs sm:text-[13px] font-extrabold border border-amber-300 transition active:scale-95">
+        <i data-lucide="landmark" class="w-4 h-4"></i>
+        <span>Tirupur Essentials</span>
+        <span class="font-bold opacity-80">· முக்கிய எண்கள்</span>
+      </button>
+      <button id="btn-career" type="button" aria-haspopup="dialog"
+        class="career-btn flex-1 sm:flex-none justify-center inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white px-3.5 py-1.5 text-xs sm:text-[13px] font-extrabold border border-emerald-400 transition active:scale-95">
+        <span>💼 Career</span> <span id="career-new-badge" class="new-badge hidden">NEW</span>
+        <span class="font-bold opacity-90">· வேலைவாய்ப்பு</span>
+      </button>
+    </div>
+
+<!-- ===== Daily Updates: insert this whole block after the hero </section> ===== -->
+<section id="daily-updates" class="rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/90 shadow-xl shadow-slate-900/5 dark:shadow-blue-950/30 p-4 sm:p-6 space-y-4 scroll-mt-32 md:scroll-mt-24">
+  <div class="flex flex-wrap items-end justify-between gap-2">
+    <div>
+      <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">இன்றைய அப்டேட்</h2>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">பருத்தி தொழில் செய்திகள் மற்றும் நூல் விலை நிலவரம் (GST உட்பட)</p>
+    </div>
+    <p id="daily-updates-date" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300"></p>
+  </div>
+
+  <div id="daily-updates-body" class="space-y-5">
+    <p class="text-sm text-slate-500 dark:text-slate-400">அப்டேட் ஏற்றப்படுகிறது…</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  var bodyEl = document.getElementById('daily-updates-body');
+  var dateEl = document.getElementById('daily-updates-date');
+  if (!bodyEl) return;
+
+  function esc(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeUrl(value) {
+    try {
+      var url = new URL(String(value || ''));
+      return (url.protocol === 'https:' || url.protocol === 'http:') ? url.href : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function money(value) {
+    var n = Number(value);
+    return isFinite(n) ? '₹' + n.toLocaleString('en-IN') : esc(value);
+  }
+
+  function sourceLink(name, url) {
+    var href = safeUrl(url);
+    if (!href) return esc(name);
+    return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" ' +
+      'class="font-semibold text-blue-600 dark:text-cyan-400 hover:underline">' + esc(name) + '</a>';
+  }
+
+  function render(data) {
+    if (dateEl) dateEl.textContent = data && data.date ? data.date : '';
+
+    var yarnHtml = ''; var newsHtml = '';
+    var yarn = (data && data.yarn_rates) || {};
+    var rows = Array.isArray(yarn.rows) ? yarn.rows : [];
+
+    if (rows.length) {
+      yarnHtml += '<div class="space-y-3">';
+      yarnHtml += '<div class="flex flex-wrap items-center justify-between gap-2">' +
+        '<h3 class="text-base sm:text-lg font-bold">நூல் விலை நிலவரம் (GST உட்பட)</h3>' +
+        '<span class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">' +
+        esc(yarn.as_of || '') + ' நிலவரம் · ' + sourceLink(yarn.source_name || '', yarn.source_url) +
+        '</span></div>';
+      yarnHtml += '<div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-800">' +
+        '<table class="w-full min-w-[340px] text-sm">' +
+        '<thead><tr class="bg-slate-100 dark:bg-slate-950/70 text-left">' +
+        '<th class="px-3 sm:px-4 py-1.5 font-bold">கவுண்ட்</th>' +
+        '<th class="px-3 sm:px-4 py-1.5 font-bold">VL</th>' +
+        '<th class="px-3 sm:px-4 py-1.5 font-bold">RL</th>' +
+        '<th class="px-3 sm:px-4 py-1.5 font-bold">GL</th>' +
+        '<th class="px-3 sm:px-4 py-1.5 font-bold">SLUB</th>' +
+        '</tr></thead><tbody>';
+      rows.forEach(function (row, i) {
+        yarnHtml += '<tr class="' + (i % 2 ? 'bg-slate-50 dark:bg-slate-950/40' : '') +
+          ' border-t border-slate-200/70 dark:border-slate-800/70">' +
+          '<td class="px-3 sm:px-4 py-1.5 font-semibold">' + esc(row.count) + '</td>' +
+          '<td class="px-3 sm:px-4 py-1.5">' + (row.vl == null ? '–' : money(row.vl)) + '</td>' +
+          '<td class="px-3 sm:px-4 py-1.5">' + (row.rl == null ? '–' : money(row.rl)) + '</td>' +
+          '<td class="px-3 sm:px-4 py-1.5">' + (row.gl == null ? '–' : money(row.gl)) + '</td>' +
+          '<td class="px-3 sm:px-4 py-1.5">' + (row.slub == null ? '–' : money(row.slub)) + '</td></tr>';
+      });
+      yarnHtml += '</tbody></table></div>';
+      if (yarn.note_ta) {
+        yarnHtml += '<p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">' + esc(yarn.note_ta) + '</p>';
+      }
+      yarnHtml += '</div>';
+    }
+
+    var news = (data && Array.isArray(data.news)) ? data.news.slice() : [];
+    news.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+    if (news.length) {
+      newsHtml += '<div class="space-y-3"><h3 class="text-base sm:text-lg font-bold">பருத்தி தொழில் செய்திகள்</h3>' +
+        '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">';
+      news.forEach(function (item) {
+        var href = safeUrl(item.source_url);
+        var img = '';
+        try {
+          var iu = new URL(String(item.image_url || ''));
+          if (iu.protocol === 'https:') img = iu.href;
+        } catch (e) { img = ''; }
+        var thumb = '<span class="relative block shrink-0 w-20 h-20 sm:w-full sm:h-24 rounded-xl overflow-hidden bg-gradient-to-br from-blue-600 via-cyan-500 to-teal-400">' +
+          '<svg class="absolute inset-0 m-auto w-9 h-9 text-white/90" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 0 2-2V7m-14 3h8M7 14h8M7 17h5"/></svg>' +
+          (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />' : '') +
+          '</span>';
+        var inner = thumb +
+          '<span class="block min-w-0 space-y-1.5">' +
+          '<span class="inline-flex items-center gap-1.5"><span class="inline-block rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-cyan-300 px-2 py-0.5 text-[11px] font-extrabold">' + esc(item.date) + '</span>' + ((Date.now() - new Date(item.date + 'T00:00:00').getTime()) < 2 * 864e5 ? '<span class="new-badge">NEW</span>' : '') + '</span>' +
+          '<span class="block font-bold leading-snug text-[14px]">' + esc(item.headline_ta) + '</span>' +
+          '<span class="block text-[13px] leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2">' + esc(item.summary_ta) + '</span>' +
+          '<span class="flex flex-wrap items-center justify-between gap-2 pt-0.5">' +
+          '<span class="text-[11px] text-slate-500 dark:text-slate-400">ஆதாரம்: ' + esc(item.source_name || '') + '</span>' +
+          '<span class="text-xs font-extrabold text-blue-600 dark:text-cyan-400">முழுசா படிக்க \u2192</span></span></span>';
+        var cls = 'flex sm:flex-col gap-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-2.5';
+        if (href) {
+          newsHtml += '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(item.headline_ta) + ' — முழுசா படிக்க" class="' + cls +
+            ' cursor-pointer transition hover:border-blue-400 hover:shadow-md active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-blue-500">' + inner + '</a>';
+        } else {
+          newsHtml += '<article class="' + cls + '">' + inner + '</article>';
+        }
+      });
+      newsHtml += '</div></div>';
+    }
+
+    var html = newsHtml + yarnHtml;
+    bodyEl.innerHTML = html ||
+      '<p class="text-sm text-slate-500 dark:text-slate-400">இன்றைக்கு அப்டேட் எதுவும் இல்லை.</p>';
+  }
+
+  fetch('updates.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(render)
+    .catch(function () {
+      if (dateEl) dateEl.textContent = '';
+      bodyEl.innerHTML =
+        '<p class="text-sm text-slate-500 dark:text-slate-400">' +
+        'இன்றைய அப்டேட்டை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.</p>';
+    });
+})();
+</script>
+<!-- ===== /Daily Updates ===== -->
+
     <!-- Textile Guide content -->
-    <section id="textile-guide" class="rounded-3xl p-5 sm:p-8 scroll-mt-32 md:scroll-mt-24 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-      <h2 class="text-lg sm:text-xl font-extrabold text-slate-800 dark:text-slate-100">🧵 Tirupur Textile Guide · டெக்ஸ்டைல் வழிகாட்டி</h2>
-      <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Yarn count, GSM, knitting unit தேர்வு, dyeing மற்றும் compacting — திருப்பூர் fabric வேலையில் தினமும் தேவைப்படும் நடைமுறைத் தகவல்கள் எளிய தமிழிலும் English-இலும். உதாரணமாக 100% cotton 160 GSM single jersey-க்கு 30s count, 28 gauge, 27–27.5 loop length என்ற setting ஏன் பயன்படுகிறது என்பதை விளக்கியுள்ளோம்.</p>
+    <section id="textile-guide" class="rounded-3xl p-5 sm:p-6 scroll-mt-32 md:scroll-mt-24 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-800 dark:text-slate-100">📚 Tirupur Textile Study Guide · படிப்பு தொகுப்பு</h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Formulas, experiments, 4-point system, quality checks, vendor management, merchandising, costing — fabric வேலைக்குத் தேவையான முழு study material ஒரே இடத்தில்.</p>
+      <div class="flex flex-wrap gap-2 mt-4 text-xs font-bold">
+        <a href="/guide.html#formulas" class="px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-cyan-300 border border-blue-200 dark:border-blue-900">Formulas</a>
+        <a href="/guide.html#fourpoint" class="px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-cyan-300 border border-blue-200 dark:border-blue-900">4-Point System</a>
+        <a href="/guide.html#quality" class="px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-cyan-300 border border-blue-200 dark:border-blue-900">Quality Checks</a>
+        <a href="/guide.html#experiments" class="px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-cyan-300 border border-blue-200 dark:border-blue-900">Experiments</a>
+        <a href="/guide.html#vendor" class="px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-cyan-300 border border-blue-200 dark:border-blue-900">Vendor Management</a>
+        <a href="/guide.html#aql" class="px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-cyan-300 border border-blue-200 dark:border-blue-900">AQL</a>
+      </div>
       <a href="/guide.html" class="inline-flex items-center gap-2 mt-4 px-5 py-3 rounded-xl text-xs font-extrabold bg-blue-700 text-white hover:bg-blue-600 transition">Guide படிக்கவும் · Read the Guide →</a>
     </section>
 
@@ -754,7 +766,7 @@
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold ${escapeHtml(meta.badge)}">${escapeHtml(it.category)}</span>
             <button data-save="${escapeHtml(it.id)}" aria-label="Save vendor" class="btn-save p-1.5 -m-1 rounded-lg ${saved ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'}"><i data-lucide="bookmark" class="w-4.5 h-4.5 w-[18px] h-[18px]"></i></button>
           </div>
-          <h3 class="font-display text-[15px] font-extrabold leading-snug text-slate-900 dark:text-white break-words">${escapeHtml(it.name)}</h3>
+          <h3 class="font-display text-[14px] font-extrabold leading-snug text-slate-900 dark:text-white break-words">${escapeHtml(it.name)}</h3>
           ${it.address ? `<p class="flex items-start gap-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300"><i data-lucide="map-pin" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-blue-500"></i><span class="break-words">${escapeHtml(it.address)}</span></p>` : ''}
           ${cleanNotes(it.notes) ? `<p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400 line-clamp-2">${escapeHtml(cleanNotes(it.notes))}</p>` : ''}
           <div class="mt-auto pt-2.5 border-t border-slate-100 dark:border-slate-800 space-y-2">
@@ -1024,7 +1036,7 @@
           + (e.name_ta ? '<div class="text-xs font-semibold text-slate-500 dark:text-slate-400 leading-snug">' + escapeHtml(e.name_ta) + '</div>' : '')
           + (place ? '<div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 flex items-start gap-1"><i data-lucide="map-pin" class="w-3 h-3 mt-0.5 shrink-0"></i><span>' + escapeHtml(place) + '</span></div>' : '')
           + (e.address ? '<div class="text-[11px] text-slate-400 dark:text-slate-500 leading-snug">' + escapeHtml(e.address) + '</div>' : '')
-          + '<div class="mt-auto pt-2 flex items-center justify-between gap-2"><span class="font-extrabold text-[15px] tracking-wide">' + escapeHtml(e.phone) + '</span>'
+          + '<div class="mt-auto pt-2 flex items-center justify-between gap-2"><span class="font-extrabold text-[14px] tracking-wide">' + escapeHtml(e.phone) + '</span>'
           + '<a href="tel:' + escapeHtml(tel) + '" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-4 py-2.5 shadow shadow-emerald-600/25 active:scale-95 transition"><i data-lucide="phone" class="w-3.5 h-3.5"></i>Call</a></div>'
           + '</div>';
       };
