@@ -1428,6 +1428,8 @@
     <button type="button" data-q="Vendor eppadi theduvathu?">🔎 Vendor search</button>
     <button type="button" data-q="4 point system enna?">🔍 4-Point</button>
     <button type="button" data-q="Dyeing quality check enna?">🎨 Dyeing QC</button>
+    <button type="button" data-q="300 GSM polyfleece yarn count GG suggest pannu">🧥 300 GSM Fleece</button>
+    <button type="button" data-q="GSM count GG suggestion table sollu">📐 GSM Table</button>
   </div>
   <form id="askai-form"><input id="askai-input" type="text" autocomplete="off" placeholder="Kelvi kelunga… Tamil / English ✨"><button id="askai-send" type="submit" aria-label="Send">➤</button></form>
 </div>
@@ -1467,6 +1469,13 @@ async function answer(raw){
     return E?'Naan FMG Assistant ✨ Fabric Manager’s Guide-oda Ask AI. Textile kelvi edhuva irundhalum, stylish-a reply panren! 🧶':'Naan FMG Assistant ✨ Fabric Manager’s Guide-oda Ask AI. Textile kelvi edhuva irundhalum, stylish-a reply panren! 🧶';
   if(has(q,'160')&&has(q,'gsm','setting','jersey','loop','gauge','count'))
     return E?'For 100% cotton 160 GSM single jersey, Karthi’s practical setting: 30s count, 28 gauge, loop length 27–27.5 (2.70–2.75 mm). Always confirm with a trial + GSM/shrinkage test before bulk. 🧶':'100% cotton 160 GSM single jersey-ku Karthi practical setting: 30s count, 28 gauge, loop length 27–27.5 (2.70–2.75 mm). Bulk-ku munnadi trial + GSM/shrinkage test confirm pannunga 🧶';
+
+  if((has(q,'cvc')||(has(q,'60')&&has(q,'40')))&&(has(q,'fleece','face','loop','semi','denier','count')))
+    return E?'✨ 60/40 CVC fleece — starting construction:\n🧶 Face: CVC 60/40, 20s Ne\n🪢 Tie: 100% polyester 75D\n🔁 Loop: 100% polyester 150D (300D trial for softer, bulkier back)\n⚙️ Machine: 20 GG / 22 GG, brushed + compacted\n\nNote: loop-um 60/40-na denier/consumption maarum. Trial-la GSM + shrinkage confirm pannunga! 💪':'✨ 60/40 CVC fleece — starting construction:\n🧶 Face: CVC 60/40, 20s Ne\n🪢 Tie: 100% polyester 75D\n🔁 Loop: 100% polyester 150D (soft/bulky back-ku 300D trial)\n⚙️ Machine: 20 GG / 22 GG, brushed + compacted\n\nNote: loop-um 60/40-na denier/consumption maarum. Trial-la GSM + shrinkage confirm pannunga! 💪';
+  if(has(q,'polyfleece','poly fleece','fleece'))
+    return E?'✨ 300 GSM polyfleece (3-thread) — super starting setting:\n🧶 Face: 150D/48F DTY\n🪢 Tie: 75D/36F FDY\n🔁 Back/loop: 150D/144F DTY (brushed)\n⚙️ Machine: 22 GG best balance (20 GG heavy, 24 GG-um possible)\n💰 Yarn rate: approx ₹115–130/kg budget (quality/GST/freight poruthu maarum)\n\n2-thread-na setting maarum. Bulk-ku munnadi trial + GSM check must! 🧥':'✨ 300 GSM polyfleece (3-thread) — super starting setting:\n🧶 Face: 150D/48F DTY\n🪢 Tie: 75D/36F FDY\n🔁 Back/loop: 150D/144F DTY (brushed)\n⚙️ Machine: 22 GG best balance (20 GG heavy, 24 GG-um possible)\n💰 Yarn rate: approx ₹115–130/kg budget (quality/GST/freight poruthu maarum)\n\n2-thread-na setting maarum. Bulk-ku munnadi trial + GSM check must! 🧥';
+  if(has(q,'suggest','recommend','table','setting sollu','count sollu','gg sollu')||(has(q,'jersey','rib','interlock','pique','pikay')&&has(q,'gsm','count','gauge','gg','suggest')))
+    return E?'📐 GSM → Count / GG starting table (trial must!):\n\n👕 Single Jersey\n• 140–160 GSM: 30s · 28 GG\n• 160–180 GSM: 26s/28s · 24/28 GG\n• 180–220 GSM: 24s · 24 GG\n• 220–260 GSM: 20s · 20/24 GG\n\n🧶 Rib (collar/cuff/body)\n• 180–240 GSM: 30s/26s · 18/20 GG\n• 240–320 GSM: 24s/20s · 16/18 GG\n\n🔀 Interlock\n• 180–220 GSM: 36s/40s · 24/28 GG\n• 220–280 GSM: 30s/32s · 24 GG\n\n🐊 Pique\n• 180–220 GSM: 30s · 24/28 GG\n• 220–260 GSM: 24s/26s · 24 GG\n\n🧥 Fleece\n• 260–320 GSM: face 20s CVC / 150D poly · tie 75D · loop 150D · 20/22 GG\n• 320–380 GSM: face 20s · tie 75D · loop 200–300D · 20 GG\n\n⚠️ Idhu starting point dhaan — machine dia, stitch/loop length, dyeing loss poruthu GSM maarum. Trial + GSM/shrinkage test confirm pannunga! ✨':'📐 GSM → Count / GG starting table (trial must!):\n\n👕 Single Jersey\n• 140–160 GSM: 30s · 28 GG\n• 160–180 GSM: 26s/28s · 24/28 GG\n• 180–220 GSM: 24s · 24 GG\n• 220–260 GSM: 20s · 20/24 GG\n\n🧶 Rib (collar/cuff/body)\n• 180–240 GSM: 30s/26s · 18/20 GG\n• 240–320 GSM: 24s/20s · 16/18 GG\n\n🔀 Interlock\n• 180–220 GSM: 36s/40s · 24/28 GG\n• 220–280 GSM: 30s/32s · 24 GG\n\n🐊 Pique\n• 180–220 GSM: 30s · 24/28 GG\n• 220–260 GSM: 24s/26s · 24 GG\n\n🧥 Fleece\n• 260–320 GSM: face 20s CVC / 150D poly · tie 75D · loop 150D · 20/22 GG\n• 320–380 GSM: face 20s · tie 75D · loop 200–300D · 20 GG\n\n⚠️ Idhu starting point dhaan — machine dia, stitch/loop length, dyeing loss poruthu GSM maarum. Trial + GSM/shrinkage test confirm pannunga! ✨';
   if(has(q,'tex')&&n.length){var ne=n[0];return 'Tex = 590.5 ÷ Ne = 590.5 ÷ '+ne+' = '+(590.5/ne).toFixed(2)+' tex. (Ne adhigam-na yarn mellisu 😊)';}
   if(has(q,'gsm')&&has(q,'formula','calculate','eppadi','how'))
     return E?'GSM = fabric weight (g) ÷ area (m²). GSM cutter (100 cm²) sample weight × 100 = GSM. Example: 1.6 g sample → 160 GSM.':'GSM = fabric weight (g) ÷ area (m²). GSM cutter (100 cm²) sample weight × 100 = GSM. Example: 1.6 g-na 160 GSM.';
@@ -1495,7 +1504,7 @@ async function answer(raw){
     return E?'Emergency: 112 · Fire 101 · Ambulance 108. More Tirupur numbers are in the amber 🏛 Tirupur Essentials pill at the top.':'Emergency: 112 · Fire 101 · Ambulance 108. Innum Tirupur numbers mela amber 🏛 Tirupur Essentials pill-la irukku.';
   if(has(q,'thanks','nandri','super','nalla irukku'))
     return E?'Thank you! 😊 Ask me anything textile — I’m here to reply.':'Nandri! 😊 Textile pathi edhu venumnaalum kelunga — reply panna naan irukken.';
-  return E?'Good question! 😊 I can reply about: vendors, jobs, yarn rates, GSM/count/loop, 4-point, AQL, dyeing, compacting, quality checks and the Study Guide. Try “160 GSM setting enna?” or “30s yarn rate”.':'Nalla kelvi! 😊 Naan reply panna mudiyum: vendors, jobs, yarn rates, GSM/count/loop, 4-point, AQL, dyeing, compacting, quality checks, Study Guide. “160 GSM setting enna?” illa “30s yarn rate” nu try pannunga.';
+  return E?'Good question! 😊 I can reply about: vendors, jobs, yarn rates, GSM/count/loop, 4-point, AQL, dyeing, compacting, quality checks and the Study Guide. Try “300 GSM polyfleece setting?”, “GSM count GG table” or “30s yarn rate”.':'Nalla kelvi! 😊 Naan reply panna mudiyum: vendors, jobs, yarn rates, GSM/count/loop, 4-point, AQL, dyeing, compacting, quality checks, Study Guide. “300 GSM polyfleece setting?”, “GSM count GG table” illa “30s yarn rate” nu try pannunga.';
 }
 async function ask(text){
   text=(text||'').trim();if(!text)return;
@@ -1506,7 +1515,7 @@ async function ask(text){
 }
 btn.addEventListener('click',function(){
   panel.classList.toggle('open');
-  if(panel.classList.contains('open')&&!opened){opened=true;add('Vanakkam! ✨ Naan FMG Assistant. Kelvi kelunga, super-a reply panren! 🧶\n\nTry: “160 GSM setting enna?” · “30s yarn rate” · “Jobs irukka?”','bot');}
+  if(panel.classList.contains('open')&&!opened){opened=true;add('Vanakkam! ✨ Naan FMG Assistant. Kelvi kelunga, super-a reply panren! 🧶\n\nTry: “300 GSM polyfleece setting?” · “160 GSM setting enna?” · “30s yarn rate”','bot');}
   if(panel.classList.contains('open'))input.focus();
 });
 document.getElementById('askai-close').addEventListener('click',function(){panel.classList.remove('open');});
