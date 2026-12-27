@@ -1427,9 +1427,11 @@
     <button type="button" data-q="Jobs irukka?">💼 Jobs</button>
     <button type="button" data-q="Vendor eppadi theduvathu?">🔎 Vendor search</button>
     <button type="button" data-q="4 point system enna?">🔍 4-Point</button>
-    <button type="button" data-q="Dyeing quality check enna?">🎨 Dyeing QC</button>
     <button type="button" data-q="300 GSM polyfleece yarn count GG suggest pannu">🧥 300 GSM Fleece</button>
     <button type="button" data-q="GSM count GG suggestion table sollu">📐 GSM Table</button>
+    <button type="button" data-q="Dyeing quality check enna?">🎨 Dyeing</button>
+    <button type="button" data-q="Printing types sollu">🖨️ Printing</button>
+    <button type="button" data-q="Quality check enna?">✅ Quality</button>
   </div>
   <form id="askai-form"><input id="askai-input" type="text" autocomplete="off" placeholder="Kelvi kelunga… Tamil / English ✨"><button id="askai-send" type="submit" aria-label="Send">➤</button></form>
 </div>
@@ -1459,6 +1461,53 @@ async function jobsAnswer(q,E){
     return (E?'Yes! ':'Aama! ')+jobs.length+(E?' vacancies are listed now ('+(j.date||'')+').\n':' vacancies ippo irukku ('+(j.date||'')+').\n')+top+(E?'\nTap the green 💼 Career pill at the top — Fabric and Merchandiser have separate filters. All the best! 💪':'\nMela green 💼 Career pill-a tap pannunga — Fabric, Merchandiser thani filter irukku. All the best! 💪');
   }catch(e){return E?'Tap the green 💼 Career pill at the top for today’s Tirupur jobs.':'Mela green 💼 Career pill tap panna innaiku Tirupur jobs varum.';}
 }
+var KB=[
+[['cotton fibre','cotton fiber','paruthi','micronaire','staple length','combed','carded'],'🌿 Cotton basics:\n• Staple length adhigam = strong, smooth yarn\n• Micronaire: fineness + maturity (podhuva 3.5–4.9 nalla range)\n• Combed: short fibre remove, smooth/strong, cost adhigam\n• Carded: normal, konjam hairy, cost kammi\n• Moisture regain ~8.5% — absorbency super, shrinkage care venum'],
+[['polyester','poly fibre','dty','fdy','filament'],'🧵 Polyester:\n• DTY = textured, soft/bulky (fleece, jersey)\n• FDY = flat, smooth/shiny (tie yarn, lining)\n• Moisture regain ~0.4% — seekiram dry aagum, absorbency kammi\n• Heat-set panna width/GSM stable, disperse dye dhaan\n• Denier adhigam = yarn thick/heavy'],
+[['viscose','rayon','modal','tencel','lyocell','bamboo','ecovero','livaeco'],'🌱 Regenerated fibres:\n• Viscose: soft, drape super, wet strength kammi, shrinkage adhigam\n• Modal: viscose vida strong, soft, pilling kammi\n• Tencel/Lyocell: strong wet-um, smooth, cost adhigam\n• Bamboo viscose: soft feel, process chemical care\n• Ellame reactive dye, moisture regain ~11–13%'],
+[['elastane','spandex','lycra','stretch'],'🤸 Elastane/Spandex:\n• 3–7% podhuva jersey/rib-la stretch + recovery-ku\n• Core-spun / plating-la use pannuvanga\n• Heat adhigam-na strength pogum — dyeing/finishing temp care\n• 20D/30D/40D common, GSM adhigam-na denier adhigam'],
+[['nylon','polyamide'],'🧶 Nylon:\n• Strong, abrasion resistance super, moisture regain ~4–4.5%\n• Acid dye, heat sensitive\n• Swimwear, activewear, lace-la common'],
+[['blend','cvc','pc fabric','pv fabric','melange','tri blend','tri-blend'],'🔀 Blends:\n• CVC = cotton adhigam (eg 60/40 cotton/poly)\n• PC = poly adhigam (65/35 poly/cotton)\n• PV = poly/viscose 65/35\n• Melange: dyed fibre mix panni heather look\n• Blend dyeing: rendu fibre-kum dye sequence plan pannanum'],
+[['ring spun','oe yarn','open end','compact yarn','slub yarn','core spun','yarn type','yarn types'],'🧶 Yarn types:\n• Ring: strong, smooth, regular fabric-ku best\n• OE (Open End): bulky, hairy, cost kammi, heavy GSM-ku ok\n• Compact: hairiness romba kammi, smooth, pilling kammi\n• Slub: thick-thin effect, fashion look\n• Core-spun: elastane core + cotton cover (stretch)'],
+[['twist','s twist','z twist','csp','uster','cv%','hairiness'],'🌀 Yarn quality:\n• S/Z twist direction, spirality-ku effect irukku\n• CSP = count × lea strength (yarn strength measure)\n• Uster CV% kammi-na yarn evenness nalla irukku\n• Hairiness adhigam-na pilling + appearance problem'],
+[['single jersey','jersey fabric'],'👕 Single Jersey:\n• Light, curl aagum edge, T-shirt main fabric\n• 140–160 GSM: 30s · 28 GG (160 GSM-na loop 27–27.5)\n• Spirality/shrinkage control mukkiyam, compacting must'],
+[['rib fabric','1x1 rib','2x1 rib','rib count'],'🧶 Rib:\n• 1x1 / 2x1 rib: stretch + recovery super, collar/cuff/body\n• 180–240 GSM: 30s/26s · 18/20 GG\n• 240–320 GSM: 24s/20s · 16/18 GG\n• Width relaxation aprom dhaan GSM final'],
+[['interlock'],'🔀 Interlock:\n• Rendu side-um smooth, curl illa, stable fabric\n• 180–220 GSM: 36s/40s · 24/28 GG\n• 220–280 GSM: 30s/32s · 24 GG\n• Polo, innerwear, babywear-ku super'],
+[['pique','piqué','lacoste'],'🐊 Pique:\n• Honeycomb texture, polo T-shirt fabric\n• 180–220 GSM: 30s · 24/28 GG\n• 220–260 GSM: 24s/26s · 24 GG\n• Collar match shade care pannanum'],
+[['french terry','terry fabric','loop fabric'],'🧥 French Terry:\n• Back-la loop, front smooth, sweatshirt fabric\n• Face cotton/CVC 20s–26s, loop poly/cotton, tie 75D\n• Brushed panna fleece aagum, brush illama terry'],
+[['waffle','mesh fabric','jacquard','velour','spacer','scuba','pointelle','plated'],'✨ Special structures:\n• Waffle: thermal texture\n• Mesh: holes, ventilation, sportswear\n• Jacquard: design weave/knit pattern\n• Velour: soft pile, shiny\n• Spacer/Scuba: thick, stable, structure look\n• Plated: rendu yarn, face/back vera colour/fibre'],
+[['knitting defect','needle line','drop stitch','hole fabric','barre','oil stain knitting'],'⚠️ Knitting defects:\n• Needle line: bent/damaged needle\n• Drop stitch/hole: needle latch, yarn break\n• Barre: yarn lot/tension difference\n• Oil stain: machine oil, cleaning schedule\n• Grey inspection-la dhaan catch pannanum, dyeing-ku munnadi'],
+[['gauge','gg enna','machine gauge'],'⚙️ Gauge (GG):\n• 1 inch-la evlo needle nu artham\n• GG adhigam = fine fabric, melliya yarn\n• 28 GG jersey, 24 GG medium, 20/22 GG fleece/heavy\n• Yarn count gauge-ku match aaganum, illana hole/defect'],
+[['loop length','stitch length'],'📏 Loop/Stitch length:\n• Loop adhigam = loose, light, shrinkage adhigam\n• Loop kammi = tight, heavy, GSM adhigam\n• 160 GSM cotton jersey: 27–27.5 (2.70–2.75 mm)\n• Ella feeder-um same loop check pannanum'],
+[['reactive dye','disperse dye','vat dye','acid dye','pigment dye','dye type','which dye'],'🎨 Dye by fibre:\n• Cotton/viscose/modal: Reactive (vat-um)\n• Polyester: Disperse\n• Nylon: Acid\n• Pigment: print/coating, wash fastness care\n• Blend-na rendu dye process sequence mukkiyam'],
+[['lab dip','shade match','metamerism','colour match','color match'],'🎨 Lab dip / Shade:\n• Bulk-ku munnadi lab dip approval must\n• D65 + store light rendu-layum check (metamerism)\n• Shade band lot-to-lot maintain pannanum\n• Buyer standard swatch-oda compare, eye + spectro'],
+[['fastness','crocking','rubbing fastness','washing fastness','colour bleed','color bleed'],'🧪 Fastness:\n• Rubbing (dry/wet), washing, perspiration, light\n• Dark shade-la wet rubbing care adhigam\n• Proper washing-off illana colour bleed aagum\n• Buyer grade spec follow pannanum'],
+[['printing','chest print','rotary print','digital print','dtg','dtf','sublimation','discharge print','puff print','foil'],'🖨️ Printing:\n• Chest screen: bulk, cost kammi\n• Rotary: all-over, periya lot\n• Digital/DTG: small lot, photo design\n• DTF: transfer, stretch fabric-ku ok\n• Sublimation: polyester mattum\n• Discharge: dark cotton-la soft print\n• Puff/foil/flock: special effect, wash care'],
+[['finishing','stenter','heat set','calender','enzyme','bio polish','silicone softener','softener'],'✨ Finishing:\n• Stenter: width/GSM set, heat-set poly-ku\n• Compacting: shrinkage control\n• Calender: smooth/shine\n• Enzyme/bio-polish: hairiness/pilling kammi\n• Silicone softener: soft hand-feel, shade change check'],
+[['wicking','antimicrobial','upf','anti pilling','functional finish','moisture management'],'🏃 Functional finishes:\n• Wicking: sweat veliya kondu pogum\n• Antimicrobial: smell control\n• UPF: sun protection\n• Anti-pilling: surface clean-a irukkum\n• Wash durability buyer spec-la check pannanum'],
+[['pilling'],'🧶 Pilling:\n• Short fibre + hairiness + rubbing-na pill varum\n• Combed/compact yarn, enzyme finish help pannum\n• Martindale test-la grade check'],
+[['shrinkage'],'📐 Shrinkage:\n• Wash aprom length/width % kammi aaguradhu\n• Formula: (before−after)÷before×100\n• Compacting + relaxation control pannum\n• Buyer spec podhuva ±5% kulla'],
+[['spirality','twisting','torque'],'🌀 Spirality:\n• Wash aprom side seam suthuradhu\n• Yarn twist, loop length, compacting effect\n• % measure panni buyer spec check pannanum'],
+[['gsm test','bursting','tensile','tear strength','lab test','test enna'],'🧪 Lab tests:\n• GSM cutter, shrinkage, spirality\n• Bursting strength (knit), tensile/tear (woven)\n• Crocking, washing fastness, pilling\n• pH, formaldehyde, AZO (compliance)'],
+[['aql'],'🔍 AQL:\n• Acceptable Quality Level\n• Critical 0, Major 2.5, Minor 4.0 podhuva\n• Lot size + General II level vechu sample size'],
+[['4 point','4-point','four point'],'🔍 4-Point:\n• Defect ≤3 inch=1, 3–6=2, 6–9=3, >9=4 points\n• Points/100 sq.yd = total×3600÷(width inch×length yd)\n• ≤40 podhuva accept (buyer final)'],
+[['needle policy','metal detection','broken needle'],'🪡 Needle policy:\n• Broken needle register, ella piece-um kandupudikkanum\n• Metal detector final packing-ku munnadi\n• Buyer compliance-la romba mukkiyam'],
+[['gots','oeko','oeko-tex','grs','zdhc','organic cotton','bci','compliance','certificate'],'📜 Compliance:\n• GOTS: organic ≥95% (label) / ≥70% (made with)\n• OEKO-TEX 100: harmful substance illa\n• GRS: recycled ≥20% / logo ≥50%\n• ZDHC MRSL: chemical restriction\n• BCI: Better Cotton, organic illa — rendu vera'],
+[['stitch type','spi','sewing','overlock','flatlock','single needle'],'🧵 Garmenting:\n• 301 lockstitch, 401 chain, 504/514 overlock, 406/605 flatlock\n• SPI: inch-ku stitch count, fabric poruthu\n• Needle size fabric GSM poruthu select pannanum\n• Marker efficiency adhigam-na fabric waste kammi'],
+[['marker','consumption','fabric consumption','evlo fabric','per piece'],'✂️ Consumption:\n• Per piece fabric = pattern area + wastage %\n• GSM vechu weight: area(m²)×GSM÷1000 = kg\n• Marker efficiency, width, shrinkage allowance serkkanum\n• Cutting-ku munnadi lay plan check must'],
+[['costing','cost calculate','price calculate','fabric cost'],'💰 Costing:\n• Yarn cost + knitting + dyeing/finishing + wastage\n• Fleece: face/tie/loop % pirichu calculate pannanum\n• GSM/width maarina cost maarum\n• Rate ellame date-oda confirm, pazhaya rate use pannaadhinga'],
+[['merchandiser','merchandising','tna','time and action','buyer approval'],'💼 Merchandising:\n• TNA plan: order to shipment date track\n• Lab dip, strike-off, PP sample approval sequence\n• Buyer comment clear-a document pannanum\n• Delay-na munnadiye inform, last minute surprise vendaam'],
+[['vendor management','vendor select','supplier select','scorecard'],'🤝 Vendor management:\n• Quality, delivery, price, communication scorecard\n• Backup vendor eppovum ready\n• Advance kudutha receipt/agreement must\n• Yarn accounting lot-wise clear-a vechukanum'],
+[['washing garment','garment wash','enzyme wash','stone wash'],'👖 Garment washing:\n• Enzyme: soft, fade effect\n• Stone: heavy fade, strength check\n• Wash aprom measurement + shade check must\n• Shrinkage allowance pattern-la serkkanum'],
+[['effluent','etp','dyeing water','pollution'],'💧 Effluent:\n• Dyeing water ETP-la treat pannanum\n• ZDHC chemical list follow pannanum\n• Colour/pH discharge norm buyer + govt spec'],
+[['count conversion','ne to tex','tex to denier','denier conversion','yarn count system'],'🔢 Count conversion:\n• Tex = 590.5 ÷ Ne\n• Denier = Tex × 9\n• Ne adhigam = yarn mellisu, Denier adhigam = yarn thick'],
+[['production calculate','kg per day','knitting production'],'🏭 Knitting production:\n• RPM, dia, gauge, loop length, efficiency poruthu kg/day maarum\n• Trial production vechu dhaan commit pannanum\n• Yarn stock + machine downtime plan serkkanum'],
+[['liquor ratio','mlr','dye owf','owf'],'🧪 Dyeing calculation:\n• Liquor ratio = water : fabric weight (eg 1:8)\n• Dye % owf = dye weight ÷ fabric weight ×100\n• Salt/soda recipe shade depth poruthu'],
+[['quality check','qc check','inspection check','defect check'],'✅ Quality checks:\n• Yarn: count, CSP, shade\n• Grey: GSM, width, defects\n• Dyed: shade, fastness, shrinkage, GSM\n• Garment: measurement, SPI, AQL final'],
+[['compacting'],'🗜️ Compacting:\n• Shrinkage + spirality control, GSM/width stable\n• Before/after GSM, width, shrinkage % check\n• Over-compact panna hand-feel hard aagum'],
+[['dyeing quality','dyeing check','dyeing qc'],'🎨 Dyeing QC:\n• Lab dip approval, shade D65+store light\n• Fastness, pH, GSM, shrinkage after dyeing\n• Lot-to-lot shade band maintain pannanum'],
+];
+function kbAnswer(q){for(var i=0;i<KB.length;i++){for(var j=0;j<KB[i][0].length;j++){if(q.indexOf(KB[i][0][j])>-1)return KB[i][1]+'\n\nInnum detail venumna Study Guide (guide.html) paarunga 📚';}}return null;}
 async function answer(raw){
   var q=' '+raw.toLowerCase().replace(/\s+/g,' ')+' ',E=en(q),n=nums(q);
   if(has(q,'edit','delete','change pannu','maathu','add pannu','remove','update pannu','website la podu','listing add'))
@@ -1486,6 +1535,7 @@ async function answer(raw){
     return E?'4-Point system: defect size ≤3" = 1 pt, >3–6" = 2, >6–9" = 3, >9" = 4. Points/100 sq.yd = (total points × 3600) ÷ (width" × length yd). Give me points, width, length — I’ll calculate! 🔍':'4-Point system: defect ≤3" = 1 pt, >3–6" = 2, >6–9" = 3, >9" = 4. Points/100 sq.yd = (total points × 3600) ÷ (width" × length yd). Points, width, length sollunga — calculate panren! 🔍';
   }
   if(has(q,'aql'))return E?'AQL = Acceptable Quality Level. Common garment AQL: Critical 0, Major 2.5, Minor 4.0 (buyer decides). Sample size comes from lot size + inspection level (usually General II).':'AQL = Acceptable Quality Level. Garment-la podhuva Critical 0, Major 2.5, Minor 4.0 (buyer dhaan decide pannuvar). Sample size lot size + inspection level (podhuva General II) vechu varum.';
+  var kb=kbAnswer(q); if(kb)return kb;
   if(has(q,'yarn','nool','rate','vilai','price'))return yarnAnswer(q,E);
   if(has(q,'job','velai','vacancy','career','work venum'))return jobsAnswer(q,E);
   if(has(q,'vendor','knitting unit','dyeing unit','compacting unit','supplier','mill thedu','theduvathu','search'))
@@ -1504,7 +1554,7 @@ async function answer(raw){
     return E?'Emergency: 112 · Fire 101 · Ambulance 108. More Tirupur numbers are in the amber 🏛 Tirupur Essentials pill at the top.':'Emergency: 112 · Fire 101 · Ambulance 108. Innum Tirupur numbers mela amber 🏛 Tirupur Essentials pill-la irukku.';
   if(has(q,'thanks','nandri','super','nalla irukku'))
     return E?'Thank you! 😊 Ask me anything textile — I’m here to reply.':'Nandri! 😊 Textile pathi edhu venumnaalum kelunga — reply panna naan irukken.';
-  return E?'Good question! 😊 I can reply about: vendors, jobs, yarn rates, GSM/count/loop, 4-point, AQL, dyeing, compacting, quality checks and the Study Guide. Try “300 GSM polyfleece setting?”, “GSM count GG table” or “30s yarn rate”.':'Nalla kelvi! 😊 Naan reply panna mudiyum: vendors, jobs, yarn rates, GSM/count/loop, 4-point, AQL, dyeing, compacting, quality checks, Study Guide. “300 GSM polyfleece setting?”, “GSM count GG table” illa “30s yarn rate” nu try pannunga.';
+  return E?'Good question! 😊 I can reply about: ella textile-um: fibre, yarn, fabric, GSM/count/GG, fleece, dyeing, printing, finishing, quality, costing, vendors, jobs, yarn rates. Try “300 GSM polyfleece setting?”, “GSM count GG table” or “30s yarn rate”.':'Nalla kelvi! 😊 Naan reply panna mudiyum: ella textile-um: fibre, yarn, fabric, GSM/count/GG, fleece, dyeing, printing, finishing, quality, costing, vendors, jobs, yarn rates. “300 GSM polyfleece setting?”, “GSM count GG table” illa “30s yarn rate” nu try pannunga.';
 }
 async function ask(text){
   text=(text||'').trim();if(!text)return;
