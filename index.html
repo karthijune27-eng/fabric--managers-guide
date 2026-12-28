@@ -250,6 +250,29 @@
     .bottom-nav a:active,.bottom-nav button:active{background:#eff6ff;color:#1d4ed8}
     }
   </style>
+
+<style id="fmg-home-fix-20261228">
+/* Homepage header/tabs/overlap fix */
+header.glass .max-w-7xl{gap:8px!important}
+header.glass a[aria-label^="Fabric Manager"]{flex:0 1 auto!important;min-width:0}
+header.glass a[aria-label^="Fabric Manager"] img{height:56px!important;width:auto!important;max-width:34vw!important;object-fit:contain}
+#btn-open-add{min-height:40px;white-space:nowrap;padding-left:10px!important;padding-right:10px!important}
+#lang-select{min-height:40px;max-width:96px}
+#btn-theme-toggle{width:40px!important;height:40px!important;flex:0 0 40px}
+.mobile-nav{overflow-x:auto!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.mobile-nav::-webkit-scrollbar{display:none}
+.mobile-nav a,.mobile-nav button{flex:0 0 auto!important;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
+main#top{padding-bottom:180px!important}
+#sections,#daily-updates,#sponsor{scroll-margin-top:150px!important}
+#sections h2{overflow-wrap:break-word}
+#btn-saved-only{min-height:40px;white-space:nowrap}
+@media (max-width:767px){
+ #askai-btn{bottom:72px!important;right:10px!important;padding:8px 11px!important;font-size:11.5px!important;max-width:44vw!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .bottom-nav a,.bottom-nav button{min-height:54px}
+ .uni-stat{padding:14px 8px}
+ .uni-stat b{font-size:24px}
+}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 min-h-screen transition-colors duration-300">
 
@@ -271,12 +294,11 @@
 
       <div class="flex items-center gap-2 shrink-0">
         <button id="btn-open-add" title="Add Unit" aria-label="Add Unit" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg shadow-blue-600/25 transition">
-          <i data-lucide="plus" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i> <span class="hidden sm:inline">Add Unit</span>
+          <span aria-hidden="true" style="font-size:16px;line-height:1;font-weight:900">+</span> <span>Add Unit</span>
         </button>
         <select id="lang-select" aria-label="மொழி" class="h-9 max-w-[92px] sm:max-w-none px-1.5 sm:px-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-[11px] font-extrabold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"><option value="ta">தமிழ்</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option></select>
         <button id="btn-theme-toggle" aria-label="Toggle theme" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
-          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+          <span aria-hidden="true" style="font-size:17px;line-height:1">☾</span>
         </button>
       </div>
     </div>
@@ -374,7 +396,7 @@
       <div class="uni-stat"><b>1,569+</b><span>Phone Vendors</span></div>
       <div class="uni-stat"><b>18</b><span>Textile Sections</span></div>
       <div class="uni-stat"><b class="hl-jobs-count">255</b><span>Job Vacancies</span></div>
-      <div class="uni-stat"><b>111</b><span>Essential Numbers</span></div>
+      <div class="uni-stat"><b>141</b><span>Essential Numbers</span></div>
     </div>
 
     <!-- Section-Wise Browser -->
@@ -2928,5 +2950,19 @@ form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);}
   window.__fmgOpenEssentials = openEss;
   window.__fmgEssRender = render;
 })();</script>
+
+<script id="fmg-tab-fallback">
+(function(){
+ function openPanel(id){var p=document.getElementById(id);if(!p)return;p.classList.remove('hidden');document.body.classList.add('fmg-panel-open');document.body.style.overflow='hidden';p.scrollTop=0;}
+ document.addEventListener('click',function(e){
+  var el=e.target&&e.target.closest?e.target.closest('#btn-career,#btn-essentials,#btn-open-add,#btn-theme-toggle'):null;
+  if(!el)return;
+  if(el.id==='btn-career'&&!el.onclick){openPanel('career-panel');}
+  if(el.id==='btn-essentials'&&!el.onclick){openPanel('essentials-panel');}
+  if(el.id==='btn-open-add'&&!el.onclick){var m=document.getElementById('add-modal');if(m)m.classList.remove('hidden');}
+  if(el.id==='btn-theme-toggle'&&!el.onclick){document.documentElement.classList.toggle('dark');}
+ },false);
+})();
+</script>
 </body>
 </html>
