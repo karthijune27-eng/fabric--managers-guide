@@ -1,68 +1,52 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "news": [
     {
+      "date": "2026-12-28",
+      "headline_ta": "ஜவுளி ஏற்றுமதி $100 பில்லியன்: 2.62 லட்சம் நிறுவனங்கள் கணக்கெடுப்பு",
+      "summary_ta": "2030-க்குள் ஜவுளி, ஆடை ஏற்றுமதியை $100 பில்லியனாக உயர்த்த, வெளிநாட்டு வர்த்தகத்தில் பதிவு செய்த 2.62 லட்சம் ஜவுளி நிறுவனங்களை ஜவுளி அமைச்சகம் கண்டறிந்துள்ளது. 200 மாவட்டங்களில் தொடர்பு இயக்கம் நடத்த திட்டம்.",
+      "source_name": "Industry Odisha",
+      "source_url": "https://www.industryodisha.com/india/india-maps-2-62-lakh-textile-firms-to-push-exports-to-100-billion",
+      "image_url": ""
+    },
+    {
+      "date": "2026-12-28",
+      "headline_ta": "பங்களாதேஷ் எல்லையில் வர்த்தகம் நிறுத்தம்: 800+ லாரிகள் தேக்கம்",
+      "summary_ta": "பெட்ராபோல்–பெனாபோல் எல்லையில் டிச.27–28 வேலை நிறுத்தத்தால் சரக்கு போக்குவரத்து நின்றது. பருத்தி நூல், துணி ஏற்றுமதியும் ஆயத்த ஆடை இறக்குமதியும் இந்த வழியில் நடப்பதால் ஜவுளி வர்த்தகம் பாதிக்கப்பட்டது; டிச.29 மீண்டும் தொடங்கலாம் என எதிர்பார்ப்பு.",
+      "source_name": "Maritime Gateway",
+      "source_url": "https://www.maritimegateway.com/india-bangladesh-trade-disrupted-at-petrapole-benapole-border-over-800-trucks-stranded/",
+      "image_url": ""
+    },
+    {
       "date": "2026-12-27",
-      "headline_ta": "கோடை குடிநீருக்கு மாநகராட்சி முன்னேற்பாடு",
-      "summary_ta": "வறட்சி கவலைக்கு மத்தியில் கோடையில் தடையில்லா குடிநீர் வழங்க திருப்பூர் மாநகராட்சி திட்டமிடுகிறது. பிள்ளூர் அணை நீர் நிலை ஆய்வு செய்யப்பட்டது.",
+      "headline_ta": "திருப்பூர் பின்னலாடை நிறுவனங்கள் வெளிமாநிலங்களுக்கு இடம்பெயர்வு",
+      "summary_ta": "தொழிலாளர் பற்றாக்குறை, மூலப்பொருள் விலை, மின்கட்டணம் உயர்வால் பனியன் நிறுவனங்கள் ஒடிசா, ஆந்திரா போன்ற மாநிலங்களின் சலுகைகளை நோக்கி நகர்கின்றன. தமிழகத்திலும் சாதகமான சூழல், விரைவு ஒப்புதல் வேண்டும் என உற்பத்தியாளர்கள் கோரிக்கை.",
+      "source_name": "Daily Thanthi",
+      "source_url": "https://www.dailythanthi.com/business/knitwear-companies-relocating-from-tamil-nadu-to-other-states",
+      "image_url": ""
+    },
+    {
+      "date": "2026-12-27",
+      "headline_ta": "பருத்தி விளைச்சல் குறைவு: நூல் விலை கவனம் தேவை",
+      "summary_ta": "2026–27 பருத்தி விளைச்சல் 280 லட்சம் பேல் என முதல் மதிப்பீடு; இறக்குமதி 65 லட்சம் பேல். பருத்தி இறக்குமதி வரிச் சலுகை டிச.31 வரை மட்டுமே, நீட்டிப்பு அறிவிப்பு இல்லை என்பதால் நூல் விலையை கவனிக்க வேண்டும்.",
+      "source_name": "TailorTech",
+      "source_url": "https://www.tailortechblog.com/blog/cotton-crop-estimate-yarn-price-clause",
+      "image_url": ""
+    },
+    {
+      "date": "2026-12-26",
+      "headline_ta": "கழிவுப் பஞ்சு விலை உயர்வு: OE நூற்பாலைகள் நெருக்கடி",
+      "summary_ta": "கோம்பர் கழிவுப் பஞ்சு கிலோ ₹123-லிருந்து சுமார் ₹135 ஆக உயர்ந்ததால் தமிழகத்தின் சுமார் 600 OE நூற்பாலைகள் மூலப்பொருள் பற்றாக்குறையில் உள்ளன. பல்லடம், சோமனூர், அவினாசி விசைத்தறி நிறுவனங்கள் அதிக நூல் விலை தாங்க முடியாது என சங்கம் எச்சரிக்கை.",
       "source_name": "The Hindu",
-      "source_url": "https://www.thehindu.com/news/cities/Coimbatore/tiruppur-corporation-prepares-for-challenge-in-ensuring-drinking-water-during-summer-months/article71862295.ece",
+      "source_url": "https://www.thehindu.com/news/cities/Coimbatore/high-waste-cotton-price-hits-open-end-spinning-mills/article71859732.ece",
       "image_url": ""
     },
     {
-      "date": "2026-12-27",
-      "headline_ta": "தொழிலாளர் பற்றாக்குறை: நெசவு நிறுவனங்கள் அரசு ஆதரவு கோரிக்கை",
-      "summary_ta": "பல்லடம், திருப்பூர், கோவை ஜவுளி நிறுவனங்களில் தொழிலாளர் பற்றாக்குறை மற்றும் வருகை குறைவு பெரும் சவாலாக உள்ளது.",
+      "date": "2026-12-25",
+      "headline_ta": "இந்திய ஜவுளி ஏற்றுமதி $40 பில்லியனை நெருங்கலாம்",
+      "summary_ta": "2025–26-ல் $34 பில்லியனாக இருந்த ஜவுளி, ஆடை ஏற்றுமதி நடப்பு நிதியாண்டில் கிட்டத்தட்ட $40 பில்லியனை எட்டலாம். புதிய சந்தை ஆர்டர்கள், வர்த்தக ஒப்பந்தங்கள் ஆண்டின் இரண்டாம் பாதியில் ஆதரவாக இருந்தன.",
       "source_name": "The Hindu",
-      "source_url": "https://www.thehindu.com/news/cities/Coimbatore/weaving-clusters-seek-government-support-to-overcome-labour-shortage/article71862783.ece",
-      "image_url": ""
-    },
-    {
-      "date": "2026-12-27",
-      "headline_ta": "அமெரிக்கா, ஐரோப்பாவுக்கு திருப்பூர் ஏற்றுமதி 15–20% உயர வாய்ப்பு",
-      "summary_ta": "அடுத்த மூன்று ஆண்டுகளில் அமெரிக்கா மற்றும் ஐரோப்பிய ஒன்றியத்துக்கான திருப்பூர் பின்னலாடை ஏற்றுமதி 15–20% வளரலாம் என TEA தலைவர் கூறியுள்ளார்.",
-      "source_name": "RDU Global",
-      "source_url": "https://rduglobal.live/article/2026/12/27/tiruppur-exports-to-us-eu-could-rise-15-20-in-three-years-says-tea-pre-12661",
-      "image_url": ""
-    },
-    {
-      "date": "2026-12-27",
-      "headline_ta": "வர்த்தக ஒப்பந்த பலனுக்கு ஜனவரி 5 முதல் விழிப்புணர்வு",
-      "summary_ta": "திருப்பூர் உள்ளிட்ட ஏற்றுமதி மையங்களில் ஜனவரி 5 முதல் பிப்ரவரி 5 வரை பயிற்சி பட்டறைகள் நடத்த திட்டம்.",
-      "source_name": "The Hindu BusinessLine",
-      "source_url": "https://www.thehindubusinessline.com/economy/govt-to-draw-up-action-plan-to-boost-fta-utilisation-plans-month-long-outreach-from-jan-5/article71861502.ece",
-      "image_url": ""
-    },
-    {
-      "date": "2026-12-27",
-      "headline_ta": "ஜவுளி ஏற்றுமதியை $100 பில்லியனாக உயர்த்த திட்டம்",
-      "summary_ta": "2030-க்குள் ஜவுளி, ஆடை ஏற்றுமதியை $100 பில்லியனாக உயர்த்த ஜவுளி அமைச்சகம் திட்டமிட்டுள்ளது.",
-      "source_name": "The Hindu BusinessLine",
-      "source_url": "https://www.thehindubusinessline.com/economy/textile-ministry-eyes-wider-exporter-base-to-achieve-100-billion-target-leverage-ftas/article71862233.ece",
-      "image_url": ""
-    },
-    {
-      "date": "2026-12-27",
-      "headline_ta": "திருப்பூர் நகரத்தார் சங்க பொன் விழா",
-      "summary_ta": "பெரியாண்டிபாளையம் பிரிவு கற்பக விநாயகர் அரங்கில் நகரத்தார் சங்க பொன் விழா நடைபெற்றது.",
-      "source_name": "Dinamalar",
-      "source_url": "https://www.dinamalar.com/amp/news/tamil-nadu-district-news-tiruppur/tiruppur-town-hall-golden-jubilee-celebration/4415051",
-      "image_url": ""
-    },
-    {
-      "date": "2026-12-27",
-      "headline_ta": "அகத்தியர் ஜெயந்தி விழாவில் தொழில் வளம் சிறக்க யாகம்",
-      "summary_ta": "திருப்பூரில் தொழில் வளம் பெருக வேண்டி அகத்தியர் ஜெயந்தி விழாவில் சிறப்பு யாகங்கள் நடைபெற்றன.",
-      "source_name": "Dinamalar",
-      "source_url": "https://www.dinamalar.com/seithigal/89/4414984",
-      "image_url": ""
-    },
-    {
-      "date": "2026-12-27",
-      "headline_ta": "உடுமலை அருகே குடிநீர் குழாய் உடைப்பு: சாலையில் தண்ணீர் தேக்கம்",
-      "summary_ta": "பழநி–ஆனைமலை சாலை தும்பலப்பட்டி சந்திப்பில் குடிநீர் குழாய் உடைந்து சாலையில் தண்ணீர் தேங்கியது.",
-      "source_name": "Newsit",
-      "source_url": "https://www.newsit.live/news/drinking-water-pipe-breaks-near-udumalai-accident-risk-6b310821730e5cac5b0b08e5",
+      "source_url": "https://www.thehindu.com/business/indian-textile-sector-rounds-off-2026-on-a-cautious-note/article71853978.ece",
       "image_url": ""
     }
   ],
