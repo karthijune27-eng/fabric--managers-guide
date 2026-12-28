@@ -89,6 +89,8 @@
     @media (min-width: 640px) and (max-width: 1023px) { .yarn-pack-sm2 { column-count: 2; } }
     @media (min-width: 1024px) { .yarn-pack-2 { column-count: 2; } .yarn-pack-3 { column-count: 3; } }
     @media (min-width: 1280px) { .yarn-pack-3 { column-count: 4; } }
+    .yarn-chevron { transition: transform .2s ease; }
+    [data-yarn-toggle][aria-expanded="true"] .yarn-chevron { transform: rotate(180deg); }
 
 
   
@@ -544,9 +546,26 @@
     document.addEventListener('keydown', onKey);
     var btn = wrap.querySelector('button[data-news-close]'); if (btn) btn.focus();
   }
+  function openYarnSection(id, scroll) {
+    var wrap = document.getElementById(id);
+    if (!wrap) return;
+    var btn = wrap.querySelector('[data-yarn-toggle]');
+    var panel = wrap.querySelector('[data-yarn-panel]');
+    if (btn && panel) { btn.setAttribute('aria-expanded', 'true'); panel.classList.remove('hidden'); }
+    if (scroll) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
   bodyEl.addEventListener('click', function(e){
     var card = e.target.closest('[data-news-index]');
-    if (card) openNews(Number(card.getAttribute('data-news-index')));
+    if (card) { openNews(Number(card.getAttribute('data-news-index'))); return; }
+    var chip = e.target.closest('[data-yarn-open]');
+    if (chip) { openYarnSection(chip.getAttribute('data-yarn-open'), true); return; }
+    var tog = e.target.closest('[data-yarn-toggle]');
+    if (tog) {
+      var panel = document.getElementById(tog.getAttribute('aria-controls'));
+      var open = tog.getAttribute('aria-expanded') === 'true';
+      tog.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (panel) panel.classList.toggle('hidden', open);
+    }
   });
 
   function render(data) {
@@ -564,15 +583,22 @@
         esc(String(yarn.as_of || '').replace('2026-12', 'December 2026')) + ' நிலவரம் · ' + sourceLink(yarn.source_name || '', yarn.source_url) +
         '</span></div>';
       yarnHtml += '<nav aria-label="Yarn sections" class="flex flex-wrap gap-1.5">' +
-        '<a href="#cotton-yarn" class="rounded-full border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-[11px] font-extrabold">Cotton Yarn</a>' +
-        '<a href="#oe-yarn" class="rounded-full border border-emerald-500 bg-emerald-600 text-white px-3 py-1.5 text-[11px] font-extrabold">OE Yarn · ஓ.இ நூல்</a>' +
-        '<a href="#melange-yarn" class="rounded-full border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-[11px] font-extrabold">Melange Yarn</a>' +
-        '<a href="#other-fibre-yarn" class="rounded-full border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-[11px] font-extrabold">Other Fibre Yarn</a></nav>';
-      function yarnSectionHead(id, title, sub) {
-        return '<div id="' + id + '" class="scroll-mt-36 md:scroll-mt-28 pt-2">' +
-          '<h4 class="text-sm sm:text-base font-extrabold border-b-2 border-amber-400 pb-1">' + title + '</h4>' +
-          (sub ? '<p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 pt-1">' + sub + '</p>' : '') + '</div>';
+        '<button type="button" data-yarn-open="cotton-yarn" class="rounded-full border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-[11px] font-extrabold">Cotton Yarn</button>' +
+        '<button type="button" data-yarn-open="oe-yarn" class="rounded-full border border-emerald-500 bg-emerald-600 text-white px-3 py-1.5 text-[11px] font-extrabold">OE Yarn · ஓ.இ நூல்</button>' +
+        '<button type="button" data-yarn-open="melange-yarn" class="rounded-full border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-[11px] font-extrabold">Melange Yarn</button>' +
+        '<button type="button" data-yarn-open="blend-yarn" class="rounded-full border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-[11px] font-extrabold">Poly-Cotton / Blends</button>' +
+        '<button type="button" data-yarn-open="pima-polyester-yarn" class="rounded-full border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-[11px] font-extrabold">Pima / Polyester</button>' +
+        '<button type="button" data-yarn-open="other-fibre-yarn" class="rounded-full border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-[11px] font-extrabold">Other Fibre Yarn</button></nav>';
+      function yarnSectionHead(id, title, sub, count, openByDefault) {
+        return '<div id="' + id + '" class="scroll-mt-36 md:scroll-mt-28 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">' +
+          '<button type="button" data-yarn-toggle aria-expanded="' + (openByDefault ? 'true' : 'false') + '" aria-controls="' + id + '-panel" class="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left bg-slate-50 dark:bg-slate-950/50 hover:bg-slate-100 dark:hover:bg-slate-900 transition focus:outline-none focus:ring-2 focus:ring-blue-500">' +
+          '<span class="min-w-0"><span class="block text-sm sm:text-base font-extrabold">' + title + '</span>' +
+          (sub ? '<span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 pt-0.5">' + sub + '</span>' : '') + '</span>' +
+          '<span class="flex shrink-0 items-center gap-2"><span class="rounded-full bg-amber-100 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 px-2.5 py-1 text-[11px] font-extrabold">' + count + ' tables</span>' +
+          '<span class="yarn-chevron text-slate-500 dark:text-slate-400 font-extrabold" aria-hidden="true">▾</span></span></button>' +
+          '<div id="' + id + '-panel" data-yarn-panel class="' + (openByDefault ? '' : 'hidden ') + 'px-3 pb-3 pt-3 space-y-3">';
       }
+      var yarnSectionClose = '</div></div>';
       function yarnTableCard(t, fallbackNote) {
         var cols = Array.isArray(t.columns) ? t.columns : [];
         var html = '<div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-x-auto">' +
@@ -589,7 +615,19 @@
         });
         return html + '</tbody></table></div>';
       }
-      yarnHtml += yarnSectionHead('cotton-yarn', 'Cotton Yarn — பருத்தி நூல்', '₹/kg, GST உட்பட · December 2026');
+      var addedTables = Array.isArray(yarn.added_tables) ? yarn.added_tables : [];
+      var oeTables = addedTables.filter(function(t){ return t.section === 'oe' || /(^|\s)OE(\s|—|-)/.test(t.title || ''); });
+      var melangeTables = addedTables.filter(function(t){ return oeTables.indexOf(t) === -1 && (t.section === 'melange' || /^melange/i.test(t.title || '')); });
+      var pimaPolyTables = addedTables.filter(function(t){ return oeTables.indexOf(t) === -1 && melangeTables.indexOf(t) === -1 && /^(pima|polyester)\b/i.test(t.title || ''); });
+      var blendTables = addedTables.filter(function(t){ return oeTables.indexOf(t) === -1 && melangeTables.indexOf(t) === -1 && pimaPolyTables.indexOf(t) === -1 && t.section === 'blend'; });
+      var cottonTables = addedTables.filter(function(t){ return oeTables.indexOf(t) === -1 && melangeTables.indexOf(t) === -1 && pimaPolyTables.indexOf(t) === -1 && blendTables.indexOf(t) === -1; });
+      var otherTables = Array.isArray(yarn.extra_tables) ? yarn.extra_tables : [];
+      function yarnPack(tables, cls, fallback) {
+        var h = '<div class="yarn-pack ' + cls + '">';
+        tables.forEach(function (t) { h += yarnTableCard(t, fallback || ''); });
+        return h + '</div>';
+      }
+      yarnHtml += yarnSectionHead('cotton-yarn', 'Cotton Yarn — பருத்தி நூல்', 'Tap panna ulla ella cotton rate-um theriyum · GST / ex-mill நிலை table-ல் உள்ளது', cottonTables.length + 1, true);
       yarnHtml += '<div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-800">' +
         '<table class="w-full min-w-[280px] text-[12px] sm:text-sm">' +
         '<thead><tr class="bg-slate-100 dark:bg-slate-950/70 text-left">' +
@@ -612,38 +650,36 @@
       if (yarn.note_ta) {
         yarnHtml += '<p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">' + esc(yarn.note_ta) + '</p>';
       }
-      var addedTables = Array.isArray(yarn.added_tables) ? yarn.added_tables : [];
-      var oeTables = addedTables.filter(function(t){ return t.section === 'oe' || /(^|\s)OE(\s|—|-)/.test(t.title || ''); });
-      var melangeTables = addedTables.filter(function(t){ return oeTables.indexOf(t) === -1 && (t.section === 'melange' || /^melange/i.test(t.title || '')); });
-      var cottonBlendTables = addedTables.filter(function(t){ return oeTables.indexOf(t) === -1 && melangeTables.indexOf(t) === -1; });
-      if (cottonBlendTables.length) {
-        yarnHtml += yarnSectionHead('cotton-blend-yarn', 'Cotton / Poly-Cotton Yarn — December 2026 update', 'GST / ex-mill நிலை ஒவ்வொரு table-லும் தெளிவாக உள்ளது');
-        yarnHtml += '<div class="yarn-pack yarn-pack-2">';
-        cottonBlendTables.forEach(function (t) { yarnHtml += yarnTableCard(t, ''); });
-        yarnHtml += '</div>';
-      }
+      if (cottonTables.length) yarnHtml += yarnPack(cottonTables, 'yarn-pack-2');
+      yarnHtml += yarnSectionClose;
       if (oeTables.length) {
-        yarnHtml += yarnSectionHead('oe-yarn', 'OE Yarn — ஓ.இ நூல் விலை', 'OE நூல் விலைகள் எல்லாம் இங்கே தனிப் பிரிவில் · GST / ex-mill நிலை ஒவ்வொரு table-லும் தெளிவாக உள்ளது');
-        yarnHtml += '<div class="yarn-pack yarn-pack-2">';
-        oeTables.forEach(function (t) { yarnHtml += yarnTableCard(t, ''); });
-        yarnHtml += '</div>';
+        yarnHtml += yarnSectionHead('oe-yarn', 'OE Yarn — ஓ.இ நூல் விலை', 'OE நூல் விலைகள் எல்லாம் இங்கே தனிப் பிரிவில் · tap panna open aagum', oeTables.length, false);
+        yarnHtml += yarnPack(oeTables, 'yarn-pack-2');
+        yarnHtml += yarnSectionClose;
       }
       if (melangeTables.length) {
-        yarnHtml += yarnSectionHead('melange-yarn', 'Melange Yarn — மெலஞ்ச் நூல்', 'GST / ex-mill நிலை ஒவ்வொரு table-லும் தெளிவாக உள்ளது');
-        yarnHtml += '<div class="yarn-pack yarn-pack-2">';
-        melangeTables.forEach(function (t) { yarnHtml += yarnTableCard(t, ''); });
-        yarnHtml += '</div>';
+        yarnHtml += yarnSectionHead('melange-yarn', 'Melange Yarn — மெலஞ்ச் நூல்', 'Tap panna ulla melange rate theriyum', melangeTables.length, false);
+        yarnHtml += yarnPack(melangeTables, 'yarn-pack-2');
+        yarnHtml += yarnSectionClose;
       }
-      var otherTables = Array.isArray(yarn.extra_tables) ? yarn.extra_tables : [];
+      if (blendTables.length) {
+        yarnHtml += yarnSectionHead('blend-yarn', 'Poly-Cotton / Blends — கலப்பு நூல்', 'Tap panna ulla blend rate theriyum', blendTables.length, false);
+        yarnHtml += yarnPack(blendTables, 'yarn-pack-2');
+        yarnHtml += yarnSectionClose;
+      }
+      if (pimaPolyTables.length) {
+        yarnHtml += yarnSectionHead('pima-polyester-yarn', 'Pima / Polyester Yarn', 'Tap panna ulla rate theriyum', pimaPolyTables.length, false);
+        yarnHtml += yarnPack(pimaPolyTables, 'yarn-pack-2');
+        yarnHtml += yarnSectionClose;
+      }
       yarnHtml += '<div class="rounded-2xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 p-3 flex flex-wrap items-center justify-between gap-2">' +
         '<p class="text-xs font-bold leading-relaxed">Yarn rate update WhatsApp-la venuma? Ippo December 2026 rate dhaan irukku (Cotton OE 15 Jan 2027 varaikkum); puthu list vandha update anuppuvom.</p>' +
         '<a data-track="yarn_whatsapp_optin" href="https://wa.me/919585488711?text=' + encodeURIComponent("Vanakkam, yarn rate update WhatsApp-la venum. December 2026 rate paathen, puthu list vandha anuppunga.") + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-xl bg-green-600 hover:bg-green-500 text-white text-xs font-extrabold px-4 py-2.5 transition">WhatsApp-la sollunga</a></div>';
       if (otherTables.length) {
-        yarnHtml += yarnSectionHead('other-fibre-yarn', 'Other Fibre Yarn — மற்ற நூல் வகைகள்', '');
+        yarnHtml += yarnSectionHead('other-fibre-yarn', 'Other Fibre Yarn — மற்ற நூல் வகைகள்', 'Viscose, Modal, Tencel, Bamboo, Polyester blends · tap panna open aagum', otherTables.length, false);
         if (yarn.extra_note_ta) yarnHtml += '<p class="text-xs font-semibold text-slate-600 dark:text-slate-300">' + esc(yarn.extra_note_ta) + '</p>';
-        yarnHtml += '<div class="yarn-pack yarn-pack-sm2 yarn-pack-3">';
-        otherTables.forEach(function (t) { yarnHtml += yarnTableCard(t, '₹/kg · December 2026 ex-mill'); });
-        yarnHtml += '</div>';
+        yarnHtml += yarnPack(otherTables, 'yarn-pack-sm2 yarn-pack-3', '₹/kg · December 2026 ex-mill');
+        yarnHtml += yarnSectionClose;
       }
       yarnHtml += '</div>';
     }
@@ -683,6 +719,7 @@
     var html = newsHtml + yarnHtml;
     bodyEl.innerHTML = html ||
       '<p class="text-sm text-slate-500 dark:text-slate-400">இன்றைக்கு அப்டேட் எதுவும் இல்லை.</p>';
+    if (location.hash && /yarn/.test(location.hash)) openYarnSection(location.hash.slice(1), false);
   }
 
   fetch('updates.json?v=' + Date.now(), { cache: 'no-store' })
