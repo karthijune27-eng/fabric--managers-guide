@@ -607,25 +607,28 @@
         yarnHtml += '<p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">' + esc(yarn.note_ta) + '</p>';
       }
       var addedTables = Array.isArray(yarn.added_tables) ? yarn.added_tables : [];
-      var extra = Array.isArray(yarn.extra_tables) ? yarn.extra_tables : [];
-      function isOeTable(t) { return /\bOE\b/i.test(String(t.title || '')); }
-      function isMelangeTable(t) { return /melange/i.test(String(t.title || '')) && !isOeTable(t); }
-      var oeTables = addedTables.filter(isOeTable).concat(extra.filter(isOeTable));
-      var melangeTables = addedTables.filter(isMelangeTable);
-      var otherTables = addedTables.filter(function(t){ return !isOeTable(t) && !isMelangeTable(t); })
-        .concat(extra.filter(function(t){ return !isOeTable(t); }));
-      if (oeTables.length) {
-        yarnHtml += yarnSectionHead('oe-yarn', 'OE Yarn — ஓ.இ நூல் விலை', 'OE நூல் விலைகள் தனி பிரிவில் · ஒவ்வொரு table-லும் GST / ex-mill + மாதம் குறிப்பிட்டுள்ளது');
+      var oeTables = addedTables.filter(function(t){ return t.section === 'oe' || /(^|\s)OE(\s|—|-)/.test(t.title || ''); });
+      var melangeTables = addedTables.filter(function(t){ return oeTables.indexOf(t) === -1 && (t.section === 'melange' || /^melange/i.test(t.title || '')); });
+      var cottonBlendTables = addedTables.filter(function(t){ return oeTables.indexOf(t) === -1 && melangeTables.indexOf(t) === -1; });
+      if (cottonBlendTables.length) {
+        yarnHtml += yarnSectionHead('cotton-blend-yarn', 'Cotton / Poly-Cotton Yarn — December 2026 update', 'GST / ex-mill நிலை ஒவ்வொரு table-லும் தெளிவாக உள்ளது');
         yarnHtml += '<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">';
-        oeTables.forEach(function (t) { yarnHtml += yarnTableCard(t, '₹/kg · December 2026 ex-mill'); });
+        cottonBlendTables.forEach(function (t) { yarnHtml += yarnTableCard(t, ''); });
+        yarnHtml += '</div>';
+      }
+      if (oeTables.length) {
+        yarnHtml += yarnSectionHead('oe-yarn', 'OE Yarn — ஓ.இ நூல் விலை', 'OE நூல் விலைகள் எல்லாம் இங்கே தனிப் பிரிவில் · GST / ex-mill நிலை ஒவ்வொரு table-லும் தெளிவாக உள்ளது');
+        yarnHtml += '<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">';
+        oeTables.forEach(function (t) { yarnHtml += yarnTableCard(t, ''); });
         yarnHtml += '</div>';
       }
       if (melangeTables.length) {
-        yarnHtml += yarnSectionHead('melange-yarn', 'Melange Yarn — மெலஞ்ச் நூல்', '₹/kg, GST உட்பட · December 2026');
+        yarnHtml += yarnSectionHead('melange-yarn', 'Melange Yarn — மெலஞ்ச் நூல்', 'GST / ex-mill நிலை ஒவ்வொரு table-லும் தெளிவாக உள்ளது');
         yarnHtml += '<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">';
         melangeTables.forEach(function (t) { yarnHtml += yarnTableCard(t, ''); });
         yarnHtml += '</div>';
       }
+      var otherTables = Array.isArray(yarn.extra_tables) ? yarn.extra_tables : [];
       yarnHtml += '<div class="rounded-2xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 p-3 flex flex-wrap items-center justify-between gap-2">' +
         '<p class="text-xs font-bold leading-relaxed">Yarn rate update WhatsApp-la venuma? Ippo December 2026 rate dhaan irukku (Cotton OE 15 Jan 2027 varaikkum); puthu list vandha update anuppuvom.</p>' +
         '<a data-track="yarn_whatsapp_optin" href="https://wa.me/919585488711?text=' + encodeURIComponent("Vanakkam, yarn rate update WhatsApp-la venum. December 2026 rate paathen, puthu list vandha anuppunga.") + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-xl bg-green-600 hover:bg-green-500 text-white text-xs font-extrabold px-4 py-2.5 transition">WhatsApp-la sollunga</a></div>';
@@ -1860,7 +1863,7 @@
     'அப்டேட் ஏற்றப்படுகிறது…': 'Loading update…',
     'நூல் விலை நிலவரம் (GST உட்பட)': 'Yarn Prices (incl. GST)', 'நூல் விலை நிலவரம்': 'Yarn Prices', 'Cotton — ₹/kg, GST உட்பட': 'Cotton — ₹/kg, incl. GST',
     'கவுண்ட்': 'Count',
-    'Cotton Yarn — பருத்தி நூல்': 'Cotton Yarn', 'OE Yarn — ஓ.இ நூல் விலை': 'OE Yarn Prices',
+    'Cotton Yarn — பருத்தி நூல்': 'Cotton Yarn', 'Cotton / Poly-Cotton Yarn — December 2026 update': 'Cotton / Poly-Cotton Yarn — December 2026 update', 'OE Yarn — ஓ.இ நூல் விலை': 'OE Yarn Prices',
     'Melange Yarn — மெலஞ்ச் நூல்': 'Melange Yarn', 'Other Fibre Yarn — மற்ற நூல் வகைகள்': 'Other Fibre Yarn',
     'திரும்ப': 'Back',
     'திருப்பூர் முக்கிய எண்கள்': 'Tirupur Important Numbers',
@@ -2023,6 +2026,49 @@ async function yarnAnswer(q,E){
     var r=await fetch('updates.json',{cache:'no-store'}),u=await r.json(),y=u.yarn_rates||{},rows=y.rows||[],extra=y.extra_tables||[],added=y.added_tables||[];
     var cm=q.match(/(\d+)\s*s\b/)||q.match(/(\d+)\s*\/1\b/)||q.match(/count\s*(\d+)/);
     var count=cm?cm[1]+'s':null;
+    function addedAnswer(t){
+      if(!t)return null;
+      var acols=t.columns||[], ci=count?acols.indexOf(count):-1;
+      var lines=(t.rows||[]).map(function(r){
+        if(ci>-1&&r.values&&r.values[ci]!=null)return '• '+r.label+' '+count+': ₹'+Number(r.values[ci]).toFixed(r.values[ci]%1?2:0)+'/kg';
+        if(count&&String(r.label||'').split(' / ').indexOf(count)>-1&&r.values&&r.values.length===1)return '• '+r.label+': ₹'+r.values[0]+'/kg';
+        if(count&&(r.label===count)&&r.values&&r.values.length===1)return '• '+r.label+': ₹'+r.values[0]+'/kg';
+        var vals=(r.values||[]).map(function(v,i){return v==null?null:((acols[i]?acols[i]+' ':'')+'₹'+Number(v).toFixed(v%1?2:0));}).filter(Boolean);
+        return '• '+r.label+': '+vals.join(' · ')+'/kg';
+      });
+      return t.title+' — '+(E?(t.note_en||t.note_ta||''):(t.note_ta||''))+'\n'+lines.join('\n')+pick(E,'\nFull separate table is in Yarn Rates below News. Confirm today’s rate before buying.','\nFull thani table News-ku keela Yarn Rates-la irukku. Vaangum munnadi innaiya rate confirm pannunga.');
+    }
+    if(has(q,'pima')&&!has(q,'supima')){
+      var pimaAns=addedAnswer(added.filter(function(t){return /^pima cotton/i.test(t.title);})[0]);
+      if(pimaAns)return pimaAns;
+    }
+    if(has(q,'oe')&&has(q,'white')){
+      var oeWhiteAns=addedAnswer(added.filter(function(t){return /^oe white/i.test(t.title);})[0]);
+      if(oeWhiteAns)return oeWhiteAns;
+    }
+    var ratioMatch=q.match(/(\d{2})\s*\/\s*(\d{2})/);
+    if(ratioMatch&&!(ratioMatch[1]==='60'&&ratioMatch[2]==='40')){
+      var ratio=ratioMatch[1]+'/'+ratioMatch[2], ratioLines=[];
+      added.forEach(function(t){
+        var acols=t.columns||[], ci=count?acols.indexOf(count):-1;
+        (t.rows||[]).forEach(function(r){
+          if(String(r.label||'').indexOf(ratio)>-1){
+            if(ci>-1&&r.values&&r.values[ci]!=null)ratioLines.push('• '+t.title+' · '+r.label+' '+count+': ₹'+r.values[ci]+'/kg');
+            else ratioLines.push('• '+t.title+' · '+r.label+': '+(r.values||[]).map(function(v,i){return v==null?null:((acols[i]?acols[i]+' ':'')+'₹'+v);}).filter(Boolean).join(' · ')+'/kg');
+          }
+        });
+      });
+      if(ratioLines.length)return pick(E,'Poly-cotton blend '+ratio+' rates:\n','Poly-cotton blend '+ratio+' rates:\n')+ratioLines.join('\n')+pick(E,'\nGST/ex-mill position is shown on each table in Yarn Rates. Confirm today’s rate before buying.','\nGST/ex-mill position ovvoru table-layum Yarn Rates-la irukku. Vaangum munnadi innaiya rate confirm pannunga.');
+    }
+    if(has(q,'polyester')&&!has(q,'cotton','blend','viscose','cvc')&&!ratioMatch){
+      var polyAns=addedAnswer(added.filter(function(t){return /^polyester —/i.test(t.title);})[0]);
+      var polyExtra=extra.filter(function(t){return /^100% polyester/i.test(t.title);})[0];
+      var polyOut=[];
+      if(polyAns)polyOut.push(polyAns);
+      if(polyExtra){var prow=count?(polyExtra.rows||[]).filter(function(x){return String(x.count||'').replace(/\/1$/,'s')===count;})[0]:null;
+        polyOut.push(pick(E,'Earlier 100% Polyester table (Dec 2026, ex-mill ₹/kg): ','Pazhaya 100% Polyester table (Dec 2026, ex-mill ₹/kg): ')+(prow&&prow.values[0]!=null?count+' ₹'+prow.values[0]+'/kg':(polyExtra.rows||[]).map(function(x){return String(x.count).replace('/1','s')+' ₹'+x.values[0];}).join(' · ')));}
+      if(polyOut.length)return polyOut.join('\n');
+    }
     if((q.indexOf('60')>-1&&q.indexOf('40')>-1)||has(q,'cvc')){
       var cp=extra.filter(function(t){return /cotton\/polyester 60\/40/i.test(t.title);})[0];
       var mel=added.filter(function(t){return /^melange/i.test(t.title);})[0];
@@ -2078,7 +2124,7 @@ async function yarnAnswer(q,E){
     if(row){var p=[];['vl','rl','gl','slub'].forEach(function(k){if(row[k]!=null)p.push(k.toUpperCase()+' ₹'+row[k]+'/kg');});
       return pick(E,'Cotton '+row.count+' (Dec 2026, incl. GST): ','Cotton '+row.count+' (Dec 2026, GST உட்பட): ')+p.join(' · ')+pick(E,'\nFull tables are in Yarn Rates below News. Confirm today’s rate before buying. 😊','\nFull table News-ku keela Yarn Rates-la irukku. Vaangum munnadi innaiya rate confirm pannunga 😊');}
     var titles=extra.map(function(t){return t.title;}).slice(0,8).join(', ');
-    return pick(E,'Yarn rates are below News — Cotton Yarn, OE Yarn (separate section: Cotton OE + OE Recycled Colour), Melange Yarn and Other Fibre Yarn tables: ','Yarn rates News-ku keela irukku — Cotton Yarn, OE Yarn thani section (Cotton OE + OE Recycled Colour), Melange Yarn, Other Fibre Yarn tables: ')+titles+'…\n'+pick(E,'Ask like “30s yarn rate”, “20s OE rate”, “30s melange rate” or “40s modal rate”.','“30s yarn rate”, “20s OE rate”, “30s melange rate” illa “40s modal rate” nu kelunga, exact-a solren.');
+    return pick(E,'Yarn rates are below News — Cotton Yarn, OE Yarn (separate section: Cotton OE + OE White + OE Recycled Colour), Melange Yarn and Other Fibre Yarn tables: ','Yarn rates News-ku keela irukku — Cotton Yarn, OE Yarn thani section (Cotton OE + OE White + OE Recycled Colour), Melange Yarn, Other Fibre Yarn tables: ')+titles+'…\n'+pick(E,'Ask like “30s yarn rate”, “20s OE rate”, “20s OE white rate”, “30s pima rate”, “65/35 blend rate” or “40s modal rate”.','“30s yarn rate”, “20s OE rate”, “20s OE white rate”, “30s pima rate”, “65/35 blend rate” illa “40s modal rate” nu kelunga, exact-a solren.');
   }catch(e){return pick(E,'Yarn rates are in the Yarn Rates section below News on this page.','Yarn rates indha page-la News-ku keela irukku.');}
 }
 async function jobsAnswer(q,E){

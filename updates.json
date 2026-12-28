@@ -116,7 +116,8 @@
               283.5
             ]
           }
-        ]
+        ],
+        "section": "oe"
       },
       {
         "title": "Melange Yarn — Cotton/Poly",
@@ -221,7 +222,8 @@
               356
             ]
           }
-        ]
+        ],
+        "section": "melange"
       },
       {
         "title": "OE Recycled Colour — C/P 60/40",
@@ -284,6 +286,1043 @@
               255,
               276,
               302
+            ]
+          }
+        ],
+        "section": "oe"
+      },
+      {
+        "title": "Poly-Cotton Blends — 21 Dec 2026 update",
+        "section": "blend",
+        "note_ta": "₹/kg, ex-mill + GST · December 2026 (21 Dec update) · rate maaralam, order munnadi confirm pannunga",
+        "note_en": "₹/kg, ex-mill + GST · December 2026 (21 Dec update) · rates may change, confirm before ordering",
+        "label_head": "Blend",
+        "columns": [
+          "10s",
+          "16s",
+          "20s",
+          "24s",
+          "30s",
+          "34s",
+          "40s"
+        ],
+        "rows": [
+          {
+            "label": "PC Combed Compact 40/60",
+            "values": [
+              268,
+              273,
+              276,
+              280,
+              285,
+              296,
+              315
+            ]
+          },
+          {
+            "label": "PC 48/52",
+            "values": [
+              null,
+              null,
+              270,
+              274,
+              279,
+              290,
+              309
+            ]
+          },
+          {
+            "label": "PC 20/80",
+            "values": [
+              305,
+              310,
+              313,
+              317,
+              322,
+              333,
+              352
+            ]
+          },
+          {
+            "label": "PC Combed 65/35",
+            "values": [
+              null,
+              257,
+              261,
+              266,
+              271,
+              282,
+              296
+            ]
+          },
+          {
+            "label": "PC Semi 40/60",
+            "values": [
+              247,
+              257,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "PC Semi 65/35",
+            "values": [
+              230,
+              240,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Pima Cotton — 21 Dec 2026 update",
+        "section": "cotton",
+        "note_ta": "₹/kg, ex-mill + GST · December 2026 (21 Dec update) · rate maaralam, order munnadi confirm pannunga",
+        "note_en": "₹/kg, ex-mill + GST · December 2026 (21 Dec update) · rates may change, confirm before ordering",
+        "label_head": "Count",
+        "columns": [
+          "₹/kg"
+        ],
+        "rows": [
+          {
+            "label": "20s",
+            "values": [
+              608
+            ]
+          },
+          {
+            "label": "24s",
+            "values": [
+              613
+            ]
+          },
+          {
+            "label": "30s",
+            "values": [
+              619
+            ]
+          },
+          {
+            "label": "34s",
+            "values": [
+              633
+            ]
+          },
+          {
+            "label": "40s",
+            "values": [
+              653
+            ]
+          },
+          {
+            "label": "45s",
+            "values": [
+              673
+            ]
+          },
+          {
+            "label": "50s",
+            "values": [
+              698
+            ]
+          },
+          {
+            "label": "60s",
+            "values": [
+              738
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Polyester — 21 Dec 2026 update",
+        "section": "blend",
+        "note_ta": "₹/kg, ex-mill + GST · December 2026 (21 Dec update) · pazhaya Polyester table-um keela irukku, date paathu compare pannunga · rate maaralam, order munnadi confirm pannunga",
+        "note_en": "₹/kg, ex-mill + GST · December 2026 (21 Dec update) · earlier Polyester table below, compare by date · rates may change, confirm before ordering",
+        "label_head": "Count",
+        "columns": [
+          "₹/kg"
+        ],
+        "rows": [
+          {
+            "label": "10s",
+            "values": [
+              191
+            ]
+          },
+          {
+            "label": "16s",
+            "values": [
+              195
+            ]
+          },
+          {
+            "label": "20s",
+            "values": [
+              199
+            ]
+          },
+          {
+            "label": "24s",
+            "values": [
+              203
+            ]
+          },
+          {
+            "label": "30s",
+            "values": [
+              215
+            ]
+          },
+          {
+            "label": "34s",
+            "values": [
+              223
+            ]
+          },
+          {
+            "label": "40s",
+            "values": [
+              235
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cotton Semi / Combed / Compact / RL / Organic / Slub",
+        "section": "cotton",
+        "note_ta": "₹/kg · December 2026 · GST position confirm pannunga · rate maaralam, order munnadi confirm pannunga · Compact-la RL/Organic/Slub +₹2/kg · Double yarn 2/20s–2/80s irukku (rate illa)",
+        "note_en": "₹/kg · December 2026 · confirm GST position · rates may change, confirm before ordering · RL/Organic/Slub in Compact +₹2/kg · Double yarn 2/20s–2/80s available (no rates)",
+        "label_head": "Type",
+        "columns": [
+          "10s",
+          "16s",
+          "20s",
+          "25s",
+          "30s",
+          "34s",
+          "40s"
+        ],
+        "rows": [
+          {
+            "label": "Semi",
+            "values": [
+              312,
+              316,
+              320,
+              328,
+              334,
+              344,
+              358
+            ]
+          },
+          {
+            "label": "Combed",
+            "values": [
+              318,
+              322,
+              326,
+              334,
+              340,
+              350,
+              364
+            ]
+          },
+          {
+            "label": "Compact",
+            "values": [
+              324,
+              328,
+              332,
+              340,
+              346,
+              356,
+              370
+            ]
+          },
+          {
+            "label": "RL",
+            "values": [
+              null,
+              null,
+              333,
+              341,
+              347,
+              357,
+              371
+            ]
+          },
+          {
+            "label": "Organic",
+            "values": [
+              null,
+              null,
+              353,
+              361,
+              367,
+              377,
+              391
+            ]
+          },
+          {
+            "label": "Combed Slub",
+            "values": [
+              null,
+              null,
+              351,
+              359,
+              365,
+              375,
+              389
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Melange Shades — Cotton",
+        "section": "melange",
+        "note_ta": "₹/kg · December 2026 · GST position confirm pannunga · rate maaralam, order munnadi confirm pannunga · Compact-la Melange +₹2/kg",
+        "note_en": "₹/kg · December 2026 · confirm GST position · rates may change, confirm before ordering · Melange in Compact +₹2/kg",
+        "label_head": "Shade",
+        "columns": [
+          "20s",
+          "25s",
+          "30s",
+          "34s",
+          "40s"
+        ],
+        "rows": [
+          {
+            "label": "Melange Ecru",
+            "values": [
+              346,
+              354,
+              360,
+              370,
+              384
+            ]
+          },
+          {
+            "label": "Melange Lt",
+            "values": [
+              348,
+              356,
+              362,
+              372,
+              386
+            ]
+          },
+          {
+            "label": "Melange Dk",
+            "values": [
+              356,
+              364,
+              370,
+              380,
+              394
+            ]
+          },
+          {
+            "label": "Melange Andhra",
+            "values": [
+              358,
+              366,
+              372,
+              382,
+              396
+            ]
+          },
+          {
+            "label": "Melange Charcoal",
+            "values": [
+              371,
+              379,
+              385,
+              395,
+              409
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Poly-Cotton Blends — December 2026",
+        "section": "blend",
+        "note_ta": "₹/kg · December 2026 · GST position confirm pannunga · rate maaralam, order munnadi confirm pannunga",
+        "note_en": "₹/kg · December 2026 · confirm GST position · rates may change, confirm before ordering",
+        "label_head": "Blend",
+        "columns": [
+          "10s",
+          "16s",
+          "20s",
+          "25s",
+          "30s",
+          "34s",
+          "40s"
+        ],
+        "rows": [
+          {
+            "label": "C60/P40 Semi",
+            "values": [
+              264,
+              271,
+              276,
+              282,
+              290,
+              300,
+              314
+            ]
+          },
+          {
+            "label": "C60/P40 Combed",
+            "values": [
+              270,
+              277,
+              282,
+              288,
+              296,
+              306,
+              320
+            ]
+          },
+          {
+            "label": "P65/C35 Semi",
+            "values": [
+              260,
+              267,
+              272,
+              278,
+              286,
+              296,
+              310
+            ]
+          },
+          {
+            "label": "P65/C35 Combed",
+            "values": [
+              266,
+              273,
+              278,
+              284,
+              292,
+              302,
+              316
+            ]
+          },
+          {
+            "label": "C80/P20 Semi",
+            "values": [
+              null,
+              null,
+              290,
+              298,
+              306,
+              316,
+              330
+            ]
+          },
+          {
+            "label": "C80/P20 Combed",
+            "values": [
+              null,
+              null,
+              296,
+              304,
+              312,
+              322,
+              336
+            ]
+          },
+          {
+            "label": "C52/P48 Semi",
+            "values": [
+              268,
+              275,
+              280,
+              286,
+              294,
+              304,
+              318
+            ]
+          },
+          {
+            "label": "C52/P48 Combed",
+            "values": [
+              274,
+              281,
+              286,
+              292,
+              300,
+              310,
+              324
+            ]
+          }
+        ]
+      },
+      {
+        "title": "OE White",
+        "section": "oe",
+        "note_ta": "₹/kg, GST illama (excluding GST) · December 2026 · rate maaralam, order munnadi confirm pannunga",
+        "note_en": "₹/kg, excluding GST · December 2026 · rates may change, confirm before ordering",
+        "label_head": "Count",
+        "columns": [
+          "₹/kg (GST illama)"
+        ],
+        "rows": [
+          {
+            "label": "2s / 3s / 4s / 6s / 8s",
+            "values": [
+              162
+            ]
+          },
+          {
+            "label": "10s",
+            "values": [
+              165
+            ]
+          },
+          {
+            "label": "12s",
+            "values": [
+              167
+            ]
+          },
+          {
+            "label": "14s",
+            "values": [
+              170
+            ]
+          },
+          {
+            "label": "16s",
+            "values": [
+              172
+            ]
+          },
+          {
+            "label": "18s",
+            "values": [
+              175
+            ]
+          },
+          {
+            "label": "20s",
+            "values": [
+              178
+            ]
+          },
+          {
+            "label": "25s",
+            "values": [
+              191
+            ]
+          },
+          {
+            "label": "30s",
+            "values": [
+              209
+            ]
+          },
+          {
+            "label": "34s",
+            "values": [
+              230
+            ]
+          },
+          {
+            "label": "40s",
+            "values": [
+              252
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cotton Semi / Combed / Compact — ex-mill",
+        "section": "cotton",
+        "note_ta": "₹/kg, ex-mill + GST & TCS 0.100% · December 2026 · rate maaralam, order munnadi confirm pannunga",
+        "note_en": "₹/kg, ex-mill + GST & TCS 0.100% · December 2026 · rates may change, confirm before ordering",
+        "label_head": "Count",
+        "columns": [
+          "Semi",
+          "Combed",
+          "Compact"
+        ],
+        "rows": [
+          {
+            "label": "10s",
+            "values": [
+              315,
+              320,
+              325
+            ]
+          },
+          {
+            "label": "16s",
+            "values": [
+              320,
+              325,
+              330
+            ]
+          },
+          {
+            "label": "20s",
+            "values": [
+              325,
+              330,
+              335
+            ]
+          },
+          {
+            "label": "24s",
+            "values": [
+              330,
+              335,
+              340
+            ]
+          },
+          {
+            "label": "25s",
+            "values": [
+              331,
+              336,
+              341
+            ]
+          },
+          {
+            "label": "28s",
+            "values": [
+              337,
+              342,
+              347
+            ]
+          },
+          {
+            "label": "30s",
+            "values": [
+              340,
+              345,
+              350
+            ]
+          },
+          {
+            "label": "32s",
+            "values": [
+              346,
+              351,
+              356
+            ]
+          },
+          {
+            "label": "34s",
+            "values": [
+              350,
+              355,
+              360
+            ]
+          },
+          {
+            "label": "36s",
+            "values": [
+              353,
+              358,
+              363
+            ]
+          },
+          {
+            "label": "38s",
+            "values": [
+              356,
+              361,
+              366
+            ]
+          },
+          {
+            "label": "40s",
+            "values": [
+              360,
+              365,
+              370
+            ]
+          },
+          {
+            "label": "45s",
+            "values": [
+              null,
+              380,
+              385
+            ]
+          },
+          {
+            "label": "50s",
+            "values": [
+              null,
+              390,
+              395
+            ]
+          },
+          {
+            "label": "60s",
+            "values": [
+              null,
+              430,
+              435
+            ]
+          },
+          {
+            "label": "70s",
+            "values": [
+              null,
+              460,
+              465
+            ]
+          },
+          {
+            "label": "80s",
+            "values": [
+              null,
+              490,
+              495
+            ]
+          },
+          {
+            "label": "90s",
+            "values": [
+              null,
+              560,
+              565
+            ]
+          },
+          {
+            "label": "100s",
+            "values": [
+              null,
+              610,
+              615
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cotton Slub / Organic — ex-mill",
+        "section": "cotton",
+        "note_ta": "₹/kg, ex-mill + GST & TCS 0.100% · December 2026 · rate maaralam, order munnadi confirm pannunga",
+        "note_en": "₹/kg, ex-mill + GST & TCS 0.100% · December 2026 · rates may change, confirm before ordering",
+        "label_head": "Count",
+        "columns": [
+          "Combed Slub",
+          "Compact Slub",
+          "Organic",
+          "Compact Organic"
+        ],
+        "rows": [
+          {
+            "label": "20s",
+            "values": [
+              360,
+              365,
+              360,
+              365
+            ]
+          },
+          {
+            "label": "24s",
+            "values": [
+              365,
+              370,
+              365,
+              370
+            ]
+          },
+          {
+            "label": "25s",
+            "values": [
+              366,
+              371,
+              366,
+              371
+            ]
+          },
+          {
+            "label": "28s",
+            "values": [
+              372,
+              377,
+              372,
+              377
+            ]
+          },
+          {
+            "label": "30s",
+            "values": [
+              375,
+              380,
+              375,
+              380
+            ]
+          },
+          {
+            "label": "32s",
+            "values": [
+              381,
+              386,
+              381,
+              386
+            ]
+          },
+          {
+            "label": "34s",
+            "values": [
+              385,
+              390,
+              385,
+              390
+            ]
+          },
+          {
+            "label": "36s",
+            "values": [
+              388,
+              393,
+              388,
+              393
+            ]
+          },
+          {
+            "label": "38s",
+            "values": [
+              391,
+              396,
+              391,
+              396
+            ]
+          },
+          {
+            "label": "40s",
+            "values": [
+              395,
+              400,
+              395,
+              400
+            ]
+          },
+          {
+            "label": "45s",
+            "values": [
+              410,
+              415,
+              410,
+              415
+            ]
+          },
+          {
+            "label": "50s",
+            "values": [
+              420,
+              425,
+              420,
+              425
+            ]
+          },
+          {
+            "label": "60s",
+            "values": [
+              460,
+              465,
+              460,
+              465
+            ]
+          },
+          {
+            "label": "70s",
+            "values": [
+              490,
+              495,
+              490,
+              495
+            ]
+          },
+          {
+            "label": "80s",
+            "values": [
+              520,
+              525,
+              520,
+              525
+            ]
+          },
+          {
+            "label": "90s",
+            "values": [
+              590,
+              595,
+              590,
+              595
+            ]
+          },
+          {
+            "label": "100s",
+            "values": [
+              640,
+              645,
+              640,
+              645
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cotton RL — ex-mill",
+        "section": "cotton",
+        "note_ta": "₹/kg, ex-mill + GST & TCS 0.100% · December 2026 · rate maaralam, order munnadi confirm pannunga",
+        "note_en": "₹/kg, ex-mill + GST & TCS 0.100% · December 2026 · rates may change, confirm before ordering",
+        "label_head": "Count",
+        "columns": [
+          "Semi RL",
+          "Combed RL",
+          "Compact RL"
+        ],
+        "rows": [
+          {
+            "label": "20s",
+            "values": [
+              340,
+              345,
+              350
+            ]
+          },
+          {
+            "label": "24s",
+            "values": [
+              345,
+              350,
+              355
+            ]
+          },
+          {
+            "label": "25s",
+            "values": [
+              346,
+              351,
+              356
+            ]
+          },
+          {
+            "label": "28s",
+            "values": [
+              352,
+              357,
+              362
+            ]
+          },
+          {
+            "label": "30s",
+            "values": [
+              355,
+              360,
+              365
+            ]
+          },
+          {
+            "label": "32s",
+            "values": [
+              361,
+              366,
+              371
+            ]
+          },
+          {
+            "label": "34s",
+            "values": [
+              365,
+              370,
+              375
+            ]
+          },
+          {
+            "label": "36s",
+            "values": [
+              368,
+              373,
+              378
+            ]
+          },
+          {
+            "label": "38s",
+            "values": [
+              371,
+              376,
+              381
+            ]
+          },
+          {
+            "label": "40s",
+            "values": [
+              375,
+              380,
+              385
+            ]
+          },
+          {
+            "label": "45s",
+            "values": [
+              null,
+              395,
+              400
+            ]
+          },
+          {
+            "label": "50s",
+            "values": [
+              null,
+              405,
+              410
+            ]
+          },
+          {
+            "label": "60s",
+            "values": [
+              null,
+              445,
+              450
+            ]
+          },
+          {
+            "label": "70s",
+            "values": [
+              null,
+              475,
+              480
+            ]
+          },
+          {
+            "label": "80s",
+            "values": [
+              null,
+              505,
+              510
+            ]
+          },
+          {
+            "label": "90s",
+            "values": [
+              null,
+              575,
+              580
+            ]
+          },
+          {
+            "label": "100s",
+            "values": [
+              null,
+              625,
+              630
             ]
           }
         ]
