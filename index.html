@@ -418,6 +418,13 @@
           </div>
         </div>
 
+        <div id="area-filter" class="hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3 sm:p-4">
+          <label class="flex flex-wrap items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">Area / இடம்
+            <select id="area-select" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-semibold text-slate-900 dark:text-white max-w-full"></select>
+          </label>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">Address-la irukura area vachu filter pannalam. Listings checked: Dec 2026.</p>
+        </div>
+
         <div id="results-container" class="space-y-3"></div>
 
         <!-- Controlled Pagination (No "Show All" bulk dump!) -->
@@ -573,6 +580,9 @@
       if (yarn.note_ta) {
         yarnHtml += '<p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">' + esc(yarn.note_ta) + '</p>';
       }
+      yarnHtml += '<div class="rounded-2xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 p-3 flex flex-wrap items-center justify-between gap-2">' +
+        '<p class="text-xs font-bold leading-relaxed">Yarn rate update WhatsApp-la venuma? Ippo December 2026 rate dhaan irukku; puthu list vandha update anuppuvom.</p>' +
+        '<a data-track="yarn_whatsapp_optin" href="https://wa.me/919585488711?text=' + encodeURIComponent("Vanakkam, yarn rate update WhatsApp-la venum. December 2026 rate paathen, puthu list vandha anuppunga.") + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-xl bg-green-600 hover:bg-green-500 text-white text-xs font-extrabold px-4 py-2.5 transition">WhatsApp-la sollunga</a></div>';
       var extra = Array.isArray(yarn.extra_tables) ? yarn.extra_tables : [];
       if (extra.length) {
         if (yarn.extra_note_ta) yarnHtml += '<p class="text-xs font-semibold text-slate-600 dark:text-slate-300 pt-1">' + esc(yarn.extra_note_ta) + '</p>';
@@ -845,9 +855,49 @@
       knitGG: '',
       knitDIA: '',
       knitType: '',
+      area: '',
       page: 1,
     };
 
+    // Claimed/verified vendors: add a vendor id here ONLY after Karthi confirms the vendor claimed on WhatsApp.
+    const CLAIMED_VENDOR_IDS = new Set([]);
+    const FMG_WHATSAPP = '919585488711';
+    function fmgTrack(eventName, params) {
+      try {
+        if (typeof window.gtag === 'function') window.gtag('event', eventName, params || {});
+        document.dispatchEvent(new CustomEvent('fmg:track', { detail: { event: eventName, params: params || {} } }));
+      } catch (e) {}
+    }
+    window.fmgTrack = fmgTrack;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-track]');
+      if (a) fmgTrack(a.getAttribute('data-track'), { section: a.getAttribute('data-track-section') || '' });
+    });
+    function slugify(v) { return String(v || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'vendor'; }
+    function vendorPageHref(it) { return '/' + slugify(it.category) + '/' + slugify(it.name) + '-' + slugify(it.id) + '/'; }
+    function reportHref(it) { return 'https://wa.me/' + FMG_WHATSAPP + '?text=' + encodeURIComponent("Vanakkam, Fabric Manager's Guide listing report: " + it.name + ' (' + it.category + '). Wrong number / correction / removal: '); }
+    function claimHref(it) { return 'https://wa.me/' + FMG_WHATSAPP + '?text=' + encodeURIComponent("Vanakkam, idhu enga unit: " + it.name + ' (' + it.category + "). Fabric Manager's Guide listing claim panna virumburen. Details confirm pandren."); }
+    const FMG_AREAS = ['15 Velampalayam','Velampalayam','Veerapandi','Palladam Road','Avinashi Road','Kangayam Road','Mangalam Road','Dharapuram Road','Kongu Main Road','College Road','PN Road','SIDCO','Mudalipalayam','Anupparpalayam','Angeripalayam','Karuvampalayam','Andipalayam','Pooluvapatti','Chettipalayam','Ganapathipalayam','Chinnakarai','Karaipudur','Uthukuli','Periyapalayam','Perumanallur','Nallur','Iduvai','Semmipalayam','Kaniyampoondi','Boyampalayam','Sultanpet','Thanneer Pandal','Binny Compound','Kunnathur','Somanur','Avinashi','Palladam','Kangayam','Dharapuram','Udumalaipettai','Coimbatore','Erode'];
+    function vendorArea(it) {
+      var a = String(it.address || '').toLowerCase();
+      var hits = FMG_AREAS.filter(function (x) { return a.indexOf(x.toLowerCase()) !== -1; });
+      hits.sort(function (x, y) { return y.length - x.length; });
+      return hits[0] || '';
+    }
+    function renderAreaFilter() {
+      var wrap = document.getElementById('area-filter');
+      var sel = document.getElementById('area-select');
+      if (!wrap || !sel) return;
+      var large = ['Knitting','Dyeing','Compacting','Chest Printing','Yarn Merchants','Embroidery'];
+      if (!state.activeSection || large.indexOf(state.activeSection) === -1 || state.savedOnly) { wrap.classList.add('hidden'); return; }
+      var counts = {};
+      allListings().filter(function (it) { return it.category === state.activeSection; }).forEach(function (it) { var a = vendorArea(it); if (a) counts[a] = (counts[a] || 0) + 1; });
+      var areas = Object.keys(counts).filter(function (a) { return counts[a] >= 2 || a === state.area; }).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); });
+      if (!areas.length) { wrap.classList.add('hidden'); return; }
+      wrap.classList.remove('hidden');
+      sel.innerHTML = '<option value="">All Areas / எல்லா இடமும்</option>' + areas.map(function (a) { return '<option value="' + escapeHtml(a) + '"' + (a === state.area ? ' selected' : '') + '>' + escapeHtml(a) + ' (' + counts[a] + ')</option>'; }).join('');
+      sel.onchange = function () { state.area = sel.value; state.page = 1; fmgTrack('area_filter', { section: state.activeSection }); renderView(); };
+    }
     function escapeHtml(v) {
       return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
@@ -924,7 +974,7 @@
       grid.querySelectorAll('.sec-card').forEach(btn => {
         btn.onclick = () => {
           state.activeSection = btn.dataset.sec;
-          if (state.activeSection !== 'Knitting') { state.knitGG = ''; state.knitDIA = ''; state.knitType = ''; }
+          state.area = ''; if (state.activeSection !== 'Knitting') { state.knitGG = ''; state.knitDIA = ''; state.knitType = ''; }
           state.savedOnly = false;
           state.page = 1;
           renderView();
@@ -1078,6 +1128,7 @@
         if (state.savedOnly && !savedIds.has(it.id)) return false;
         if (!state.savedOnly && state.activeSection && it.category !== state.activeSection) return false;
         if (state.phoneOnly && !hasDirectPhone(it.phone)) return false;
+        if (state.area && vendorArea(it) !== state.area) return false;
         if (state.activeSection === 'Knitting' && (state.knitGG || state.knitDIA || state.knitType) && !knitMatch(it, state.knitGG, state.knitDIA, state.knitType)) return false;
         if ((ggToken || diaToken) && !(it.category === 'Knitting' || it.category === 'OE Knitting')) return false;
         if ((ggToken || diaToken) && !knitMatch(it, ggToken, diaToken, '')) return false;
@@ -1109,8 +1160,8 @@
       const enquire = enquireHref(it);
       const actions = direct && tel
         ? `<div class="flex gap-2">
-             <a href="tel:${escapeHtml(telHref(tel))}" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white transition"><i data-lucide="phone" class="w-4 h-4"></i> Call</a>
-             ${enquire ? `<a href="${escapeHtml(enquire)}" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp — ${escapeHtml(it.name)}" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-bold bg-green-600 hover:bg-green-500 active:bg-green-700 text-white transition"><i data-lucide="message-circle" class="w-4 h-4"></i> Enquire</a>` : ''}
+             <a data-track="call_tap" data-track-section="${escapeHtml(it.category)}" href="tel:${escapeHtml(telHref(tel))}" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white transition"><i data-lucide="phone" class="w-4 h-4"></i> Call</a>
+             ${enquire ? `<a data-track="whatsapp_enquire" data-track-section="${escapeHtml(it.category)}" href="${escapeHtml(enquire)}" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp — ${escapeHtml(it.name)}" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-bold bg-green-600 hover:bg-green-500 active:bg-green-700 text-white transition"><i data-lucide="message-circle" class="w-4 h-4"></i> Enquire</a>` : ''}
            </div>`
         : `<div class="text-xs italic text-slate-400 dark:text-slate-500 py-1">Phone not listed / எண் இல்லை</div>`;
       return `<article data-id="${escapeHtml(it.id)}" class="vendor-row card-hover cursor-pointer rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col">
@@ -1120,7 +1171,7 @@
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold ${escapeHtml(meta.badge)}">${escapeHtml(it.category)}</span>
             <button data-save="${escapeHtml(it.id)}" aria-label="Save vendor" class="btn-save p-1.5 -m-1 rounded-lg ${saved ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'}"><i data-lucide="bookmark" class="w-4.5 h-4.5 w-[18px] h-[18px]"></i></button>
           </div>
-          <h3 class="font-display text-[14px] font-extrabold leading-snug text-slate-900 dark:text-white break-words">${escapeHtml(it.name)}</h3>
+          <h3 class="font-display text-[14px] font-extrabold leading-snug text-slate-900 dark:text-white break-words">${escapeHtml(it.name)}${CLAIMED_VENDOR_IDS.has(it.id) ? ' <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">✓ Verified · Claim panniyachu</span>' : ''}</h3>
           ${knitBadges(it)}
           ${it.address ? `<p class="flex items-start gap-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300"><i data-lucide="map-pin" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-blue-500"></i><span class="break-words">${escapeHtml(it.address)}</span></p>` : '<p class="text-[11px] italic text-slate-400 dark:text-slate-500">முகவரி கொடுக்கப்படவில்லை — call பண்ணி கேளுங்க</p>'}
           ${direct ? `<p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">📞 Phone உள்ளது${enquire ? ' · WhatsApp Enquire உள்ளது' : ' · Call மட்டும் (landline)'}</p>` : ''}
@@ -1128,6 +1179,12 @@
           <div class="mt-auto pt-2.5 border-t border-slate-100 dark:border-slate-800 space-y-2">
             ${direct ? `<div class="flex items-center gap-1.5 text-sm font-bold text-emerald-700 dark:text-emerald-400 break-all"><i data-lucide="phone" class="w-4 h-4 shrink-0"></i>${escapeHtml(it.phone)}</div>` : ''}
             ${actions}
+            <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-bold">
+              <a href="${escapeHtml(vendorPageHref(it))}" class="text-blue-700 dark:text-blue-300 underline">Vendor page</a>
+              <a data-track="claim_listing" data-track-section="${escapeHtml(it.category)}" href="${escapeHtml(claimHref(it))}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-300 underline">உங்க unit-ஆ? Claim pannunga</a>
+              <a data-track="report_listing" data-track-section="${escapeHtml(it.category)}" href="${escapeHtml(reportHref(it))}" target="_blank" rel="noopener noreferrer" class="text-rose-700 dark:text-rose-300 underline">Wrong number? Report</a>
+            </div>
+            <p class="text-[10px] font-semibold text-slate-400 dark:text-slate-500">Last checked: Dec 2026 · Number thappuna report pannunga, udane sari / remove pannuvom.</p>
           </div>
         </div>
       </article>`;
@@ -1147,6 +1204,7 @@
       document.getElementById('btn-phone-only').className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${state.phoneOnly ? 'bg-emerald-600 text-white border-transparent shadow-md' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-emerald-400'}`;
 
       renderKnitFilters();
+      renderAreaFilter();
       if (!showResults) {
         lucide.createIcons();
         return;
@@ -1174,6 +1232,7 @@
         `${filtered.length} vendor${filtered.length === 1 ? '' : 's'}` +
         (filtered.length > PAGE_SIZE ? ` · showing ${start + 1}–${start + visible.length}` : '') +
         (state.phoneOnly ? ' · direct phone only' : '') +
+        (state.area ? ' · ' + state.area : '') +
         (state.activeSection === 'Knitting' && (state.knitGG || state.knitDIA || state.knitType)
           ? ' · ' + [state.knitGG ? state.knitGG + 'GG' : '', state.knitDIA ? 'DIA ' + state.knitDIA : '', state.knitType].filter(Boolean).join(' · ')
           : '');
@@ -1243,6 +1302,9 @@
       document.getElementById('detail-actions').innerHTML = [
         direct && tel ? `<a href="tel:${escapeHtml(telHref(tel))}" class="inline-flex items-center gap-1.5 flex-1 justify-center px-4 py-3 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition"><i data-lucide="phone" class="w-4 h-4"></i> Call Now</a>` : '',
         direct && enquire ? `<a href="${escapeHtml(enquire)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 flex-1 justify-center px-4 py-3 rounded-xl text-sm font-bold bg-green-600 hover:bg-green-500 text-white transition"><i data-lucide="message-circle" class="w-4 h-4"></i> Enquire on WhatsApp</a>` : '',
+        `<a href="${escapeHtml(vendorPageHref(it))}" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-300 transition">Vendor page</a>`,
+        `<a data-track="claim_listing" data-track-section="${escapeHtml(it.category)}" href="${escapeHtml(claimHref(it))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 transition">Claim this listing</a>`,
+        `<a data-track="report_listing" data-track-section="${escapeHtml(it.category)}" href="${escapeHtml(reportHref(it))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300 transition">Wrong number? Report</a>`,
         direct ? `<button data-copy-phone="${escapeHtml(it.phone)}" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition"><i data-lucide="copy" class="w-4 h-4"></i> Copy Phone</button>` : '',
       ].join('');
       document.querySelectorAll('[data-copy-phone]').forEach(btn => btn.onclick = () => copySingle(btn.dataset.copyPhone, 'Phone'));
@@ -1406,7 +1468,7 @@
       state.search = '';
       state.phoneOnly = false;
       state.savedOnly = false;
-      state.knitGG = ''; state.knitDIA = ''; state.knitType = '';
+      state.knitGG = ''; state.knitDIA = ''; state.knitType = ''; state.area = '';
       state.page = 1;
       document.getElementById('search-input').value = '';
       hideSuggestions();
@@ -1605,8 +1667,8 @@
           + (meta ? '<div class="flex flex-wrap gap-1.5 pt-0.5">' + meta + '</div>' : '')
           + '<div class="mt-auto pt-2.5 flex flex-wrap items-center gap-2">'
           + (url ? '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-4 py-2.5 shadow shadow-emerald-600/25 active:scale-95 transition">விண்ணப்பிக்க →</a>' : '')
-          + (tel ? '<a href="tel:' + escapeHtml(telHref(tel)) + '" class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold px-3.5 py-2.5 shadow active:scale-95 transition"><i data-lucide="phone" class="w-3.5 h-3.5"></i>Call</a>' : '')
-          + (waNum ? '<a href="https://wa.me/' + escapeHtml(waNum) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl bg-green-500 hover:bg-green-400 text-white text-xs font-extrabold px-3.5 py-2.5 shadow active:scale-95 transition">WhatsApp</a>' : '')
+          + (tel ? '<a data-track="job_call_tap" href="tel:' + escapeHtml(telHref(tel)) + '" class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold px-3.5 py-2.5 shadow active:scale-95 transition"><i data-lucide="phone" class="w-3.5 h-3.5"></i>Call</a>' : '')
+          + (waNum ? '<a data-track="job_whatsapp_tap" href="https://wa.me/' + escapeHtml(waNum) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl bg-green-500 hover:bg-green-400 text-white text-xs font-extrabold px-3.5 py-2.5 shadow active:scale-95 transition">WhatsApp</a>' : '')
           + (j.source_name ? '<span class="ml-auto text-[10px] font-semibold text-slate-400">' + escapeHtml(j.source_name) + '</span>' : '')
           + '</div></div>';
       }).join('');
@@ -1743,6 +1805,7 @@
           <i data-lucide="search" class="w-5 h-5 text-slate-400 ml-4 shrink-0"></i>
           <input id="career-search" type="text" autocomplete="off" placeholder="வேலை தேடுங்க — knitting, dyeing, tailor, quality…" class="w-full bg-transparent px-3 py-3.5 text-base outline-none placeholder:text-slate-400 select-text" />
         </div>
+        <div class="mt-4 rounded-2xl border border-amber-300/70 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-3 text-xs font-bold leading-relaxed text-amber-900 dark:text-amber-200">⚠️ Velai-ku panam ketta kodukkadhinga — registration fee, advance, deposit ellaame scam sign. Sandhegamna <a data-track="report_job" href="https://wa.me/919585488711?text=Vanakkam%2C%20Fabric%20Manager%27s%20Guide%20job%20report%3A%20" target="_blank" rel="noopener noreferrer" class="underline">WhatsApp-la report pannunga</a>.</div>
         <div id="career-chips" class="flex flex-wrap gap-2 mt-4"></div>
         <p id="career-count" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-3"></p>
         <div id="career-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3"></div>
