@@ -497,7 +497,7 @@
 
   function money(value) {
     var n = Number(value);
-    return isFinite(n) ? '₹' + n.toLocaleString('en-IN') : esc(value);
+    return isFinite(n) ? '₹' + n.toLocaleString('en-IN', {minimumFractionDigits: (n % 1 ? 2 : 0), maximumFractionDigits: 2}) : esc(value);
   }
 
   function sourceLink(name, url) {
@@ -580,8 +580,29 @@
       if (yarn.note_ta) {
         yarnHtml += '<p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">' + esc(yarn.note_ta) + '</p>';
       }
+      var addedTables = Array.isArray(yarn.added_tables) ? yarn.added_tables : [];
+      if (addedTables.length) {
+        yarnHtml += '<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">';
+        addedTables.forEach(function (t) {
+          var cols = Array.isArray(t.columns) ? t.columns : [];
+          yarnHtml += '<div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-x-auto">' +
+            '<h4 class="px-3 pt-2 text-[13px] font-extrabold">' + esc(t.title) + '</h4>' +
+            '<p class="px-3 pb-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">' + esc(t.note_ta || '') + '</p>' +
+            '<table class="w-full min-w-[300px] text-[12px] sm:text-[13px]"><thead><tr class="bg-slate-100 dark:bg-slate-950/70 text-left text-slate-500 dark:text-slate-400">' +
+            '<th class="px-3 py-1 font-bold">' + esc(t.label_head || 'Count') + '</th>' +
+            cols.map(function(c){return '<th class="px-3 py-1 font-bold whitespace-nowrap">'+esc(c)+'</th>';}).join('') +
+            '</tr></thead><tbody>';
+          (t.rows||[]).forEach(function(r,i){
+            yarnHtml += '<tr class="'+(i%2?'bg-slate-50 dark:bg-slate-950/40':'')+' border-t border-slate-200/60 dark:border-slate-800/60">' +
+              '<td class="px-3 py-1 font-semibold">' + esc(r.label || r.count) + '</td>' +
+              (r.values||[]).map(function(v){return '<td class="px-3 py-1 whitespace-nowrap">'+(v==null?'–':money(v))+'</td>';}).join('') + '</tr>';
+          });
+          yarnHtml += '</tbody></table></div>';
+        });
+        yarnHtml += '</div>';
+      }
       yarnHtml += '<div class="rounded-2xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 p-3 flex flex-wrap items-center justify-between gap-2">' +
-        '<p class="text-xs font-bold leading-relaxed">Yarn rate update WhatsApp-la venuma? Ippo December 2026 rate dhaan irukku; puthu list vandha update anuppuvom.</p>' +
+        '<p class="text-xs font-bold leading-relaxed">Yarn rate update WhatsApp-la venuma? Ippo December 2026 rate dhaan irukku (Cotton OE 15 Jan 2027 varaikkum); puthu list vandha update anuppuvom.</p>' +
         '<a data-track="yarn_whatsapp_optin" href="https://wa.me/919585488711?text=' + encodeURIComponent("Vanakkam, yarn rate update WhatsApp-la venum. December 2026 rate paathen, puthu list vandha anuppunga.") + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-xl bg-green-600 hover:bg-green-500 text-white text-xs font-extrabold px-4 py-2.5 transition">WhatsApp-la sollunga</a></div>';
       var extra = Array.isArray(yarn.extra_tables) ? yarn.extra_tables : [];
       if (extra.length) {
@@ -1986,9 +2007,25 @@ var GUIDE='\n\n📚 Innum detail Study Guide-la irukku: guide.html';
 
 async function yarnAnswer(q,E){
   try{
-    var r=await fetch('updates.json',{cache:'no-store'}),u=await r.json(),y=u.yarn_rates||{},rows=y.rows||[],extra=y.extra_tables||[];
+    var r=await fetch('updates.json',{cache:'no-store'}),u=await r.json(),y=u.yarn_rates||{},rows=y.rows||[],extra=y.extra_tables||[],added=y.added_tables||[];
     var cm=q.match(/(\d+)\s*s\b/)||q.match(/(\d+)\s*\/1\b/)||q.match(/count\s*(\d+)/);
     var count=cm?cm[1]+'s':null;
+    var addedHit=null;
+    if(added.length&&(has(q,'oe','melange','recycled','platinum')||q.indexOf('oe ')===0)){
+      if(has(q,'recycled')||has(q,'colour','color'))addedHit=added.filter(function(t){return /recycled/i.test(t.title);})[0];
+      else if(has(q,'melange'))addedHit=added.filter(function(t){return /^melange/i.test(t.title);})[0];
+      else addedHit=added.filter(function(t){return /cotton oe/i.test(t.title);})[0];
+    }
+    if(addedHit){
+      var acols=addedHit.columns||[];
+      var ci=count?acols.indexOf(count):-1;
+      var alines=(addedHit.rows||[]).map(function(r){
+        if(ci>-1&&r.values&&r.values[ci]!=null)return '• '+r.label+' '+count+': ₹'+Number(r.values[ci]).toFixed(r.values[ci]%1?2:0)+'/kg';
+        var vals=(r.values||[]).map(function(v,i){return v==null?null:((acols[i]?acols[i]+' ':'')+'₹'+Number(v).toFixed(v%1?2:0));}).filter(Boolean);
+        return '• '+r.label+': '+vals.join(' · ')+'/kg';
+      });
+      return addedHit.title+' — '+(E?(addedHit.note_en||addedHit.note_ta||''):(addedHit.note_ta||''))+'\n'+alines.join('\n')+pick(E,'\nFull separate table is in Yarn Rates below News. Confirm today’s rate before buying.','\nFull thani table News-ku keela Yarn Rates-la irukku. Vaangum munnadi innaiya rate confirm pannunga.');
+    }
     var wantsExtra=has(q,'viscose','modal','tencel','bamboo','ecovero','livaeco','supima','polyester','pv ','pc ','cvc','blend');
     if(wantsExtra&&extra.length){
       var hits=extra.filter(function(t){
@@ -2018,7 +2055,7 @@ async function yarnAnswer(q,E){
     if(row){var p=[];['vl','rl','gl','slub'].forEach(function(k){if(row[k]!=null)p.push(k.toUpperCase()+' ₹'+row[k]+'/kg');});
       return pick(E,'Cotton '+row.count+' (Dec 2026, incl. GST): ','Cotton '+row.count+' (Dec 2026, GST உட்பட): ')+p.join(' · ')+pick(E,'\nFull tables are in Yarn Rates below News. Confirm today’s rate before buying. 😊','\nFull table News-ku keela Yarn Rates-la irukku. Vaangum munnadi innaiya rate confirm pannunga 😊');}
     var titles=extra.map(function(t){return t.title;}).slice(0,8).join(', ');
-    return pick(E,'Yarn rates are below News — Cotton (incl. GST) plus separate tables: ','Yarn rates News-ku keela irukku — Cotton (GST உட்பட) + thani tables: ')+titles+'…\n'+pick(E,'Ask like “30s yarn rate” or “40s modal rate”.','“30s yarn rate enna?” illa “40s modal rate” nu kelunga, exact-a solren.');
+    return pick(E,'Yarn rates are below News — Cotton (incl. GST), Cotton OE, Melange, OE Recycled Colour plus separate tables: ','Yarn rates News-ku keela irukku — Cotton (GST உட்பட), Cotton OE, Melange, OE Recycled Colour + thani tables: ')+titles+'…\n'+pick(E,'Ask like “30s yarn rate”, “20s OE rate”, “30s melange rate” or “40s modal rate”.','“30s yarn rate”, “20s OE rate”, “30s melange rate” illa “40s modal rate” nu kelunga, exact-a solren.');
   }catch(e){return pick(E,'Yarn rates are in the Yarn Rates section below News on this page.','Yarn rates indha page-la News-ku keela irukku.');}
 }
 async function jobsAnswer(q,E){

@@ -82,6 +82,213 @@
     "source_url": "",
     "unit": "₹/kg (GST உட்பட)",
     "note_ta": "குறிப்பு: Cotton விலைகள் ஒரு கிலோவுக்கு (₹/kg), GST உட்பட — December 2026 நிலவரம். வாங்கும் முன் இன்றைய விலையை உறுதி செய்யவும்.",
+    "added_tables": [
+      {
+        "title": "Cotton OE — Platinum (CSP 1500+)",
+        "note_ta": "₹/kg, GST உட்பட · December 2026 – 15 Jan 2027 varaikkum",
+        "note_en": "₹/kg, incl. GST · December 2026 – valid up to 15 Jan 2027",
+        "label_head": "Count",
+        "columns": [
+          "₹/kg (GST உட்பட)"
+        ],
+        "rows": [
+          {
+            "label": "16s OE",
+            "values": [
+              241.5
+            ]
+          },
+          {
+            "label": "20s OE",
+            "values": [
+              246.75
+            ]
+          },
+          {
+            "label": "25s OE",
+            "values": [
+              262.5
+            ]
+          },
+          {
+            "label": "30s OE",
+            "values": [
+              283.5
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Melange Yarn — Cotton/Poly",
+        "note_ta": "₹/kg, GST உட்பட · December 2026 (16 Dec 2026 mudhal)",
+        "note_en": "₹/kg, incl. GST · December 2026 (from 16 Dec 2026)",
+        "label_head": "Shade",
+        "columns": [
+          "20s",
+          "24s",
+          "30s",
+          "34s",
+          "40s"
+        ],
+        "rows": [
+          {
+            "label": "98C/2P Ecru",
+            "values": [
+              336,
+              341,
+              346,
+              360,
+              375
+            ]
+          },
+          {
+            "label": "88C/12P Grey",
+            "values": [
+              338,
+              343,
+              349,
+              362,
+              377
+            ]
+          },
+          {
+            "label": "93C/7P Lt Grey",
+            "values": [
+              338,
+              343,
+              349,
+              362,
+              377
+            ]
+          },
+          {
+            "label": "60C/40P Andhra",
+            "values": [
+              385,
+              391,
+              396,
+              408,
+              424
+            ]
+          },
+          {
+            "label": "60C/40P Charcoal",
+            "values": [
+              403,
+              408,
+              414,
+              427,
+              439
+            ]
+          },
+          {
+            "label": "Oat Melange 55C/45P",
+            "values": [
+              338,
+              343,
+              349,
+              362,
+              377
+            ]
+          },
+          {
+            "label": "55C/45P Ecru",
+            "values": [
+              317,
+              322,
+              328,
+              341,
+              356
+            ]
+          },
+          {
+            "label": "55C/45P Grey",
+            "values": [
+              317,
+              322,
+              328,
+              341,
+              356
+            ]
+          },
+          {
+            "label": "55C/45P Lt Grey",
+            "values": [
+              317,
+              322,
+              328,
+              341,
+              356
+            ]
+          }
+        ]
+      },
+      {
+        "title": "OE Recycled Colour — C/P 60/40",
+        "note_ta": "₹/kg, ex-mill · December 2026 · GST serndhulladha nu vaangum mun confirm pannunga",
+        "note_en": "₹/kg, ex-mill · December 2026 · confirm GST before buying",
+        "label_head": "Shade",
+        "columns": [
+          "20s",
+          "25s",
+          "28s",
+          "32s",
+          "40s"
+        ],
+        "rows": [
+          {
+            "label": "Dark shades",
+            "values": [
+              195,
+              210,
+              225,
+              246,
+              272
+            ]
+          },
+          {
+            "label": "Grey Melange",
+            "values": [
+              205,
+              220,
+              235,
+              256,
+              282
+            ]
+          },
+          {
+            "label": "Silver Melange",
+            "values": [
+              218,
+              233,
+              248,
+              269,
+              295
+            ]
+          },
+          {
+            "label": "Tomato Red / Royal / Ink Blue / Red / Regal",
+            "values": [
+              220,
+              235,
+              250,
+              271,
+              297
+            ]
+          },
+          {
+            "label": "Matra shades",
+            "values": [
+              225,
+              240,
+              255,
+              276,
+              302
+            ]
+          }
+        ]
+      }
+    ],
     "rows": [
       {
         "count": "10s",
