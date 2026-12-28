@@ -346,6 +346,29 @@
           </div>
         </div>
 
+        <!-- Knitting GG / DIA / Machine Type search (Knitting section only) -->
+        <div id="knit-filters" class="hidden rounded-2xl border border-blue-200 dark:border-blue-900 bg-blue-50/70 dark:bg-blue-950/40 p-4 space-y-3 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-display text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">🧶 Knitting Search — GG / DIA / Machine Type</h4>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">GG, DIA, machine type வைத்து தேடுங்கள்</span>
+          </div>
+          <div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1.5">Gauge (GG)</div>
+            <div id="knit-gg-chips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="flex flex-wrap items-end gap-3">
+            <label class="flex flex-col gap-1.5">
+              <span class="text-[11px] font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400">DIA</span>
+              <select id="knit-dia-select" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-bold text-slate-900 dark:text-white"></select>
+            </label>
+            <div class="flex-1 min-w-[220px]">
+              <div class="text-[11px] font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1.5">Machine Type</div>
+              <div id="knit-type-chips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+          <p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">DIA range காட்டினால் அந்த range-க்குள் வரும் DIA-வும் match ஆகும். GG/DIA detail இல்லாத units இந்த filter-ல் வராது — எல்லா units-ம் பார்க்க “All GG” தேர்ந்தெடுங்கள்.</p>
+        </div>
+
         <div id="results-container" class="space-y-3"></div>
 
         <!-- Controlled Pagination (No "Show All" bulk dump!) -->
@@ -705,6 +728,9 @@
       search: '',
       phoneOnly: false,
       savedOnly: false,
+      knitGG: '',
+      knitDIA: '',
+      knitType: '',
       page: 1,
     };
 
@@ -763,6 +789,7 @@
       grid.querySelectorAll('.sec-card').forEach(btn => {
         btn.onclick = () => {
           state.activeSection = btn.dataset.sec;
+          if (state.activeSection !== 'Knitting') { state.knitGG = ''; state.knitDIA = ''; state.knitType = ''; }
           state.savedOnly = false;
           state.page = 1;
           renderView();
@@ -775,13 +802,123 @@
       return String(s || '').toLowerCase().replace(/[^a-z0-9\u0B80-\u0BFF]+/g, '');
     }
 
+
+    // ---- Knitting GG / DIA / machine-type search ----
+    const KNIT_GGS = ['18', '20', '22', '24', '28', '32'];
+    const KNIT_TYPES = [
+      { key: 'Single Jersey', re: /single\s*jersey|\bs\.?\s?j\.?\b/i },
+      { key: 'Rib', re: /\brib\b/i },
+      { key: 'Interlock', re: /interlock/i },
+      { key: 'Terry', re: /\bterry\b/i },
+      { key: 'Fleece', re: /fleece|3\s*thread/i },
+      { key: 'Open Width', re: /open\s*width/i },
+      { key: 'Auto Stripper', re: /auto\s*stripper|stripper/i },
+    ];
+    function knitSegments(it) {
+      const text = `${it.name || ''} ${it.notes || ''}`;
+      const segs = [];
+      const push = (gg, diaText) => {
+        const nums = String(diaText || '').match(/\d+/g)?.map(Number).filter(n => n >= 8 && n <= 72) || [];
+        const isRange = /[-–]/.test(String(diaText || '')) && nums.length >= 2;
+        segs.push({ gg: gg || '', dias: nums, min: nums.length ? Math.min(...nums) : 0, max: nums.length ? Math.max(...nums) : 0, range: isRange });
+      };
+      let m;
+      const re1 = /(\d{2})\s*GG\s*(?:DIA\s*([\d][\d\s\/\-–]*))?/gi;
+      while ((m = re1.exec(text))) push(m[1], m[2] || '');
+      const re2 = /(\d{2})\s*GG\s*(?:rib|interlock|terry|fleece|single\s*jersey)?\s*([\d][\d\/]*)\s*DIA/gi;
+      while ((m = re2.exec(text))) push(m[1], m[2]);
+      const re3 = /([\d][\d\/]*)\s*(?:dia|DIA)\b[^.;]*?(\d{2})\s*GG/gi;
+      while ((m = re3.exec(text))) push(m[2], m[1]);
+      const re4 = /\bDIA\s*([\d][\d\s\/\-–]*)/gi;
+      while ((m = re4.exec(text))) { if (!segs.some(x => x.dias.join() === (m[1].match(/\d+/g) || []).join())) push('', m[1]); }
+      // dedupe identical segments, prefer ones carrying DIA numbers
+      const seen = new Map();
+      segs.forEach(x => {
+        const k = x.gg + '|' + x.dias.join('/');
+        if (!seen.has(k)) seen.set(k, x);
+      });
+      return [...seen.values()];
+    }
+    function knitTypes(it) {
+      const text = `${it.name || ''} ${it.notes || ''}`;
+      return KNIT_TYPES.filter(t => t.re.test(text)).map(t => t.key);
+    }
+    function diaCovers(seg, dia) {
+      if (!seg.dias.length) return false;
+      return seg.range ? (dia >= seg.min && dia <= seg.max) : seg.dias.includes(dia);
+    }
+    function knitMatch(it, gg, dia, type) {
+      if (type && !knitTypes(it).includes(type)) return false;
+      if (!gg && !dia) return true;
+      const segs = knitSegments(it);
+      if (gg && !segs.some(x => x.gg === gg)) return false;
+      if (dia) {
+        const pool = gg ? segs.filter(x => x.gg === gg) : segs;
+        if (!pool.some(x => diaCovers(x, Number(dia)))) return false;
+      }
+      return true;
+    }
+    function knitBadges(it) {
+      if (it.category !== 'Knitting' && it.category !== 'OE Knitting') return '';
+      const segs = knitSegments(it).filter(x => x.gg);
+      const byGG = {};
+      segs.forEach(x => {
+        if (!byGG[x.gg] || (x.dias.length && !byGG[x.gg].dias.length)) byGG[x.gg] = x;
+        else if (x.dias.length && byGG[x.gg].dias.length) {
+          const all = [...new Set([...byGG[x.gg].dias, ...x.dias])].sort((a, b) => a - b);
+          byGG[x.gg] = { gg: x.gg, dias: all, min: all[0], max: all[all.length - 1], range: byGG[x.gg].range || x.range };
+        }
+      });
+      const ggChips = Object.values(byGG).sort((a, b) => a.gg - b.gg).map(x =>
+        `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-600 text-white">${escapeHtml(x.gg)}GG${x.dias.length ? ' · DIA ' + escapeHtml(x.range && x.dias.length === 2 ? x.min + '–' + x.max : x.dias.join('/')) : ''}</span>`);
+      const typeChips = knitTypes(it).map(t =>
+        `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200">${escapeHtml(t)}</span>`);
+      const chips = [...ggChips, ...typeChips];
+      return chips.length ? `<div class="flex flex-wrap gap-1.5">${chips.join('')}</div>` : '';
+    }
+    function renderKnitFilters() {
+      const panel = document.getElementById('knit-filters');
+      if (!panel) return;
+      const show = state.activeSection === 'Knitting' && !state.savedOnly;
+      panel.classList.toggle('hidden', !show);
+      if (!show) return;
+      const knits = allListings().filter(it => it.category === 'Knitting');
+      const chipCls = active => `inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-extrabold transition active:scale-95 ${active ? 'bg-blue-600 text-white border-transparent shadow-md' : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:border-blue-400'}`;
+      const ggWrap = document.getElementById('knit-gg-chips');
+      ggWrap.innerHTML = [{ key: '', label: 'All GG', n: knits.length },
+        ...KNIT_GGS.map(g => ({ key: g, label: g + 'GG', n: knits.filter(it => knitMatch(it, g, '', '')).length }))]
+        .map(c => `<button type="button" data-knit-gg="${escapeHtml(c.key)}" class="${chipCls(state.knitGG === c.key)}">${escapeHtml(c.label)} <span class="opacity-75">${c.n}</span></button>`).join('');
+      ggWrap.querySelectorAll('[data-knit-gg]').forEach(b => b.onclick = () => { state.knitGG = b.getAttribute('data-knit-gg'); state.page = 1; renderView(); });
+      const diaSet = new Set();
+      knits.forEach(it => knitSegments(it).forEach(x => {
+        x.dias.forEach(d => diaSet.add(d));
+        if (x.range) for (let d = Math.ceil(x.min / 2) * 2; d <= x.max; d += 2) diaSet.add(d);
+      }));
+      const sel = document.getElementById('knit-dia-select');
+      sel.innerHTML = `<option value="">All DIA</option>` + [...diaSet].sort((a, b) => a - b)
+        .map(d => `<option value="${d}">DIA ${d} (${knits.filter(it => knitMatch(it, state.knitGG, String(d), '')).length})</option>`).join('');
+      sel.value = state.knitDIA;
+      sel.onchange = () => { state.knitDIA = sel.value; state.page = 1; renderView(); };
+      const typeWrap = document.getElementById('knit-type-chips');
+      typeWrap.innerHTML = [{ key: '', label: 'All Types', n: knits.length },
+        ...KNIT_TYPES.map(t => ({ key: t.key, label: t.key, n: knits.filter(it => knitMatch(it, '', '', t.key)).length }))]
+        .map(c => `<button type="button" data-knit-type="${escapeHtml(c.key)}" class="${chipCls(state.knitType === c.key)}">${escapeHtml(c.label)} <span class="opacity-75">${c.n}</span></button>`).join('');
+      typeWrap.querySelectorAll('[data-knit-type]').forEach(b => b.onclick = () => { state.knitType = b.getAttribute('data-knit-type'); state.page = 1; renderView(); });
+    }
+
     function getFiltered() {
-      const words = state.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const rawSearch = state.search.trim().toLowerCase();
+      const ggToken = (rawSearch.match(/(\d{2})\s*gg\b/) || [])[1] || '';
+      const diaToken = (rawSearch.match(/(\d{1,2})\s*dia\b/) || [])[1] || '';
+      const words = rawSearch.replace(/\d{2}\s*gg\b/g, ' ').replace(/\d{1,2}\s*dia\b/g, ' ').split(/\s+/).filter(Boolean);
       const searching = state.search.trim().length >= 2;
       let arr = allListings().filter(it => {
         if (state.savedOnly && !savedIds.has(it.id)) return false;
         if (!state.savedOnly && state.activeSection && it.category !== state.activeSection) return false;
         if (state.phoneOnly && !hasDirectPhone(it.phone)) return false;
+        if (state.activeSection === 'Knitting' && (state.knitGG || state.knitDIA || state.knitType) && !knitMatch(it, state.knitGG, state.knitDIA, state.knitType)) return false;
+        if ((ggToken || diaToken) && !(it.category === 'Knitting' || it.category === 'OE Knitting')) return false;
+        if ((ggToken || diaToken) && !knitMatch(it, ggToken, diaToken, '')) return false;
         if (searching) {
           const hay = `${it.name} ${it.category} ${it.address || ''} ${it.phone || ''} ${it.email || ''} ${it.notes || ''}`.toLowerCase();
           const hayNorm = normText(hay);
@@ -823,6 +960,7 @@
             <button data-save="${escapeHtml(it.id)}" aria-label="Save vendor" class="btn-save p-1.5 -m-1 rounded-lg ${saved ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'}"><i data-lucide="bookmark" class="w-4.5 h-4.5 w-[18px] h-[18px]"></i></button>
           </div>
           <h3 class="font-display text-[14px] font-extrabold leading-snug text-slate-900 dark:text-white break-words">${escapeHtml(it.name)}</h3>
+          ${knitBadges(it)}
           ${it.address ? `<p class="flex items-start gap-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300"><i data-lucide="map-pin" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-blue-500"></i><span class="break-words">${escapeHtml(it.address)}</span></p>` : ''}
           ${cleanNotes(it.notes) ? `<p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400 line-clamp-2">${escapeHtml(cleanNotes(it.notes))}</p>` : ''}
           <div class="mt-auto pt-2.5 border-t border-slate-100 dark:border-slate-800 space-y-2">
@@ -846,6 +984,7 @@
       document.getElementById('btn-saved-only').className = `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition ${state.savedOnly ? 'bg-amber-500 text-white border-transparent shadow-md' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-amber-400'}`;
       document.getElementById('btn-phone-only').className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${state.phoneOnly ? 'bg-emerald-600 text-white border-transparent shadow-md' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-emerald-400'}`;
 
+      renderKnitFilters();
       if (!showResults) {
         lucide.createIcons();
         return;
@@ -872,7 +1011,10 @@
       document.getElementById('active-sec-count').textContent =
         `${filtered.length} vendor${filtered.length === 1 ? '' : 's'}` +
         (filtered.length > PAGE_SIZE ? ` · showing ${start + 1}–${start + visible.length}` : '') +
-        (state.phoneOnly ? ' · direct phone only' : '');
+        (state.phoneOnly ? ' · direct phone only' : '') +
+        (state.activeSection === 'Knitting' && (state.knitGG || state.knitDIA || state.knitType)
+          ? ' · ' + [state.knitGG ? state.knitGG + 'GG' : '', state.knitDIA ? 'DIA ' + state.knitDIA : '', state.knitType].filter(Boolean).join(' · ')
+          : '');
 
       const container = document.getElementById('results-container');
       if (filtered.length === 0) {
@@ -973,6 +1115,7 @@
     };
     document.getElementById('btn-back-sections').onclick = () => {
       state.activeSection = null;
+      state.knitGG = ''; state.knitDIA = ''; state.knitType = '';
       state.savedOnly = false;
       state.search = '';
       state.page = 1;
@@ -990,6 +1133,7 @@
       state.search = '';
       state.phoneOnly = false;
       state.savedOnly = false;
+      state.knitGG = ''; state.knitDIA = ''; state.knitType = '';
       state.activeSection = null;
       state.page = 1;
       document.getElementById('search-input').value = '';
