@@ -152,7 +152,7 @@
     html { scroll-behavior:smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
   .modal-card { max-height:calc(100dvh - 2rem); overflow-y:auto; overscroll-behavior:contain; }
-  .panel-scroll { height:100dvh; overscroll-behavior:contain; }
+  .panel-scroll { height:100vh; height:100dvh; overscroll-behavior:contain; }
   .mobile-nav { scrollbar-width:none; }
   .mobile-nav::-webkit-scrollbar { display:none; }
   .mobile-nav a,.mobile-nav button { white-space:nowrap; }
@@ -1946,7 +1946,7 @@
   </script>
 
   <!-- Tirupur Essentials panel -->
-  <div id="essentials-panel" class="panel-scroll hidden fixed inset-0 z-50 overflow-y-auto bg-slate-50 dark:bg-[#070b14]" role="dialog" aria-modal="true" aria-labelledby="essentials-title">
+  <div id="essentials-panel" style="z-index:70" class="panel-scroll hidden fixed inset-0 z-50 overflow-y-auto bg-slate-50 dark:bg-[#070b14]" role="dialog" aria-modal="true" aria-labelledby="essentials-title">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
       <div class="sticky top-0 z-10 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 bg-slate-50/95 dark:bg-[#070b14]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
         <button id="btn-essentials-back" type="button" class="inline-flex items-center gap-1 rounded-xl px-3 py-2 text-sm font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition active:scale-95">
@@ -1999,7 +1999,7 @@
   </div>
 
   <!-- Career panel (வேலைவாய்ப்பு, separate from Essentials) -->
-  <div id="career-panel" class="panel-scroll hidden fixed inset-0 z-50 overflow-y-auto bg-slate-50 dark:bg-[#070b14]" role="dialog" aria-modal="true" aria-labelledby="career-title">
+  <div id="career-panel" style="z-index:70" class="panel-scroll hidden fixed inset-0 z-50 overflow-y-auto bg-slate-50 dark:bg-[#070b14]" role="dialog" aria-modal="true" aria-labelledby="career-title">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
       <div class="sticky top-0 z-10 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 bg-slate-50/95 dark:bg-[#070b14]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
         <button id="btn-career-back" type="button" class="inline-flex items-center gap-1 rounded-xl px-3 py-2 text-sm font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition active:scale-95">
@@ -2128,7 +2128,7 @@
         var next = translateText(n._fmgOrig);
         if (n.nodeValue !== next) n.nodeValue = next;
       });
-      document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(function (el) {
+      (root || document).querySelectorAll('[placeholder],[aria-label],[title]').forEach(function (el) {
         ['placeholder','aria-label','title'].forEach(function (attr) {
           if (!el.hasAttribute(attr)) return;
           var store = '_fmg_' + attr.replace('-', '_');
@@ -2150,10 +2150,19 @@
   }
   apply();
   var timer = null;
-  var obs = new MutationObserver(function () {
+  var pendingRoot = null;
+  var obs = new MutationObserver(function (muts) {
     if (applying) return;
+    for (var i = 0; i < muts.length; i++) {
+      var t = muts[i].target;
+      var root = (t && t.nodeType === 1) ? t : (t && t.parentElement);
+      if (root && root.closest) {
+        var scoped = root.closest('#essentials-panel,#career-panel,#vendor-grid,#section-grid,#daily-updates-body');
+        if (scoped) { pendingRoot = scoped; break; }
+      }
+    }
     clearTimeout(timer);
-    timer = setTimeout(function () { apply(); }, 60);
+    timer = setTimeout(function () { var r = pendingRoot; pendingRoot = null; apply(r || undefined); }, 60);
   });
   obs.observe(document.body, { childList: true, subtree: true });
 })();
@@ -2736,6 +2745,34 @@ form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);}
     if (busy()) return; /* defer: check again in a minute */
     refresh();
   }, 60 * 1000);
+})();
+</script>
+
+<script>
+/* Essentials wiring fallback: panel must open even if an earlier script fails. */
+(function () {
+  function openEss() {
+    var panel = document.getElementById('essentials-panel');
+    if (!panel) return;
+    panel.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    panel.scrollTop = 0;
+    try {
+      if (typeof renderEssConsChips === 'function') renderEssConsChips();
+      if (typeof renderEssChips === 'function') renderEssChips();
+      if (typeof renderEssentials === 'function') renderEssentials();
+    } catch (e) {}
+  }
+  function closeEss() {
+    var panel = document.getElementById('essentials-panel');
+    if (panel) panel.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+  var btn = document.getElementById('btn-essentials');
+  if (btn) btn.addEventListener('click', openEss);
+  var back = document.getElementById('btn-essentials-back');
+  if (back) back.addEventListener('click', closeEss);
+  window.__fmgOpenEssentials = openEss;
 })();
 </script>
 </body>
