@@ -193,7 +193,8 @@
     .recent-clear{font-size:11px;font-weight:800;color:#2563eb;padding:5px 4px}
     .sticky-filters{position:sticky;top:118px;z-index:30;display:grid;gap:10px}
     @media(min-width:768px){.sticky-filters{top:98px}}
-    .sticky-filters>#knit-filters{max-height:46vh;overflow:auto}
+    #results-container{scroll-margin-top:190px}
+    @media(min-width:768px){#results-container{scroll-margin-top:170px}}
     .sponsor-tiers{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
     @media(min-width:768px){.sponsor-tiers{grid-template-columns:repeat(3,1fr)}}
     .sponsor-tier{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
@@ -383,6 +384,7 @@
             </button>
           </div>
         </div>
+        </div>
 
         <!-- Knitting GG / DIA / Machine Type search (Knitting section only) -->
         <div id="knit-filters" class="hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 space-y-3">
@@ -405,7 +407,6 @@
             </div>
           </div>
           <p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">DIA range காட்டினால் அந்த range-க்குள் வரும் DIA-வும் match ஆகும். GG/DIA detail இல்லாத units இந்த filter-ல் வராது — எல்லா units-ம் பார்க்க “All GG” தேர்ந்தெடுங்கள்.</p>
-        </div>
         </div>
 
         <div id="results-container" class="space-y-3"></div>
@@ -534,7 +535,7 @@
     var rows = Array.isArray(yarn.rows) ? yarn.rows : [];
 
     if (rows.length) {
-      yarnHtml += '<div class="space-y-3">';
+      yarnHtml += '<div id="yarn-rates" class="space-y-3 scroll-mt-32 md:scroll-mt-24">';
       yarnHtml += '<div class="flex flex-wrap items-center justify-between gap-2">' +
         '<h3 class="text-base sm:text-lg font-bold">நூல் விலை நிலவரம் (GST உட்பட)</h3>' +
         '<span class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">' +
@@ -542,22 +543,22 @@
         '</span></div>';
       yarnHtml += '<h4 class="text-[13px] font-extrabold">Cotton</h4>';
       yarnHtml += '<div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-800">' +
-        '<table class="w-full min-w-[340px] text-sm">' +
+        '<table class="w-full min-w-[300px] text-[13px] sm:text-sm">' +
         '<thead><tr class="bg-slate-100 dark:bg-slate-950/70 text-left">' +
-        '<th class="px-3 sm:px-4 py-1.5 font-bold">கவுண்ட்</th>' +
-        '<th class="px-3 sm:px-4 py-1.5 font-bold">VL</th>' +
-        '<th class="px-3 sm:px-4 py-1.5 font-bold">RL</th>' +
-        '<th class="px-3 sm:px-4 py-1.5 font-bold">GL</th>' +
-        '<th class="px-3 sm:px-4 py-1.5 font-bold">SLUB</th>' +
+        '<th class="px-2 sm:px-4 py-1.5 font-bold">கவுண்ட்</th>' +
+        '<th class="px-2 sm:px-4 py-1.5 font-bold">VL</th>' +
+        '<th class="px-2 sm:px-4 py-1.5 font-bold">RL</th>' +
+        '<th class="px-2 sm:px-4 py-1.5 font-bold">GL</th>' +
+        '<th class="px-2 sm:px-4 py-1.5 font-bold">SLUB</th>' +
         '</tr></thead><tbody>';
       rows.forEach(function (row, i) {
         yarnHtml += '<tr class="' + (i % 2 ? 'bg-slate-50 dark:bg-slate-950/40' : '') +
           ' border-t border-slate-200/70 dark:border-slate-800/70">' +
-          '<td class="px-3 sm:px-4 py-1.5 font-semibold">' + esc(row.count) + '</td>' +
-          '<td class="px-3 sm:px-4 py-1.5">' + (row.vl == null ? '–' : money(row.vl)) + '</td>' +
-          '<td class="px-3 sm:px-4 py-1.5">' + (row.rl == null ? '–' : money(row.rl)) + '</td>' +
-          '<td class="px-3 sm:px-4 py-1.5">' + (row.gl == null ? '–' : money(row.gl)) + '</td>' +
-          '<td class="px-3 sm:px-4 py-1.5">' + (row.slub == null ? '–' : money(row.slub)) + '</td></tr>';
+          '<td class="px-2 sm:px-4 py-1.5 font-semibold">' + esc(row.count) + '</td>' +
+          '<td class="px-2 sm:px-4 py-1.5">' + (row.vl == null ? '–' : money(row.vl)) + '</td>' +
+          '<td class="px-2 sm:px-4 py-1.5">' + (row.rl == null ? '–' : money(row.rl)) + '</td>' +
+          '<td class="px-2 sm:px-4 py-1.5">' + (row.gl == null ? '–' : money(row.gl)) + '</td>' +
+          '<td class="px-2 sm:px-4 py-1.5">' + (row.slub == null ? '–' : money(row.slub)) + '</td></tr>';
       });
       yarnHtml += '</tbody></table></div>';
       if (yarn.note_ta) {
@@ -938,7 +939,10 @@
       { key: 'Open Width', re: /open\s*width/i },
       { key: 'Auto Stripper', re: /auto\s*stripper|stripper/i },
     ];
+    const knitSegCache = new WeakMap();
+    const knitTypeCache = new WeakMap();
     function knitSegments(it) {
+      if (it && typeof it === 'object' && knitSegCache.has(it)) return knitSegCache.get(it);
       const text = `${it.name || ''} ${it.notes || ''}`;
       const segs = [];
       const push = (gg, diaText) => {
@@ -955,17 +959,29 @@
       while ((m = re3.exec(text))) push(m[2], m[1]);
       const re4 = /\bDIA\s*([\d][\d\s\/\-–]*)/gi;
       while ((m = re4.exec(text))) { if (!segs.some(x => x.dias.join() === (m[1].match(/\d+/g) || []).join())) push('', m[1]); }
+      // A standalone DIA belongs to the unit's only GG (e.g. "20GG interlock, DIA 14-18")
+      const onlyGGs = [...new Set(segs.map(x => x.gg).filter(Boolean))];
+      if (onlyGGs.length === 1) segs.forEach(x => { if (!x.gg && x.dias.length) x.gg = onlyGGs[0]; });
       // dedupe identical segments, prefer ones carrying DIA numbers
       const seen = new Map();
       segs.forEach(x => {
         const k = x.gg + '|' + x.dias.join('/');
         if (!seen.has(k)) seen.set(k, x);
       });
-      return [...seen.values()];
+      const result = [...seen.values()];
+      if (it && typeof it === 'object') knitSegCache.set(it, result);
+      return result;
     }
     function knitTypes(it) {
+      if (it && typeof it === 'object' && knitTypeCache.has(it)) return knitTypeCache.get(it);
       const text = `${it.name || ''} ${it.notes || ''}`;
-      return KNIT_TYPES.filter(t => t.re.test(text)).map(t => t.key);
+      const result = KNIT_TYPES.filter(t => t.re.test(text)).map(t => t.key);
+      if (it && typeof it === 'object') knitTypeCache.set(it, result);
+      return result;
+    }
+    function scrollKnitResults() {
+      const el = document.getElementById('results-container');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     function diaCovers(seg, dia) {
       if (!seg.dias.length) return false;
@@ -1012,7 +1028,7 @@
       ggWrap.innerHTML = [{ key: '', label: 'All GG', n: knits.length },
         ...KNIT_GGS.map(g => ({ key: g, label: g + 'GG', n: knits.filter(it => knitMatch(it, g, '', '')).length }))]
         .map(c => `<button type="button" data-knit-gg="${escapeHtml(c.key)}" class="${chipCls(state.knitGG === c.key)}">${escapeHtml(c.label)} <span class="opacity-75">${c.n}</span></button>`).join('');
-      ggWrap.querySelectorAll('[data-knit-gg]').forEach(b => b.onclick = () => { state.knitGG = b.getAttribute('data-knit-gg'); state.page = 1; renderView(); });
+      ggWrap.querySelectorAll('[data-knit-gg]').forEach(b => b.onclick = () => { state.knitGG = b.getAttribute('data-knit-gg'); state.page = 1; renderView(); scrollKnitResults(); });
       const diaSet = new Set();
       knits.forEach(it => knitSegments(it).forEach(x => {
         x.dias.forEach(d => diaSet.add(d));
@@ -1022,12 +1038,12 @@
       sel.innerHTML = `<option value="">All DIA</option>` + [...diaSet].sort((a, b) => a - b)
         .map(d => `<option value="${d}">DIA ${d} (${knits.filter(it => knitMatch(it, state.knitGG, String(d), '')).length})</option>`).join('');
       sel.value = state.knitDIA;
-      sel.onchange = () => { state.knitDIA = sel.value; state.page = 1; renderView(); };
+      sel.onchange = () => { state.knitDIA = sel.value; state.page = 1; renderView(); scrollKnitResults(); };
       const typeWrap = document.getElementById('knit-type-chips');
       typeWrap.innerHTML = [{ key: '', label: 'All Types', n: knits.length },
         ...KNIT_TYPES.map(t => ({ key: t.key, label: t.key, n: knits.filter(it => knitMatch(it, '', '', t.key)).length }))]
         .map(c => `<button type="button" data-knit-type="${escapeHtml(c.key)}" class="${chipCls(state.knitType === c.key)}">${escapeHtml(c.label)} <span class="opacity-75">${c.n}</span></button>`).join('');
-      typeWrap.querySelectorAll('[data-knit-type]').forEach(b => b.onclick = () => { state.knitType = b.getAttribute('data-knit-type'); state.page = 1; renderView(); });
+      typeWrap.querySelectorAll('[data-knit-type]').forEach(b => b.onclick = () => { state.knitType = b.getAttribute('data-knit-type'); state.page = 1; renderView(); scrollKnitResults(); });
     }
 
     function getFiltered() {
@@ -1167,6 +1183,7 @@
       }
 
       container.querySelectorAll('.vendor-row').forEach(el => el.onclick = () => openDetail(el.dataset.id));
+      container.querySelectorAll('.vendor-row a').forEach(a => a.onclick = (e) => e.stopPropagation());
       container.querySelectorAll('.btn-save').forEach(el => {
         el.onclick = (e) => {
           e.stopPropagation();
