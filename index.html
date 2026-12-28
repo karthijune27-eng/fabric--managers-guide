@@ -207,9 +207,9 @@
     .sponsor-tier p{font-size:12.5px;line-height:1.55;color:#cbd5e1;flex:1}
     .sponsor-tier .tier-tag{align-self:flex-start;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.12);color:#fde68a}
     .sponsor-tier a{display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:10px 12px;border-radius:12px;background:#10b981;color:#fff;font-size:12px;font-weight:900}
-    .bottom-nav{display:none}
+    .bottom-nav{display:none} @media(min-width:768px){body{padding-bottom:84px} html{scroll-padding-bottom:84px}}
     @media(max-width:767px){
-      body{padding-bottom:72px}
+      body{padding-bottom:calc(156px + env(safe-area-inset-bottom))} html{scroll-padding-bottom:156px} main section,footer{scroll-margin-bottom:156px}
       #askai-btn{bottom:84px!important;right:12px!important}
       #askai-panel{bottom:146px!important;right:12px!important}
       #toast{bottom:84px!important}
@@ -273,7 +273,7 @@
     <script>
     (function () {
       var items = [
-        '🧶 இன்றைய நூல் விலை: 30s VL ₹341/kg (GST உட்பட)',
+        '🧶 December 2026 நூல் விலை: Cotton 30s VL ₹341/kg (GST உட்பட)',
         '💼 வேலைவாய்ப்புகள் (3 நாள்): <span class="hl-jobs-count">255</span> openings — Career tab-ல பாருங்க',
         '🏛 Tirupur Essentials: Police, Fire, Hospital முக்கிய எண்கள் ஒரே இடத்தில்',
         '📰 தினமும் திருப்பூர் டெக்ஸ்டைல் செய்திகள் + நூல் விலை நிலவரம்',
@@ -546,11 +546,11 @@
     if (rows.length) {
       yarnHtml += '<div id="yarn-rates" class="space-y-3 scroll-mt-36 md:scroll-mt-28">';
       yarnHtml += '<div class="flex flex-wrap items-center justify-between gap-2">' +
-        '<h3 class="text-base sm:text-lg font-bold">நூல் விலை நிலவரம் (GST உட்பட)</h3>' +
+        '<h3 class="text-base sm:text-lg font-bold">நூல் விலை நிலவரம்</h3>' +
         '<span class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">' +
         esc(String(yarn.as_of || '').replace('2026-12', 'December 2026')) + ' நிலவரம் · ' + sourceLink(yarn.source_name || '', yarn.source_url) +
         '</span></div>';
-      yarnHtml += '<h4 class="text-[13px] font-extrabold">Cotton</h4>';
+      yarnHtml += '<h4 class="text-[13px] font-extrabold">Cotton — ₹/kg, GST உட்பட</h4>';
       yarnHtml += '<div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-800">' +
         '<table class="w-full min-w-[280px] text-[12px] sm:text-sm">' +
         '<thead><tr class="bg-slate-100 dark:bg-slate-950/70 text-left">' +
@@ -1121,7 +1121,8 @@
           </div>
           <h3 class="font-display text-[14px] font-extrabold leading-snug text-slate-900 dark:text-white break-words">${escapeHtml(it.name)}</h3>
           ${knitBadges(it)}
-          ${it.address ? `<p class="flex items-start gap-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300"><i data-lucide="map-pin" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-blue-500"></i><span class="break-words">${escapeHtml(it.address)}</span></p>` : ''}
+          ${it.address ? `<p class="flex items-start gap-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300"><i data-lucide="map-pin" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-blue-500"></i><span class="break-words">${escapeHtml(it.address)}</span></p>` : '<p class="text-[11px] italic text-slate-400 dark:text-slate-500">முகவரி கொடுக்கப்படவில்லை — call பண்ணி கேளுங்க</p>'}
+          ${direct ? `<p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">📞 Phone உள்ளது${enquire ? ' · WhatsApp Enquire உள்ளது' : ' · Call மட்டும் (landline)'}</p>` : ''}
           ${cleanNotes(it.notes) ? `<p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400 line-clamp-2">${escapeHtml(cleanNotes(it.notes))}</p>` : ''}
           <div class="mt-auto pt-2.5 border-t border-slate-100 dark:border-slate-800 space-y-2">
             ${direct ? `<div class="flex items-center gap-1.5 text-sm font-bold text-emerald-700 dark:text-emerald-400 break-all"><i data-lucide="phone" class="w-4 h-4 shrink-0"></i>${escapeHtml(it.phone)}</div>` : ''}
@@ -1761,7 +1762,7 @@
     'இன்றைய அப்டேட்': "Today's Update",
     'பருத்தி தொழில் செய்திகள் மற்றும் நூல் விலை நிலவரம் (GST உட்பட)': 'Cotton industry news and yarn prices (incl. GST)',
     'அப்டேட் ஏற்றப்படுகிறது…': 'Loading update…',
-    'நூல் விலை நிலவரம் (GST உட்பட)': 'Yarn Prices (incl. GST)',
+    'நூல் விலை நிலவரம் (GST உட்பட)': 'Yarn Prices (incl. GST)', 'நூல் விலை நிலவரம்': 'Yarn Prices', 'Cotton — ₹/kg, GST உட்பட': 'Cotton — ₹/kg, incl. GST',
     'கவுண்ட்': 'Count',
     'திரும்ப': 'Back',
     'திருப்பூர் முக்கிய எண்கள்': 'Tirupur Important Numbers',
