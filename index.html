@@ -740,18 +740,45 @@
     if (location.hash && /yarn/.test(location.hash)) openYarnSection(location.hash.slice(1), false);
   }
 
-  fetch('updates.json?v=' + Date.now(), { cache: 'no-store' })
-    .then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    })
-    .then(render)
-    .catch(function () {
-      if (dateEl) dateEl.textContent = '';
-      bodyEl.innerHTML =
-        '<p class="text-sm text-slate-500 dark:text-slate-400">' +
-        'இன்றைய புதுப்பிப்பை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.</p>';
-    });
+  function loadUpdates(preserve) {
+    var openIds = null, scrollY = window.scrollY;
+    if (preserve) {
+      openIds = {};
+      bodyEl.querySelectorAll('[data-yarn-toggle]').forEach(function (tog) {
+        var wrap = tog.closest('[id]');
+        if (wrap) openIds[wrap.id] = tog.getAttribute('aria-expanded') === 'true';
+      });
+    }
+    return fetch('updates.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        render(data);
+        if (preserve && openIds) {
+          Object.keys(openIds).forEach(function (id) {
+            var wrap = document.getElementById(id); if (!wrap) return;
+            var btn = wrap.querySelector('[data-yarn-toggle]');
+            var panel = wrap.querySelector('[data-yarn-panel]');
+            if (btn && panel) {
+              btn.setAttribute('aria-expanded', openIds[id] ? 'true' : 'false');
+              panel.classList.toggle('hidden', !openIds[id]);
+            }
+          });
+          window.scrollTo(0, scrollY);
+        }
+      })
+      .catch(function () {
+        if (preserve) return; /* keep current content if a refresh fails */
+        if (dateEl) dateEl.textContent = '';
+        bodyEl.innerHTML =
+          '<p class="text-sm text-slate-500 dark:text-slate-400">' +
+          'இன்றைய புதுப்பிப்பை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.</p>';
+      });
+  }
+  window.__fmgRefreshUpdates = function () { return loadUpdates(true); };
+  loadUpdates(false);
 })();
 </script>
 <!-- ===== /Daily Updates ===== -->
@@ -1782,11 +1809,13 @@
           renderCareerChips(); renderJobs();
         })
         .catch(() => {
+          if (careerState.jobs.length) return; /* keep current jobs if a refresh fails */
           careerState.loaded = true;
           document.getElementById('career-fallback').classList.remove('hidden');
           document.getElementById('career-count').textContent = '';
         });
     }
+    window.__fmgRefreshJobs = loadJobs;
     function openCareer() {
       document.getElementById('career-panel').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
@@ -2578,5 +2607,52 @@ form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);}
 </script>
 <!-- /Ask AI -->
 
+
+<!-- Smart auto-refresh every 10 minutes: refreshes news/yarn/jobs data in place,
+     never while typing or while a modal/panel is open; defers until free. -->
+<script>
+(function () {
+  var INTERVAL = 10 * 60 * 1000;
+  var last = Date.now();
+  var LABELS = { ta: 'புதுப்பிக்கப்பட்டது', en: 'Updated', hi: 'अपडेट किया गया', te: 'నవీకరించబడింది', kn: 'ನವೀಕರಿಸಲಾಗಿದೆ', ml: 'അപ്ഡേറ്റ് ചെയ്തു' };
+  function busy() {
+    var a = document.activeElement;
+    if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)) return true;
+    if (document.getElementById('news-modal')) return true;
+    var ids = ['detail-modal', 'add-modal', 'career-panel', 'essentials-panel'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (el && !el.classList.contains('hidden')) return true;
+    }
+    var ask = document.getElementById('askai-panel');
+    if (ask && ask.classList.contains('open')) return true;
+    return false;
+  }
+  function showUpdated() {
+    var lang = 'ta';
+    try { lang = localStorage.getItem('fmg_lang') || 'ta'; } catch (e) {}
+    var el = document.createElement('div');
+    el.textContent = '✓ ' + (LABELS[lang] || LABELS.ta);
+    el.setAttribute('role', 'status');
+    el.style.cssText = 'position:fixed;left:14px;bottom:86px;z-index:80;background:#0f766e;color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;transition:opacity .3s ease;pointer-events:none';
+    document.body.appendChild(el);
+    requestAnimationFrame(function () { el.style.opacity = '1'; });
+    setTimeout(function () { el.style.opacity = '0'; setTimeout(function () { el.remove(); }, 350); }, 3000);
+  }
+  function refresh() {
+    last = Date.now();
+    var jobs = [];
+    if (window.__fmgRefreshUpdates) jobs.push(window.__fmgRefreshUpdates());
+    if (window.__fmgRefreshJobs) jobs.push(window.__fmgRefreshJobs());
+    Promise.allSettled(jobs).then(showUpdated);
+  }
+  setInterval(function () {
+    if (document.hidden) return;
+    if (Date.now() - last < INTERVAL) return;
+    if (busy()) return; /* defer: check again in a minute */
+    refresh();
+  }, 60 * 1000);
+})();
+</script>
 </body>
 </html>
