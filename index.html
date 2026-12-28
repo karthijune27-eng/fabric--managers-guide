@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ta" class="dark">
-<head>
+<head><!-- Google Analytics 4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-2KKTWQBQ70"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2KKTWQBQ70');</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self' data:; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://*.google.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self' data:; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://*.google.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Fabric Manager's Guide — Tirupur Textile Directory</title>
   <meta name="description" content="திருப்பூர் textile directory — 1,519+ knitting, dyeing, compacting, printing vendors, தினமும் வேலைவாய்ப்பு, நூல் விலை, செய்திகள், முக்கிய எண்கள்." />
@@ -1435,7 +1435,7 @@
       else if (e.key === 'Enter') {
         e.preventDefault();
         if (suggestionIndex >= 0 && suggestionItems[suggestionIndex]) applySearch(suggestionItems[suggestionIndex].label, true);
-        else { saveRecentSearch(searchInput.value); hideSuggestions(); document.getElementById('sections').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        else { saveRecentSearch(searchInput.value); if (window.fmgTrack) fmgTrack('search_used', {}); hideSuggestions(); document.getElementById('sections').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       }
     });
     document.addEventListener('click', (e) => { if (!e.target.closest('.search-wrap')) hideSuggestions(); });
