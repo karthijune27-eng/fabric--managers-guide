@@ -15,7 +15,7 @@
   <link rel="canonical" href="https://fabricmanagersguide.com/" />
   <meta name="keywords" content="Tirupur textile directory, Tiruppur knitting units, dyeing units Tirupur, compacting, printing, yarn price Tirupur, Tirupur jobs, textile vendors, fabric managers guide" />
   <meta name="robots" content="index, follow" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Fabric Manager's Guide","url":"https://fabricmanagersguide.com/","description":"Tirupur textile directory — 1,706+ vendors in 19 sections (knitting, dyeing, compacting, printing and more), jobs from the last 3 days, yarn prices, Tiruppur news, important numbers.","inLanguage":["ta","en"],"sameAs":["https://www.youtube.com/@fabricmanagersguide","https://www.instagram.com/fabricmanagersguide/","https://www.facebook.com/profile.php?id=61598092891680","https://www.linkedin.com/company/fabric-managers-guide/"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Fabric Manager's Guide","url":"https://fabricmanagersguide.com/","description":"Tirupur textile directory — 1,706+ vendors in 19 sections (knitting, dyeing, compacting, printing and more), jobs from the last 3 days, yarn prices, Tiruppur news, important numbers.","inLanguage":["ta","en","hi","te","kn","ml"],"sameAs":["https://www.youtube.com/@fabricmanagersguide","https://www.instagram.com/fabricmanagersguide/","https://www.facebook.com/profile.php?id=61598092891680","https://www.linkedin.com/company/fabric-managers-guide/"]}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7351474546505380" crossorigin="anonymous"></script>
   <meta name="theme-color" content="#0f2a5c" />
   <meta name="color-scheme" content="light dark" />
@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script>
-    tailwind.config = {
+    if (window.tailwind) tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -306,6 +306,18 @@ main#top{padding-bottom:180px!important}
  #askai-btn{bottom:68px!important;right:8px!important;padding:8px 12px!important;font-size:12px!important;line-height:1.2}
  #askai-panel{right:8px!important;left:8px!important;width:auto!important;max-width:none!important;bottom:118px!important;max-height:calc(100vh - 150px)!important}
  #askai-input{background:#fff!important;color:#0f172a!important;-webkit-text-fill-color:#0f172a!important;font-size:16px!important}
+}
+</style>
+
+<style id="fmg-full-audit-fix-20261228">
+.hidden{display:none!important}
+#detail-modal,#add-modal{z-index:80!important}
+@media(max-width:767px){
+ header.glass>div:first-of-type>div:last-child{flex-wrap:wrap!important;justify-content:flex-end}
+ #btn-open-add{flex:1 1 100%!important}
+ #search-input{font-size:16px!important}
+ .search-suggestions{max-height:55vh;overflow-y:auto}
+ body.fmg-panel-open #askai-btn{display:none!important}
 }
 </style>
 </head>
@@ -1128,8 +1140,8 @@ main#top{padding-bottom:180px!important}
     const DIV_ORDER = Object.keys(CAT_META);
     const PAGE_SIZE = 24;
 
-    let customListings = JSON.parse(localStorage.getItem('fmg_custom_vendors') || '[]');
-    let savedIds = new Set(JSON.parse(localStorage.getItem('fmg_saved_ids') || '[]'));
+    let customListings = (()=>{try{const v=JSON.parse(localStorage.getItem('fmg_custom_vendors')||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}})();
+    let savedIds = new Set((()=>{try{const v=JSON.parse(localStorage.getItem('fmg_saved_ids')||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}})());
 
     let state = {
       activeSection: null, // null = Section Grid Dashboard (no bulk vendor list!)
@@ -1368,7 +1380,7 @@ main#top{padding-bottom:180px!important}
       segs.forEach(x => {
         if (!byGG[x.gg] || (x.dias.length && !byGG[x.gg].dias.length)) byGG[x.gg] = x;
         else if (x.dias.length && byGG[x.gg].dias.length) {
-          const all = [...new Set([...byGG[x.gg].dias,.x.dias])].sort((a, b) => a - b);
+          const all = [...new Set([...byGG[x.gg].dias,...x.dias])].sort((a, b) => a - b);
           byGG[x.gg] = { gg: x.gg, dias: all, min: all[0], max: all[all.length - 1], range: byGG[x.gg].range || x.range };
         }
       });
@@ -1376,7 +1388,7 @@ main#top{padding-bottom:180px!important}
         `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-800 border border-slate-200 dark:bg-slate-900 dark:text-slate-100 dark:border-slate-700">${escapeHtml(x.gg)}GG${x.dias.length ? ' · DIA ' + escapeHtml(x.range && x.dias.length === 2 ? x.min + '–' + x.max : x.dias.join('/')) : ''}</span>`);
       const typeChips = knitTypes(it).map(t =>
         `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-white text-slate-700 border border-slate-200 dark:bg-slate-950 dark:text-slate-300 dark:border-slate-700">${escapeHtml(t)}</span>`);
-      const chips = [...ggChips,.typeChips];
+      const chips = [...ggChips,...typeChips];
       return chips.length ? `<div class="flex flex-wrap gap-1.5">${chips.join('')}</div>` : '';
     }
     function renderKnitFilters() {
@@ -1508,7 +1520,7 @@ main#top{padding-bottom:180px!important}
       renderWovenFilters();
       renderAreaFilter();
       if (!showResults) {
-        lucide.createIcons();
+        if (window.lucide) lucide.createIcons();
         return;
       }
 
@@ -1550,7 +1562,7 @@ main#top{padding-bottom:180px!important}
         document.getElementById('pagination-wrap').classList.add('hidden');
         const ec = document.getElementById('btn-empty-clear');
         if (ec) ec.onclick = resetFilters;
-        lucide.createIcons();
+        if (window.lucide) lucide.createIcons();
         return;
       }
 
@@ -1578,7 +1590,7 @@ main#top{padding-bottom:180px!important}
           renderView();
         };
       });
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function openDetail(id) {
@@ -1611,7 +1623,7 @@ main#top{padding-bottom:180px!important}
       ].join('');
       document.querySelectorAll('[data-copy-phone]').forEach(btn => btn.onclick = () => copySingle(btn.dataset.copyPhone, 'Phone'));
       document.getElementById('detail-modal').classList.remove('hidden');
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
 
@@ -1689,7 +1701,7 @@ main#top{padding-bottom:180px!important}
           const sub = item.sub.toLowerCase();
           if (!words.every(w => label.includes(w) || sub.includes(w))) return null;
           const score = label.startsWith(q) ? 0 : label.includes(q) ? 1 : 2;
-          return {.item, score };
+          return {...item, score };
         })
       .filter(Boolean)
       .sort((a, b) => a.score - b.score || a.label.length - b.label.length || a.label.localeCompare(b.label))
@@ -1813,7 +1825,7 @@ main#top{padding-bottom:180px!important}
 
 
     // ---- Tirupur Essentials (separate from vendor directory) ----
-    const ESSENTIALS = JSON.parse(document.getElementById('ess-data').textContent);
+    const ESSENTIALS = (()=>{try{return JSON.parse(document.getElementById('ess-data').textContent)}catch(e){return[]}})();
     const ESS_CATS = [
       { key: 'All', ta: 'எல்லாம்', icon: 'layout-grid' },
       { key: 'Emergency', ta: 'அவசரம்', icon: 'siren' },
@@ -1986,7 +1998,7 @@ main#top{padding-bottom:180px!important}
           + (url ? '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-4 py-2.5 shadow shadow-emerald-600/25 active:scale-95 transition">விண்ணப்பிக்க →</a>' : '')
           + (tel ? '<a data-track="job_call_tap" href="tel:' + escapeHtml(telHref(tel)) + '" class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold px-3.5 py-2.5 shadow active:scale-95 transition"><i data-lucide="phone" class="w-3.5 h-3.5"></i>Call</a>' : '')
           + (waNum ? '<a data-track="job_whatsapp_tap" href="https://wa.me/' + escapeHtml(waNum) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl bg-green-500 hover:bg-green-400 text-white text-xs font-extrabold px-3.5 py-2.5 shadow active:scale-95 transition">WhatsApp</a>' : '')
-          + (j.source_name ? '<span class="ml-auto text-[10px] font-semibold text-slate-400">' + escapeHtml(j.source_name) + '</span>' : '')
+          + ''
           + '</div></div>';
       }).join('');
       if (window.lucide) lucide.createIcons();
@@ -2265,7 +2277,7 @@ main#top{padding-bottom:180px!important}
       nodes.forEach(function (n) {
         var p = n.parentElement;
         if (!p || /SCRIPT|STYLE/.test(p.tagName)) return;
-        if (p.closest && p.closest('#askai-messages')) return; /* answers stay as-is */
+        if (p.closest && p.closest('#askai-msgs')) return; /* answers stay as-is */
         if (n._fmgOrig === undefined) n._fmgOrig = n.nodeValue;
         var next = translateText(n._fmgOrig);
         if (n.nodeValue !== next) n.nodeValue = next;
@@ -3038,6 +3050,48 @@ form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);}
    },350);
   }
  },false);
+})();
+</script>
+
+<script id="fmg-robust-fallback-v2">
+(function(){
+ function openPanel(id){var p=document.getElementById(id);if(!p)return;p.classList.remove('hidden');document.body.classList.add('fmg-panel-open');document.body.style.overflow='hidden';p.scrollTop=0;}
+ function closePanel(id){var p=document.getElementById(id);if(p)p.classList.add('hidden');document.body.classList.remove('fmg-panel-open');document.body.style.overflow='';}
+ function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+ var jobsCache=null,jobCat='All';
+ function renderJobsFallback(){
+  var grid=document.getElementById('career-grid');if(!grid||!jobsCache)return;
+  var q=((document.getElementById('career-search')||{}).value||'').toLowerCase();
+  var list=jobsCache.filter(function(j){return (jobCat==='All'||j.category===jobCat)&&(!q||(j.title+' '+j.company+' '+j.area+' '+j.category).toLowerCase().indexOf(q)>-1);});
+  var count=document.getElementById('career-count');if(count)count.textContent=list.length+' / '+jobsCache.length+' jobs';
+  grid.innerHTML=list.map(function(j){var ph=String(j.phone||'').replace(/\D/g,'');var wa=ph.length===10?'91'+ph:ph;
+   return '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px"><b>'+esc(j.title)+'</b><div>'+esc(j.company)+'</div><div style="font-size:12px;color:#64748b">'+esc(j.area)+' · '+esc(j.category)+' · '+esc(j.posted_date)+'</div><div style="margin-top:8px;display:flex;gap:8px"><a href="tel:'+esc(ph)+'" style="background:#059669;color:#fff;padding:8px 14px;border-radius:10px;font-weight:800;text-decoration:none">Call</a>'+(wa?'<a href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener noreferrer" style="background:#16a34a;color:#fff;padding:8px 14px;border-radius:10px;font-weight:800;text-decoration:none">WhatsApp</a>':'')+'</div></div>';}).join('')||'<p>No jobs found.</p>';
+ }
+ function loadJobsFallback(){
+  var grid=document.getElementById('career-grid');if(!grid)return;
+  if(grid.children.length>0&&grid.textContent.trim().length>20)return;
+  grid.innerHTML='<p style="padding:16px;font-weight:700">Loading jobs…</p>';
+  fetch('/jobs.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+   jobsCache=(d&&d.jobs)||[];
+   var chips=document.getElementById('career-chips');
+   if(chips&&!chips.children.length){var cats=['All','Fabric','Merchandiser','Production','Finishing','Office','Other'];
+    chips.innerHTML=cats.map(function(c){var n=c==='All'?jobsCache.length:jobsCache.filter(function(j){return j.category===c;}).length;return '<button type="button" data-job-cat-fallback="'+c+'" style="border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 12px;font-weight:800">'+c+' '+n+'</button>';}).join(' ');}
+   renderJobsFallback();
+  }).catch(function(){grid.innerHTML='<p style="padding:16px;font-weight:700">Jobs load aagala. Refresh panni paarunga.</p>';});
+ }
+ document.addEventListener('click',function(e){
+  var el=e.target&&e.target.closest?e.target.closest('#btn-career,#btn-essentials,#btn-career-back,#btn-essentials-back,#detail-close,#add-close,[data-job-cat-fallback]'):null;
+  if(!el)return;
+  if(el.id==='btn-career'){openPanel('career-panel');setTimeout(loadJobsFallback,600);}
+  if(el.id==='btn-essentials'){openPanel('essentials-panel');}
+  if(el.id==='btn-career-back'){closePanel('career-panel');}
+  if(el.id==='btn-essentials-back'){closePanel('essentials-panel');}
+  if(el.id==='detail-close'){closePanel('detail-modal');}
+  if(el.id==='add-close'){closePanel('add-modal');}
+  if(el.getAttribute&&el.getAttribute('data-job-cat-fallback')){jobCat=el.getAttribute('data-job-cat-fallback');renderJobsFallback();}
+ },false);
+ var cs=document.getElementById('career-search');
+ if(cs)cs.addEventListener('input',function(){if(jobsCache)renderJobsFallback();});
 })();
 </script>
 </body>
