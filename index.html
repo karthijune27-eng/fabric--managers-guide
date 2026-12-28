@@ -191,10 +191,13 @@
     .dark .recent-chip{background:#0f1a2e;border-color:#1e293b;color:#cbd5e1}
     .recent-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .recent-clear{font-size:11px;font-weight:800;color:#2563eb;padding:5px 4px}
-    .sticky-filters{position:sticky;top:118px;z-index:30;display:grid;gap:10px}
-    @media(min-width:768px){.sticky-filters{top:98px}}
-    #results-container{scroll-margin-top:190px}
-    @media(min-width:768px){#results-container{scroll-margin-top:170px}}
+    .sticky-filters{position:static;display:grid;gap:10px}
+    #results-container{scroll-margin-top:124px}
+    @media(min-width:768px){#results-container{scroll-margin-top:112px}}
+    .knit-chip-row{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .knit-chip-row::-webkit-scrollbar{display:none}
+    #knit-toggle{width:100%;text-align:left;background:transparent;cursor:pointer}
+    @media(max-width:767px){#askai-btn{padding:10px 14px!important;font-size:13px!important;bottom:80px!important}}
     .sponsor-tiers{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
     @media(min-width:768px){.sponsor-tiers{grid-template-columns:repeat(3,1fr)}}
     .sponsor-tier{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
@@ -387,14 +390,18 @@
         </div>
 
         <!-- Knitting GG / DIA / Machine Type search (Knitting section only) -->
-        <div id="knit-filters" class="hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Knitting Search — GG / DIA / Machine Type</h4>
-            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">GG, DIA, machine type வைத்து தேடுங்கள்</span>
-          </div>
+        <div id="knit-filters" class="hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3 sm:p-4">
+          <button type="button" id="knit-toggle" aria-expanded="false" class="flex items-center justify-between gap-2">
+            <span class="min-w-0">
+              <span class="block text-sm sm:text-base font-bold text-slate-900 dark:text-white">Knitting Search — GG / DIA / Machine Type</span>
+              <span id="knit-summary" class="block truncate text-[11px] font-semibold text-slate-500 dark:text-slate-400"></span>
+            </span>
+            <span id="knit-toggle-label" class="shrink-0 rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200">Filter ▾</span>
+          </button>
+          <div id="knit-filter-body" class="hidden space-y-2.5 pt-3">
           <div>
             <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1.5">Gauge (GG)</div>
-            <div id="knit-gg-chips" class="flex flex-wrap gap-1.5"></div>
+            <div id="knit-gg-chips" class="knit-chip-row flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-1"></div>
           </div>
           <div class="flex flex-wrap items-end gap-3">
             <label class="flex flex-col gap-1.5">
@@ -403,10 +410,11 @@
             </label>
             <div class="flex-1 min-w-[220px]">
               <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1.5">Machine Type</div>
-              <div id="knit-type-chips" class="flex flex-wrap gap-1.5"></div>
+              <div id="knit-type-chips" class="knit-chip-row flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-1"></div>
             </div>
           </div>
-          <p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">DIA range காட்டினால் அந்த range-க்குள் வரும் DIA-வும் match ஆகும். GG/DIA detail இல்லாத units இந்த filter-ல் வராது — எல்லா units-ம் பார்க்க “All GG” தேர்ந்தெடுங்கள்.</p>
+          <p class="hidden sm:block text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">DIA range காட்டினால் அந்த range-க்குள் வரும் DIA-வும் match ஆகும். GG/DIA detail இல்லாத units இந்த filter-ல் வராது — எல்லா units-ம் பார்க்க “All GG” தேர்ந்தெடுங்கள்.</p>
+          </div>
         </div>
 
         <div id="results-container" class="space-y-3"></div>
@@ -535,7 +543,7 @@
     var rows = Array.isArray(yarn.rows) ? yarn.rows : [];
 
     if (rows.length) {
-      yarnHtml += '<div id="yarn-rates" class="space-y-3 scroll-mt-32 md:scroll-mt-24">';
+      yarnHtml += '<div id="yarn-rates" class="space-y-3 scroll-mt-36 md:scroll-mt-28">';
       yarnHtml += '<div class="flex flex-wrap items-center justify-between gap-2">' +
         '<h3 class="text-base sm:text-lg font-bold">நூல் விலை நிலவரம் (GST உட்பட)</h3>' +
         '<span class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">' +
@@ -543,7 +551,7 @@
         '</span></div>';
       yarnHtml += '<h4 class="text-[13px] font-extrabold">Cotton</h4>';
       yarnHtml += '<div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-800">' +
-        '<table class="w-full min-w-[300px] text-[13px] sm:text-sm">' +
+        '<table class="w-full min-w-[280px] text-[12px] sm:text-sm">' +
         '<thead><tr class="bg-slate-100 dark:bg-slate-950/70 text-left">' +
         '<th class="px-2 sm:px-4 py-1.5 font-bold">கவுண்ட்</th>' +
         '<th class="px-2 sm:px-4 py-1.5 font-bold">VL</th>' +
@@ -570,9 +578,9 @@
         yarnHtml += '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">';
         extra.forEach(function (t) {
           var cols = Array.isArray(t.columns) ? t.columns : [];
-          yarnHtml += '<div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">' +
+          yarnHtml += '<div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-x-auto">' +
             '<h4 class="px-3 py-2 text-[13px] font-extrabold bg-slate-100 dark:bg-slate-950/70">' + esc(t.title) + '</h4>' +
-            '<table class="w-full text-[13px]"><thead><tr class="text-left text-slate-500 dark:text-slate-400">' +
+            '<table class="w-full min-w-[260px] text-[12px] sm:text-[13px]"><thead><tr class="text-left text-slate-500 dark:text-slate-400">' +
             '<th class="px-3 py-1 font-bold">Count</th>' +
             cols.map(function(c){return '<th class="px-3 py-1 font-bold">'+esc(c)+'</th>';}).join('') +
             '</tr></thead><tbody>';
@@ -979,6 +987,11 @@
       if (it && typeof it === 'object') knitTypeCache.set(it, result);
       return result;
     }
+    let knitFilterOpen = window.innerWidth >= 768;
+    function knitSelectionSummary() {
+      const parts = [state.knitGG ? state.knitGG + 'GG' : 'All GG', state.knitDIA ? 'DIA ' + state.knitDIA : 'All DIA', state.knitType || 'All Types'];
+      return parts.join(' · ');
+    }
     function scrollKnitResults() {
       const el = document.getElementById('results-container');
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1022,13 +1035,20 @@
       const show = state.activeSection === 'Knitting' && !state.savedOnly;
       panel.classList.toggle('hidden', !show);
       if (!show) return;
+      const body = document.getElementById('knit-filter-body');
+      const toggle = document.getElementById('knit-toggle');
+      body.classList.toggle('hidden', !knitFilterOpen);
+      toggle.setAttribute('aria-expanded', knitFilterOpen ? 'true' : 'false');
+      document.getElementById('knit-toggle-label').textContent = knitFilterOpen ? 'Close ▴' : 'Filter ▾';
+      document.getElementById('knit-summary').textContent = knitSelectionSummary() + ' — tap Filter to change';
+      toggle.onclick = () => { knitFilterOpen = !knitFilterOpen; renderKnitFilters(); };
       const knits = allListings().filter(it => it.category === 'Knitting');
-      const chipCls = active => `inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${active ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white' : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:border-slate-500'}`;
+      const chipCls = active => `inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${active ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white' : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:border-slate-500'}`;
       const ggWrap = document.getElementById('knit-gg-chips');
       ggWrap.innerHTML = [{ key: '', label: 'All GG', n: knits.length },
         ...KNIT_GGS.map(g => ({ key: g, label: g + 'GG', n: knits.filter(it => knitMatch(it, g, '', '')).length }))]
         .map(c => `<button type="button" data-knit-gg="${escapeHtml(c.key)}" class="${chipCls(state.knitGG === c.key)}">${escapeHtml(c.label)} <span class="opacity-75">${c.n}</span></button>`).join('');
-      ggWrap.querySelectorAll('[data-knit-gg]').forEach(b => b.onclick = () => { state.knitGG = b.getAttribute('data-knit-gg'); state.page = 1; renderView(); scrollKnitResults(); });
+      ggWrap.querySelectorAll('[data-knit-gg]').forEach(b => b.onclick = () => { state.knitGG = b.getAttribute('data-knit-gg'); state.page = 1; if (window.innerWidth < 768) knitFilterOpen = false; renderView(); scrollKnitResults(); });
       const diaSet = new Set();
       knits.forEach(it => knitSegments(it).forEach(x => {
         x.dias.forEach(d => diaSet.add(d));
@@ -1038,12 +1058,12 @@
       sel.innerHTML = `<option value="">All DIA</option>` + [...diaSet].sort((a, b) => a - b)
         .map(d => `<option value="${d}">DIA ${d} (${knits.filter(it => knitMatch(it, state.knitGG, String(d), '')).length})</option>`).join('');
       sel.value = state.knitDIA;
-      sel.onchange = () => { state.knitDIA = sel.value; state.page = 1; renderView(); scrollKnitResults(); };
+      sel.onchange = () => { state.knitDIA = sel.value; state.page = 1; if (window.innerWidth < 768) knitFilterOpen = false; renderView(); scrollKnitResults(); };
       const typeWrap = document.getElementById('knit-type-chips');
       typeWrap.innerHTML = [{ key: '', label: 'All Types', n: knits.length },
         ...KNIT_TYPES.map(t => ({ key: t.key, label: t.key, n: knits.filter(it => knitMatch(it, '', '', t.key)).length }))]
         .map(c => `<button type="button" data-knit-type="${escapeHtml(c.key)}" class="${chipCls(state.knitType === c.key)}">${escapeHtml(c.label)} <span class="opacity-75">${c.n}</span></button>`).join('');
-      typeWrap.querySelectorAll('[data-knit-type]').forEach(b => b.onclick = () => { state.knitType = b.getAttribute('data-knit-type'); state.page = 1; renderView(); scrollKnitResults(); });
+      typeWrap.querySelectorAll('[data-knit-type]').forEach(b => b.onclick = () => { state.knitType = b.getAttribute('data-knit-type'); state.page = 1; if (window.innerWidth < 768) knitFilterOpen = false; renderView(); scrollKnitResults(); });
     }
 
     function getFiltered() {
@@ -1161,7 +1181,7 @@
           <div class="text-base font-extrabold">எந்த vendor-ம் கிடைக்கவில்லை</div>
           <div class="text-sm font-bold text-slate-600 dark:text-slate-300">No matching vendors found</div>
           <p class="text-xs text-slate-500 dark:text-slate-400">வேறு பெயர், area அல்லது 28GG / rib போன்ற வார்த்தையில் தேடிப் பாருங்கள். Try another name, area, or spec — or clear the filters.</p>
-          <button id="btn-empty-clear" class="mt-2 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Clear search / அழி</button>
+          <button id="btn-empty-clear" class="mt-2 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Clear filters / அழி</button>
         </div>`;
         document.getElementById('pagination-wrap').classList.add('hidden');
         const ec = document.getElementById('btn-empty-clear');
@@ -1384,7 +1404,6 @@
       state.phoneOnly = false;
       state.savedOnly = false;
       state.knitGG = ''; state.knitDIA = ''; state.knitType = '';
-      state.activeSection = null;
       state.page = 1;
       document.getElementById('search-input').value = '';
       hideSuggestions();
