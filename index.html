@@ -273,7 +273,7 @@
     (function () {
       var items = [
         '🧶 இன்றைய நூல் விலை: 30s VL ₹341/kg (GST உட்பட)',
-        '💼 புது வேலைவாய்ப்புகள்: <span class="hl-jobs-count">216</span> openings — Career tab-ல பாருங்க',
+        '💼 புது வேலைவாய்ப்புகள்: <span class="hl-jobs-count">50</span> openings — Career tab-ல பாருங்க',
         '🏛 Tirupur Essentials: Police, Fire, Hospital முக்கிய எண்கள் ஒரே இடத்தில்',
         '📰 தினமும் திருப்பூர் டெக்ஸ்டைல் செய்திகள் + நூல் விலை நிலவரம்',
         '🏭 1,519+ vendors — Knitting, Dyeing, Compacting, Printing & more'
@@ -285,7 +285,7 @@
         var jobs = (d && d.jobs) || [];
         var today = new Date(); var iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
         var fresh = jobs.filter(function (j) { return j.posted_date === iso; }).length;
-        var n = fresh > 0 ? fresh : jobs.length;
+        var n = jobs.length;
         document.querySelectorAll('.hl-jobs-count').forEach(function (el) { el.textContent = n; });
         var badge = document.getElementById('career-new-badge');
         if (badge && fresh > 0) badge.classList.remove('hidden');
@@ -343,7 +343,7 @@
     <div class="uni-stats" aria-label="Site highlights">
       <div class="uni-stat"><b>1,519+</b><span>Phone Vendors</span></div>
       <div class="uni-stat"><b>18</b><span>Textile Sections</span></div>
-      <div class="uni-stat"><b>216</b><span>Job Vacancies</span></div>
+      <div class="uni-stat"><b class="hl-jobs-count">50</b><span>Job Vacancies</span></div>
       <div class="uni-stat"><b>111</b><span>Essential Numbers</span></div>
     </div>
 
@@ -1543,6 +1543,8 @@
       { key: 'Knitting', ta: 'Knitting', icon: 'factory' },
       { key: 'Dyeing', ta: 'Dyeing', icon: 'droplets' },
       { key: 'Garment/Sewing', ta: 'Garment / Sewing', icon: 'scissors' },
+      { key: 'Production', ta: 'Production', icon: 'factory' },
+      { key: 'Finishing', ta: 'Finishing', icon: 'package-check' },
       { key: 'Quality', ta: 'Quality', icon: 'badge-check' },
       { key: 'Fabric', ta: 'Fabric', icon: 'layers' },
       { key: 'Merchandiser', ta: 'Merchandiser', icon: 'clipboard-list' },
@@ -1867,7 +1869,7 @@ async function jobsAnswer(q,E){
     var r=await fetch('jobs.json',{cache:'no-store'}),j=await r.json(),jobs=j.jobs||[];
     var cats={};jobs.forEach(function(x){cats[x.category]=(cats[x.category]||0)+1;});
     var top=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a];}).slice(0,6).map(function(k){return k+' '+cats[k];}).join(' · ');
-    return (E?'Yes! ':'Aama! ')+jobs.length+(E?' vacancies are listed now ('+(j.date||'')+').\n':' vacancies ippo irukku ('+(j.date||'')+').\n')+top+(E?'\nTap the green 💼 Career pill at the top — Fabric and Merchandiser have separate filters. All the best! 💪':'\nMela green 💼 Career pill-a tap pannunga — Fabric, Merchandiser thani filter irukku. All the best! 💪');
+    return (E?'Yes! ':'Aama! ')+jobs.length+(E?' vacancies are listed now ('+(j.date||'')+').\n':' vacancies ippo irukku ('+(j.date||'')+').\n')+top+(E?'\nTap the green 💼 Career pill at the top — Fabric, Merchandiser, Production and Finishing have separate filters. All the best! 💪':'\nMela green 💼 Career pill-a tap pannunga — Fabric, Merchandiser, Production, Finishing thani filter irukku. All the best! 💪');
   }catch(e){return E?'Tap the green 💼 Career pill at the top for today’s Tirupur jobs.':'Mela green 💼 Career pill tap panna innaiku Tirupur jobs varum.';}
 }
 var KB=[
