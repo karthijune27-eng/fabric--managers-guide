@@ -173,6 +173,48 @@
     .uni-stat span{font-size:12px;color:#bfdbfe;font-weight:600}
     footer{background:#0a1f44!important;color:#cbd5e1!important}
     footer .font-bold{color:#fff!important}
+
+    /* Trending directory upgrade: autocomplete, recent, sticky filters, bottom nav, sponsor tiers */
+    .search-wrap{position:relative}
+    .search-suggestions{position:absolute;left:0;right:0;top:64px;z-index:45;background:#fff;color:#0f172a;border:1px solid #dbe3ef;border-radius:16px;box-shadow:0 22px 50px -18px rgba(15,42,92,.45);overflow:hidden}
+    .dark .search-suggestions{background:#0f1a2e;color:#e2e8f0;border-color:#1e293b}
+    .search-suggestion{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:11px 14px;border-bottom:1px solid #eef2f7;background:transparent}
+    .dark .search-suggestion{border-color:#1e293b}
+    .search-suggestion:last-child{border-bottom:0}
+    .search-suggestion:hover,.search-suggestion.active{background:#eff6ff}
+    .dark .search-suggestion:hover,.dark .search-suggestion.active{background:#172554}
+    .search-suggestion b{display:block;font-size:13px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .search-suggestion small{display:block;font-size:11px;color:#64748b;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .recent-searches{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px}
+    .recent-searches .recent-label{font-size:11px;font-weight:800;color:#64748b}
+    .recent-chip{display:inline-flex;align-items:center;gap:4px;max-width:190px;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid #dbe3ef;color:#334155;font-size:11px;font-weight:750}
+    .dark .recent-chip{background:#0f1a2e;border-color:#1e293b;color:#cbd5e1}
+    .recent-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .recent-clear{font-size:11px;font-weight:800;color:#2563eb;padding:5px 4px}
+    .sticky-filters{position:sticky;top:118px;z-index:30;display:grid;gap:10px}
+    @media(min-width:768px){.sticky-filters{top:98px}}
+    .sticky-filters>#knit-filters{max-height:46vh;overflow:auto}
+    .sponsor-tiers{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
+    @media(min-width:768px){.sponsor-tiers{grid-template-columns:repeat(3,1fr)}}
+    .sponsor-tier{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+    .sponsor-tier.featured{background:rgba(245,179,1,.14);border-color:rgba(245,179,1,.55)}
+    .sponsor-tier h4{font-size:16px;font-weight:900}
+    .sponsor-tier p{font-size:12.5px;line-height:1.55;color:#cbd5e1;flex:1}
+    .sponsor-tier .tier-tag{align-self:flex-start;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.12);color:#fde68a}
+    .sponsor-tier a{display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:10px 12px;border-radius:12px;background:#10b981;color:#fff;font-size:12px;font-weight:900}
+    .bottom-nav{display:none}
+    @media(max-width:767px){
+      body{padding-bottom:72px}
+      #askai-btn{bottom:84px!important;right:12px!important}
+      #askai-panel{bottom:146px!important;right:12px!important}
+      #toast{bottom:84px!important}
+      .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.97);border-top:1px solid #dbe3ef;box-shadow:0 -8px 28px rgba(15,42,92,.14);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+      .dark .bottom-nav{background:rgba(11,21,38,.97);border-color:#1e293b}
+      .bottom-nav a,.bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:12px;color:#475569;font-size:10px;font-weight:850;text-decoration:none;background:transparent}
+      .dark .bottom-nav a,.dark .bottom-nav button{color:#cbd5e1}
+      .bottom-nav .bn-icon{font-size:19px;line-height:1}
+      .bottom-nav a:active,.bottom-nav button:active{background:#eff6ff;color:#1d4ed8}
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 min-h-screen transition-colors duration-300">
@@ -249,14 +291,16 @@
 
     <!-- Top Search -->
     <section>
-    <div class="w-full">
+    <div class="w-full search-wrap">
       <div class="relative flex items-center rounded-2xl bg-white dark:bg-slate-950/90 border-2 border-slate-200 dark:border-slate-700 focus-within:border-blue-500 dark:focus-within:border-cyan-400 shadow-lg transition">
         <i data-lucide="search" class="w-5 h-5 text-slate-400 ml-4 shrink-0"></i>
-        <input id="search-input" type="text" autocomplete="off" placeholder="Vendor தேடுங்க — பேர், இடம், phone, 28GG…" class="w-full bg-transparent px-3 py-4 text-base outline-none placeholder:text-slate-400 select-text" />
+        <input id="search-input" type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-suggestions" placeholder="Vendor தேடுங்க — பேர், இடம், phone, 28GG…" class="w-full bg-transparent px-3 py-4 text-base outline-none placeholder:text-slate-400 select-text" />
         <button id="btn-clear-search" class="hidden mr-2 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition" title="Clear search">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
+      <div id="search-suggestions" class="search-suggestions hidden" role="listbox" aria-label="Search suggestions"></div>
+      <div id="recent-searches" class="recent-searches hidden" aria-label="Recent searches"></div>
     </div>
     </section>
 
@@ -321,6 +365,7 @@
 
       <!-- Active Section Toolbar + Vendor Results (shown only when a Section, Saved, or Search is active) -->
       <div id="active-section-panel" class="hidden space-y-4">
+        <div class="sticky-filters">
         <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-4 flex flex-wrap items-center justify-between gap-3 shadow-md">
           <div class="flex items-center gap-3 min-w-0">
             <span id="active-sec-dot" class="w-3.5 h-3.5 rounded-full shrink-0"></span>
@@ -360,6 +405,7 @@
             </div>
           </div>
           <p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">DIA range காட்டினால் அந்த range-க்குள் வரும் DIA-வும் match ஆகும். GG/DIA detail இல்லாத units இந்த filter-ல் வராது — எல்லா units-ம் பார்க்க “All GG” தேர்ந்தெடுங்கள்.</p>
+        </div>
         </div>
 
         <div id="results-container" class="space-y-3"></div>
@@ -589,6 +635,27 @@
           <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp-ல கேளுங்க
         </a>
       </div>
+      <div class="sponsor-tiers relative z-10">
+        <article class="sponsor-tier">
+          <span class="tier-tag">Sponsored</span>
+          <h4>Featured Listing</h4>
+          <p>உங்க unit-ஐ அதன் section-ல் முன்னிலையில் காட்டுங்க. Sponsored என்று தெளிவாக label இருக்கும்.</p>
+          <a href="https://wa.me/919585488711?text=Vanakkam%2C%20Fabric%20Manager%27s%20Guide-la%20Featured%20Listing%20sponsor%20tier%20pathi%20details%20venum" target="_blank" rel="noopener noreferrer">WhatsApp-ல கேளுங்க</a>
+        </article>
+        <article class="sponsor-tier featured">
+          <span class="tier-tag">Sponsored · Popular</span>
+          <h4>Section Sponsor</h4>
+          <p>Knitting, Dyeing, Printing போன்ற ஒரு section-க்கு sponsor ஆகுங்க. அந்த section தேடுபவர்களுக்கு உங்க விளம்பரம் தெரியும்.</p>
+          <a href="https://wa.me/919585488711?text=Vanakkam%2C%20Fabric%20Manager%27s%20Guide-la%20Section%20Sponsor%20tier%20pathi%20details%20venum" target="_blank" rel="noopener noreferrer">WhatsApp-ல கேளுங்க</a>
+        </article>
+        <article class="sponsor-tier">
+          <span class="tier-tag">Sponsored</span>
+          <h4>Homepage Sponsor</h4>
+          <p>Homepage sponsor இடத்தில் உங்க mill, fabric stock அல்லது service விளம்பரம் போடுங்க.</p>
+          <a href="https://wa.me/919585488711?text=Vanakkam%2C%20Fabric%20Manager%27s%20Guide-la%20Homepage%20Sponsor%20tier%20pathi%20details%20venum" target="_blank" rel="noopener noreferrer">WhatsApp-ல கேளுங்க</a>
+        </article>
+      </div>
+      <p class="relative z-10 mt-4 text-[11px] leading-relaxed text-slate-400">Sponsored listings தெளிவாக label செய்யப்படும். Fake ratings அல்லது fake photos போட மாட்டோம்.</p>
     </section>
 
   </main>
@@ -610,6 +677,14 @@
       </div>
     </div>
   </footer>
+
+  <nav class="bottom-nav" aria-label="Bottom">
+    <a href="#top"><span class="bn-icon">⌂</span><span>Home</span></a>
+    <a href="#sections"><span class="bn-icon">🏭</span><span>Vendors</span></a>
+    <button type="button" onclick="document.getElementById('btn-career').click()"><span class="bn-icon">💼</span><span>Jobs</span></button>
+    <a href="/guide.html"><span class="bn-icon">📚</span><span>Guide</span></a>
+    <a href="#sponsor"><span class="bn-icon">📣</span><span>Sponsor</span></a>
+  </nav>
 
   <!-- Vendor Detail Modal -->
   <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true">
@@ -751,6 +826,22 @@
       const d = String(tel || '').replace(/\D/g, '');
       if (d.length === 6 || d.length === 7) return '0421' + d; // Tirupur landline STD
       return tel;
+    }
+    function whatsappNumber(phone) {
+      const parts = String(phone || '').match(/\+?\d[\d\s\-()]{8,}\d/g) || [];
+      for (const part of parts) {
+        let d = part.replace(/\D/g, '');
+        if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+        if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+        if (d.length === 10 && /^[6-9]/.test(d)) return '91' + d;
+      }
+      return '';
+    }
+    function enquireHref(it) {
+      const waNum = whatsappNumber(it.phone);
+      if (!waNum) return '';
+      const text = `Vanakkam, Fabric Manager's Guide-la unga ${it.category || 'textile'} listing paathen: ${it.name}. Enakku details venum.`;
+      return `https://wa.me/${waNum}?text=${encodeURIComponent(text)}`;
     }
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -942,12 +1033,11 @@
       const direct = hasDirectPhone(it.phone);
       const saved = savedIds.has(it.id);
       const tel = direct ? firstTel(it.phone) : '';
-      const digitsOnly = tel.replace(/\D/g, '');
-      const waNum = digitsOnly.length === 10 ? `91${digitsOnly}` : digitsOnly;
+      const enquire = enquireHref(it);
       const actions = direct && tel
         ? `<div class="flex gap-2">
              <a href="tel:${escapeHtml(telHref(tel))}" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white transition"><i data-lucide="phone" class="w-4 h-4"></i> Call</a>
-             ${waNum.length >= 10 ? `<a href="https://wa.me/${escapeHtml(waNum)}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-bold bg-green-600 hover:bg-green-500 active:bg-green-700 text-white transition"><i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp</a>` : ''}
+             ${enquire ? `<a href="${escapeHtml(enquire)}" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp — ${escapeHtml(it.name)}" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-bold bg-green-600 hover:bg-green-500 active:bg-green-700 text-white transition"><i data-lucide="message-circle" class="w-4 h-4"></i> Enquire</a>` : ''}
            </div>`
         : `<div class="text-xs italic text-slate-400 dark:text-slate-500 py-1">Phone not listed / எண் இல்லை</div>`;
       return `<article data-id="${escapeHtml(it.id)}" class="vendor-row card-hover cursor-pointer rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col">
@@ -1074,11 +1164,10 @@
 
       const direct = hasDirectPhone(it.phone);
       const tel = firstTel(it.phone);
-      const digitsOnly = tel.replace(/\D/g, '');
-      const waNum = digitsOnly.length === 10 ? `91${digitsOnly}` : digitsOnly;
+      const enquire = enquireHref(it);
       document.getElementById('detail-actions').innerHTML = [
         direct && tel ? `<a href="tel:${escapeHtml(telHref(tel))}" class="inline-flex items-center gap-1.5 flex-1 justify-center px-4 py-3 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition"><i data-lucide="phone" class="w-4 h-4"></i> Call Now</a>` : '',
-        direct && waNum.length >= 10 ? `<a href="https://wa.me/${escapeHtml(waNum)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 flex-1 justify-center px-4 py-3 rounded-xl text-sm font-bold bg-green-600 hover:bg-green-500 text-white transition"><i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp</a>` : '',
+        direct && enquire ? `<a href="${escapeHtml(enquire)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 flex-1 justify-center px-4 py-3 rounded-xl text-sm font-bold bg-green-600 hover:bg-green-500 text-white transition"><i data-lucide="message-circle" class="w-4 h-4"></i> Enquire on WhatsApp</a>` : '',
         direct ? `<button data-copy-phone="${escapeHtml(it.phone)}" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition"><i data-lucide="copy" class="w-4 h-4"></i> Copy Phone</button>` : '',
       ].join('');
       document.querySelectorAll('[data-copy-phone]').forEach(btn => btn.onclick = () => copySingle(btn.dataset.copyPhone, 'Phone'));
@@ -1087,12 +1176,112 @@
     }
 
 
+    // Autocomplete + recent searches
+    const searchInput = document.getElementById('search-input');
+    const suggestionBox = document.getElementById('search-suggestions');
+    const recentBox = document.getElementById('recent-searches');
+    let suggestionItems = [];
+    let suggestionIndex = -1;
+    let suggestionIndexCache = null;
+    function recentSearches() {
+      try { const v = JSON.parse(localStorage.getItem('fmg_recent_searches') || '[]'); return Array.isArray(v) ? v.filter(x => typeof x === 'string').slice(0, 6) : []; }
+      catch (e) { return []; }
+    }
+    function saveRecentSearch(q) {
+      q = String(q || '').trim().replace(/\s+/g, ' ');
+      if (q.length < 2) return;
+      const next = [q, ...recentSearches().filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 6);
+      try { localStorage.setItem('fmg_recent_searches', JSON.stringify(next)); } catch (e) {}
+      renderRecentSearches();
+    }
+    function applySearch(q, save) {
+      state.search = q;
+      searchInput.value = q;
+      state.page = 1;
+      hideSuggestions();
+      renderView();
+      if (save) saveRecentSearch(q);
+      if (q.trim().length >= 2) document.getElementById('sections').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function renderRecentSearches() {
+      const items = recentSearches();
+      recentBox.classList.toggle('hidden', !items.length);
+      recentBox.innerHTML = items.length ? `<span class="recent-label">Recent:</span>` +
+        items.map(q => `<button type="button" class="recent-chip" data-recent="${escapeHtml(q)}"><span>${escapeHtml(q)}</span></button>`).join('') +
+        `<button type="button" class="recent-clear" id="btn-clear-recent">Clear</button>` : '';
+      recentBox.querySelectorAll('[data-recent]').forEach(b => b.onclick = () => applySearch(b.getAttribute('data-recent'), true));
+      const clear = document.getElementById('btn-clear-recent');
+      if (clear) clear.onclick = () => { try { localStorage.removeItem('fmg_recent_searches'); } catch (e) {} renderRecentSearches(); };
+    }
+    function buildSuggestionIndex() {
+      if (suggestionIndexCache) return suggestionIndexCache;
+      const map = new Map();
+      const add = (label, sub, icon) => {
+        label = String(label || '').trim().replace(/\s+/g, ' ');
+        if (label.length < 2 || label.length > 90) return;
+        const key = label.toLowerCase() + '|' + sub;
+        if (!map.has(key)) map.set(key, { label, sub, icon });
+      };
+      DIV_ORDER.forEach(cat => add(cat, 'Section', '🏭'));
+      ['18GG','20GG','22GG','24GG','28GG','32GG','Single Jersey','Rib','Interlock','Terry','Fleece','Open Width','Auto Stripper'].forEach(x => add(x, 'Knitting search', '🧶'));
+      allListings().forEach(it => {
+        add(it.name, it.category, '🏭');
+        String(it.address || '').split(',').map(x => x.trim()).filter(x => x.length >= 4 && x.length <= 45 && !/^\d/.test(x)).slice(-3)
+          .forEach(place => add(place, 'Place · ' + it.category, '📍'));
+      });
+      suggestionIndexCache = [...map.values()];
+      return suggestionIndexCache;
+    }
+    function hideSuggestions() {
+      suggestionBox.classList.add('hidden');
+      suggestionBox.innerHTML = '';
+      suggestionItems = [];
+      suggestionIndex = -1;
+      searchInput.setAttribute('aria-expanded', 'false');
+      searchInput.removeAttribute('aria-activedescendant');
+    }
+    function renderSuggestions() {
+      const q = searchInput.value.trim().toLowerCase();
+      if (q.length < 1) { hideSuggestions(); return; }
+      const words = q.split(/\s+/).filter(Boolean);
+      suggestionItems = buildSuggestionIndex()
+        .map(item => {
+          const label = item.label.toLowerCase();
+          const sub = item.sub.toLowerCase();
+          if (!words.every(w => label.includes(w) || sub.includes(w))) return null;
+          const score = label.startsWith(q) ? 0 : label.includes(q) ? 1 : 2;
+          return { ...item, score };
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.score - b.score || a.label.length - b.label.length || a.label.localeCompare(b.label))
+        .slice(0, 8);
+      if (!suggestionItems.length) { hideSuggestions(); return; }
+      suggestionIndex = -1;
+      suggestionBox.innerHTML = suggestionItems.map((item, i) =>
+        `<button type="button" id="search-suggestion-${i}" role="option" aria-selected="false" class="search-suggestion" data-suggestion="${i}"><span aria-hidden="true">${item.icon}</span><span class="min-w-0"><b>${escapeHtml(item.label)}</b><small>${escapeHtml(item.sub)}</small></span></button>`).join('');
+      suggestionBox.classList.remove('hidden');
+      searchInput.setAttribute('aria-expanded', 'true');
+      suggestionBox.querySelectorAll('[data-suggestion]').forEach(b => {
+        b.onmousedown = (e) => { e.preventDefault(); applySearch(suggestionItems[Number(b.getAttribute('data-suggestion'))].label, true); };
+      });
+    }
+    function moveSuggestion(delta) {
+      if (!suggestionItems.length) return;
+      suggestionIndex = (suggestionIndex + delta + suggestionItems.length) % suggestionItems.length;
+      suggestionBox.querySelectorAll('.search-suggestion').forEach((el, i) => {
+        el.classList.toggle('active', i === suggestionIndex);
+        el.setAttribute('aria-selected', i === suggestionIndex ? 'true' : 'false');
+      });
+      searchInput.setAttribute('aria-activedescendant', 'search-suggestion-' + suggestionIndex);
+    }
+
     // Events
     let searchScrolled = false;
-    document.getElementById('search-input').addEventListener('input', (e) => {
+    searchInput.addEventListener('input', (e) => {
       state.search = e.target.value;
       state.page = 1;
       renderView();
+      renderSuggestions();
       if (state.search.trim().length >= 2 && !searchScrolled) {
         searchScrolled = true;
         document.getElementById('sections').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1100,17 +1289,27 @@
         searchScrolled = false;
       }
     });
-    document.getElementById('search-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
+    searchInput.addEventListener('focus', renderSuggestions);
+    searchInput.addEventListener('blur', () => setTimeout(hideSuggestions, 120));
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); moveSuggestion(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); moveSuggestion(-1); }
+      else if (e.key === 'Escape') { hideSuggestions(); }
+      else if (e.key === 'Enter') {
         e.preventDefault();
-        document.getElementById('sections').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (suggestionIndex >= 0 && suggestionItems[suggestionIndex]) applySearch(suggestionItems[suggestionIndex].label, true);
+        else { saveRecentSearch(searchInput.value); hideSuggestions(); document.getElementById('sections').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       }
     });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.search-wrap')) hideSuggestions(); });
     document.getElementById('btn-clear-search').onclick = () => {
       state.search = '';
-      document.getElementById('search-input').value = '';
+      searchInput.value = '';
+      hideSuggestions();
       renderView();
+      searchInput.focus();
     };
+    renderRecentSearches();
     document.getElementById('btn-back-sections').onclick = () => {
       state.activeSection = null;
       state.knitGG = ''; state.knitDIA = ''; state.knitType = '';
@@ -1118,6 +1317,7 @@
       state.search = '';
       state.page = 1;
       document.getElementById('search-input').value = '';
+      hideSuggestions();
       renderView();
     };
     document.getElementById('btn-saved-only').onclick = () => {
@@ -1135,6 +1335,7 @@
       state.activeSection = null;
       state.page = 1;
       document.getElementById('search-input').value = '';
+      hideSuggestions();
       renderView();
     }
     document.getElementById('btn-reset-filters').onclick = resetFilters;
@@ -1488,7 +1689,11 @@
     'உங்க Mill / Fabric Stock விளம்பரம் இங்க போடுங்க': 'Advertise Your Mill or Fabric Stock Here',
     'திருப்பூர் fabric managers, merchandisers, buyers எல்லாருக்கும் உங்க விளம்பரம் போய் சேரும்.': 'Reach fabric managers, merchandisers, and sourcing buyers across the knitwear textile belt.',
     'WhatsApp-ல கேளுங்க': 'Ask on WhatsApp',
-    'Vendor தேடுங்க — பேர், இடம், phone, 28GG…': 'Search vendors — name, place, phone, 28GG…'
+    'Vendor தேடுங்க — பேர், இடம், phone, 28GG…': 'Search vendors — name, place, phone, 28GG…',
+    'உங்க unit-ஐ அதன் section-ல் முன்னிலையில் காட்டுங்க. Sponsored என்று தெளிவாக label இருக்கும்.': 'Show your unit prominently in its section, clearly labelled as Sponsored.',
+    'Knitting, Dyeing, Printing போன்ற ஒரு section-க்கு sponsor ஆகுங்க. அந்த section தேடுபவர்களுக்கு உங்க விளம்பரம் தெரியும்.': 'Sponsor a section such as Knitting, Dyeing or Printing and reach people searching that section.',
+    'Homepage sponsor இடத்தில் உங்க mill, fabric stock அல்லது service விளம்பரம் போடுங்க.': 'Advertise your mill, fabric stock or service in the homepage sponsor slot.',
+    'Sponsored listings தெளிவாக label செய்யப்படும். Fake ratings அல்லது fake photos போட மாட்டோம்.': 'Sponsored listings are clearly labelled. We do not post fake ratings or fake photos.'
   };
   var lang = 'ta';
   try { lang = localStorage.getItem('fmg_lang') || 'ta'; } catch (e) {}
