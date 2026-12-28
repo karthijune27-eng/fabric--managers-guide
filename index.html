@@ -2010,6 +2010,16 @@ async function yarnAnswer(q,E){
     var r=await fetch('updates.json',{cache:'no-store'}),u=await r.json(),y=u.yarn_rates||{},rows=y.rows||[],extra=y.extra_tables||[],added=y.added_tables||[];
     var cm=q.match(/(\d+)\s*s\b/)||q.match(/(\d+)\s*\/1\b/)||q.match(/count\s*(\d+)/);
     var count=cm?cm[1]+'s':null;
+    if((q.indexOf('60')>-1&&q.indexOf('40')>-1)||has(q,'cvc')){
+      var cp=extra.filter(function(t){return /cotton\/polyester 60\/40/i.test(t.title);})[0];
+      var mel=added.filter(function(t){return /^melange/i.test(t.title);})[0];
+      var out=[];
+      if(cp){var cprows=(cp.rows||[]).map(function(r){return String(r.count).replace('/1','s')+' ₹'+r.values[0];}).join(' · ');
+        out.push(pick(E,'Cotton/Polyester 60/40 (Dec 2026, ex-mill ₹/kg): ','Cotton/Polyester 60/40 (Dec 2026, ex-mill ₹/kg): ')+cprows);}
+      if(mel){(mel.rows||[]).filter(function(r){return r.label.indexOf('60C/40P')===0;}).forEach(function(r){
+        out.push(pick(E,'Melange ','Melange ')+r.label+' (Dec 2026, '+(E?'incl. GST':'GST உட்பட')+' ₹/kg): '+(mel.columns||[]).map(function(c,i){return c+' ₹'+r.values[i];}).join(' · '));});}
+      if(out.length)return out.join('\n')+pick(E,'\nFull separate tables are in Yarn Rates below News. Confirm today’s rate before buying.','\nFull thani tables News-ku keela Yarn Rates-la irukku. Vaangum munnadi innaiya rate confirm pannunga.');
+    }
     var addedHit=null;
     if(added.length&&(has(q,'oe','melange','recycled','platinum')||q.indexOf('oe ')===0)){
       if(has(q,'recycled')||has(q,'colour','color'))addedHit=added.filter(function(t){return /recycled/i.test(t.title);})[0];
