@@ -652,20 +652,20 @@
   function schedule(ms){ if (timer) clearTimeout(timer); timer = setTimeout(load, ms); }
   function load(){
     if (document.hidden) { schedule(60000); return; }
-    fetch('https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel', { cache:'no-store' })
+    fetch('https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel?_=' + Date.now(), { cache:'no-store' })
       .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function(data){
         var ms = parseEspn(data);
         if (!ms.length) throw new Error('empty');
-        schedule(render(ms) ? 45000 : 300000);
+        schedule(render(ms) ? 30000 : 300000);
       })
       .catch(function(){
-        fetch('https://static.cricinfo.com/rss/livescores.xml', { cache:'no-store' })
+        fetch('https://static.cricinfo.com/rss/livescores.xml?_=' + Date.now(), { cache:'no-store' })
           .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
           .then(function(text){
             var ms = parseRss(text);
             if (!ms.length) throw new Error('empty');
-            schedule(render(ms) ? 45000 : 300000);
+            schedule(render(ms) ? 30000 : 300000);
           })
           .catch(function(){ fail(); schedule(300000); });
       });
