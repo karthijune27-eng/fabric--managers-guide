@@ -582,6 +582,9 @@
         '<span class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">' +
         esc(String(yarn.as_of || '').replace('2026-12', 'December 2026')) + ' நிலவரம் · ' + sourceLink(yarn.source_name || '', yarn.source_url) +
         '</span></div>';
+      yarnHtml += '<div class="rounded-2xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-3">' +
+        '<p class="text-xs sm:text-sm font-extrabold leading-relaxed">🔄 Yarn rate ovvoru month-um 1st and 16th update aagum. January 1st puthu list varum.</p>' +
+        '<p class="text-[11px] sm:text-xs font-semibold text-slate-600 dark:text-slate-300 leading-relaxed">Yarn rates are updated on the 1st and 16th of every month. New list on 1st January.</p></div>';
       yarnHtml += '<nav aria-label="Yarn sections" class="flex flex-wrap gap-1.5">' +
         '<button type="button" data-yarn-open="cotton-yarn" class="rounded-full border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-[11px] font-extrabold">Cotton Yarn</button>' +
         '<button type="button" data-yarn-open="oe-yarn" class="rounded-full border border-emerald-500 bg-emerald-600 text-white px-3 py-1.5 text-[11px] font-extrabold">OE Yarn · ஓ.இ நூல்</button>' +
@@ -673,8 +676,8 @@
         yarnHtml += yarnSectionClose;
       }
       yarnHtml += '<div class="rounded-2xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 p-3 flex flex-wrap items-center justify-between gap-2">' +
-        '<p class="text-xs font-bold leading-relaxed">Yarn rate update WhatsApp-la venuma? Ippo December 2026 rate dhaan irukku (Cotton OE 15 Jan 2027 varaikkum); puthu list vandha update anuppuvom.</p>' +
-        '<a data-track="yarn_whatsapp_optin" href="https://wa.me/919585488711?text=' + encodeURIComponent("Vanakkam, yarn rate update WhatsApp-la venum. December 2026 rate paathen, puthu list vandha anuppunga.") + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-xl bg-green-600 hover:bg-green-500 text-white text-xs font-extrabold px-4 py-2.5 transition">WhatsApp-la sollunga</a></div>';
+        '<p class="text-xs font-bold leading-relaxed">Yarn rate update WhatsApp-la venuma? Ovvoru month-um 1st and 16th update aagum; January 1st puthu list varum. Ippo December 2026 rate dhaan irukku (Cotton OE 15 Jan 2027 varaikkum); puthu list vandha update anuppuvom.</p>' +
+        '<a data-track="yarn_whatsapp_optin" href="https://wa.me/919585488711?text=' + encodeURIComponent("Vanakkam, yarn rate update WhatsApp-la venum. Ovvoru month-um 1st and 16th update anuppunga; January 1st puthu list vandha anuppunga.") + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-xl bg-green-600 hover:bg-green-500 text-white text-xs font-extrabold px-4 py-2.5 transition">WhatsApp-la sollunga</a></div>';
       if (otherTables.length) {
         yarnHtml += yarnSectionHead('other-fibre-yarn', 'Other Fibre Yarn — மற்ற நூல் வகைகள்', 'Viscose, Modal, Tencel, Bamboo, Polyester blends · tap panna open aagum', otherTables.length, false);
         if (yarn.extra_note_ta) yarnHtml += '<p class="text-xs font-semibold text-slate-600 dark:text-slate-300">' + esc(yarn.extra_note_ta) + '</p>';
@@ -2065,6 +2068,9 @@ function pick(E,en,ta){return E?en:ta;}
 var GUIDE='\n\n📚 Innum detail Study Guide-la irukku: guide.html';
 
 async function yarnAnswer(q,E){
+  if(has(q,'update','eppo','when','schedule','next list','puthu list','january','jan 1','1st','16th','month')&&has(q,'yarn','rate','nool','list','update')){
+    return pick(E,'Yarn rates are updated on the 1st and 16th of every month. The next new list comes on 1st January. Current tables are December 2026 (Cotton OE up to 15 Jan 2027) — confirm the rate before buying.','Yarn rate ovvoru month-um 1st and 16th update aagum. Adutha puthu list January 1st varum. Ippo December 2026 rate dhaan irukku (Cotton OE 15 Jan 2027 varaikkum) — vaangum munnadi rate confirm pannunga.');
+  }
   try{
     var r=await fetch('updates.json',{cache:'no-store'}),u=await r.json(),y=u.yarn_rates||{},rows=y.rows||[],extra=y.extra_tables||[],added=y.added_tables||[];
     var cm=q.match(/(\d+)\s*s\b/)||q.match(/(\d+)\s*\/1\b/)||q.match(/count\s*(\d+)/);
