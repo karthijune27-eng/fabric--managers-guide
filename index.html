@@ -83,6 +83,12 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .fade-up { animation: fadeUp 0.25s ease forwards; }
+    /* Yarn tables: pack like masonry on desktop so uneven table heights leave no empty gaps */
+    .yarn-pack { column-gap: 0.75rem; }
+    .yarn-pack > * { break-inside: avoid; -webkit-column-break-inside: avoid; margin-bottom: 0.75rem; }
+    @media (min-width: 640px) and (max-width: 1023px) { .yarn-pack-sm2 { column-count: 2; } }
+    @media (min-width: 1024px) { .yarn-pack-2 { column-count: 2; } .yarn-pack-3 { column-count: 3; } }
+    @media (min-width: 1280px) { .yarn-pack-3 { column-count: 4; } }
 
 
   
@@ -574,12 +580,12 @@
           '<p class="px-3 pb-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">' + esc(t.note_ta || fallbackNote || '') + '</p>' +
           '<table class="w-full min-w-[280px] text-[12px] sm:text-[13px]"><thead><tr class="bg-slate-100 dark:bg-slate-950/70 text-left text-slate-500 dark:text-slate-400">' +
           '<th class="px-3 py-1 font-bold">' + esc(t.label_head || 'Count') + '</th>' +
-          cols.map(function(c){return '<th class="px-3 py-1 font-bold whitespace-nowrap">'+esc(c)+'</th>';}).join('') +
+          cols.map(function(c){return '<th class="px-3 py-1 font-bold whitespace-nowrap lg:text-center">'+esc(c)+'</th>';}).join('') +
           '</tr></thead><tbody>';
         (t.rows||[]).forEach(function(r,i){
           html += '<tr class="'+(i%2?'bg-slate-50 dark:bg-slate-950/40':'')+' border-t border-slate-200/60 dark:border-slate-800/60">' +
             '<td class="px-3 py-1 font-semibold">' + esc(r.label || r.count) + '</td>' +
-            (r.values||[]).map(function(v){return '<td class="px-3 py-1 whitespace-nowrap">'+(v==null?'–':money(v))+'</td>';}).join('') + '</tr>';
+            (r.values||[]).map(function(v){return '<td class="px-3 py-1 whitespace-nowrap lg:text-center">'+(v==null?'–':money(v))+'</td>';}).join('') + '</tr>';
         });
         return html + '</tbody></table></div>';
       }
@@ -588,19 +594,19 @@
         '<table class="w-full min-w-[280px] text-[12px] sm:text-sm">' +
         '<thead><tr class="bg-slate-100 dark:bg-slate-950/70 text-left">' +
         '<th class="px-2 sm:px-4 py-1.5 font-bold">கவுண்ட்</th>' +
-        '<th class="px-2 sm:px-4 py-1.5 font-bold">VL</th>' +
-        '<th class="px-2 sm:px-4 py-1.5 font-bold">RL</th>' +
-        '<th class="px-2 sm:px-4 py-1.5 font-bold">GL</th>' +
-        '<th class="px-2 sm:px-4 py-1.5 font-bold">SLUB</th>' +
+        '<th class="px-2 sm:px-4 py-1.5 font-bold lg:text-center">VL</th>' +
+        '<th class="px-2 sm:px-4 py-1.5 font-bold lg:text-center">RL</th>' +
+        '<th class="px-2 sm:px-4 py-1.5 font-bold lg:text-center">GL</th>' +
+        '<th class="px-2 sm:px-4 py-1.5 font-bold lg:text-center">SLUB</th>' +
         '</tr></thead><tbody>';
       rows.forEach(function (row, i) {
         yarnHtml += '<tr class="' + (i % 2 ? 'bg-slate-50 dark:bg-slate-950/40' : '') +
           ' border-t border-slate-200/70 dark:border-slate-800/70">' +
           '<td class="px-2 sm:px-4 py-1.5 font-semibold">' + esc(row.count) + '</td>' +
-          '<td class="px-2 sm:px-4 py-1.5">' + (row.vl == null ? '–' : money(row.vl)) + '</td>' +
-          '<td class="px-2 sm:px-4 py-1.5">' + (row.rl == null ? '–' : money(row.rl)) + '</td>' +
-          '<td class="px-2 sm:px-4 py-1.5">' + (row.gl == null ? '–' : money(row.gl)) + '</td>' +
-          '<td class="px-2 sm:px-4 py-1.5">' + (row.slub == null ? '–' : money(row.slub)) + '</td></tr>';
+          '<td class="px-2 sm:px-4 py-1.5 lg:text-center">' + (row.vl == null ? '–' : money(row.vl)) + '</td>' +
+          '<td class="px-2 sm:px-4 py-1.5 lg:text-center">' + (row.rl == null ? '–' : money(row.rl)) + '</td>' +
+          '<td class="px-2 sm:px-4 py-1.5 lg:text-center">' + (row.gl == null ? '–' : money(row.gl)) + '</td>' +
+          '<td class="px-2 sm:px-4 py-1.5 lg:text-center">' + (row.slub == null ? '–' : money(row.slub)) + '</td></tr>';
       });
       yarnHtml += '</tbody></table></div>';
       if (yarn.note_ta) {
@@ -612,19 +618,19 @@
       var cottonBlendTables = addedTables.filter(function(t){ return oeTables.indexOf(t) === -1 && melangeTables.indexOf(t) === -1; });
       if (cottonBlendTables.length) {
         yarnHtml += yarnSectionHead('cotton-blend-yarn', 'Cotton / Poly-Cotton Yarn — December 2026 update', 'GST / ex-mill நிலை ஒவ்வொரு table-லும் தெளிவாக உள்ளது');
-        yarnHtml += '<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">';
+        yarnHtml += '<div class="yarn-pack yarn-pack-2">';
         cottonBlendTables.forEach(function (t) { yarnHtml += yarnTableCard(t, ''); });
         yarnHtml += '</div>';
       }
       if (oeTables.length) {
         yarnHtml += yarnSectionHead('oe-yarn', 'OE Yarn — ஓ.இ நூல் விலை', 'OE நூல் விலைகள் எல்லாம் இங்கே தனிப் பிரிவில் · GST / ex-mill நிலை ஒவ்வொரு table-லும் தெளிவாக உள்ளது');
-        yarnHtml += '<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">';
+        yarnHtml += '<div class="yarn-pack yarn-pack-2">';
         oeTables.forEach(function (t) { yarnHtml += yarnTableCard(t, ''); });
         yarnHtml += '</div>';
       }
       if (melangeTables.length) {
         yarnHtml += yarnSectionHead('melange-yarn', 'Melange Yarn — மெலஞ்ச் நூல்', 'GST / ex-mill நிலை ஒவ்வொரு table-லும் தெளிவாக உள்ளது');
-        yarnHtml += '<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">';
+        yarnHtml += '<div class="yarn-pack yarn-pack-2">';
         melangeTables.forEach(function (t) { yarnHtml += yarnTableCard(t, ''); });
         yarnHtml += '</div>';
       }
@@ -635,7 +641,7 @@
       if (otherTables.length) {
         yarnHtml += yarnSectionHead('other-fibre-yarn', 'Other Fibre Yarn — மற்ற நூல் வகைகள்', '');
         if (yarn.extra_note_ta) yarnHtml += '<p class="text-xs font-semibold text-slate-600 dark:text-slate-300">' + esc(yarn.extra_note_ta) + '</p>';
-        yarnHtml += '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">';
+        yarnHtml += '<div class="yarn-pack yarn-pack-sm2 yarn-pack-3">';
         otherTables.forEach(function (t) { yarnHtml += yarnTableCard(t, '₹/kg · December 2026 ex-mill'); });
         yarnHtml += '</div>';
       }
