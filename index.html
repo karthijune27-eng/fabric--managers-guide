@@ -478,8 +478,43 @@
     <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">🏏 கிரிக்கெட் நேரடி ஸ்கோர்</h2>
     <p id="cricket-updated" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300"></p>
   </div>
+
+  <style>
+    .cricket-anim{width:120px;min-width:120px}
+    .cricket-anim svg{width:100%;height:auto;display:block}
+    .ca-bat{transform-origin:62px 44px;animation:caSwing 1.6s ease-in-out infinite}
+    .ca-ball{animation:caBall 1.6s ease-in-out infinite}
+    .ca-body{transform-origin:52px 78px;animation:caSway 1.6s ease-in-out infinite}
+    @keyframes caSwing{0%,100%{transform:rotate(-38deg)}45%{transform:rotate(52deg)}60%{transform:rotate(64deg)}}
+    @keyframes caBall{0%{transform:translate(0,0)}45%{transform:translate(34px,-16px)}70%{transform:translate(58px,-34px)}100%{transform:translate(74px,-8px);opacity:.15}}
+    @keyframes caSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+    @media (prefers-reduced-motion: reduce){.ca-bat,.ca-ball,.ca-body{animation:none}}
+    @media (max-width:480px){.cricket-anim{width:84px;min-width:84px}}
+  </style>
+  <div class="flex gap-3 items-start">
+    <div class="cricket-anim" aria-hidden="true">
+      <svg viewBox="0 0 140 110" role="img">
+        <ellipse cx="70" cy="100" rx="62" ry="7" fill="#16a34a" opacity=".25"/>
+        <g stroke="#b45309" stroke-width="3" stroke-linecap="round"><path d="M22 98V72"/><path d="M29 98V72"/><path d="M36 98V72"/></g>
+        <g class="ca-body">
+          <circle cx="52" cy="26" r="9" fill="#92400e"/>
+          <path d="M43 24a9 9 0 0 1 18 0z" fill="#1d4ed8"/>
+          <path d="M52 35v26" stroke="#1d4ed8" stroke-width="9" stroke-linecap="round"/>
+          <path d="M52 60l-10 34M52 60l13 32" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
+          <path d="M52 42l12 8" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <g class="ca-bat">
+          <path d="M62 44l16 30" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+          <rect x="72" y="66" width="10" height="34" rx="3" transform="rotate(-28 77 83)" fill="#f59e0b"/>
+        </g>
+        <circle class="ca-ball" cx="88" cy="88" r="5" fill="#dc2626"/>
+      </svg>
+    </div>
+    <div class="flex-1 min-w-0">
   <div id="cricket-body" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
     <p class="text-sm text-slate-500 dark:text-slate-400">ஸ்கோர் ஏற்றப்படுகிறது…</p>
+  </div>
+    </div>
   </div>
   <p class="text-[11px] text-slate-500 dark:text-slate-400"><span id="cricket-source-label">ஆதாரம்</span>: <a class="font-bold text-blue-600 dark:text-cyan-400 underline" href="http://www.cricinfo.com" target="_blank" rel="noopener noreferrer">ESPNcricinfo</a> · <a class="font-bold text-blue-600 dark:text-cyan-400 underline" href="https://www.cricbuzz.com/cricket-match/live-scores" target="_blank" rel="noopener noreferrer">Cricbuzz</a></p>
 </section>
