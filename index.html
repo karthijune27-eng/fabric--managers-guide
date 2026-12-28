@@ -347,22 +347,22 @@
         </div>
 
         <!-- Knitting GG / DIA / Machine Type search (Knitting section only) -->
-        <div id="knit-filters" class="hidden rounded-2xl border border-blue-200 dark:border-blue-900 bg-blue-50/70 dark:bg-blue-950/40 p-4 space-y-3 shadow-md">
+        <div id="knit-filters" class="hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="font-display text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">🧶 Knitting Search — GG / DIA / Machine Type</h4>
+            <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Knitting Search — GG / DIA / Machine Type</h4>
             <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">GG, DIA, machine type வைத்து தேடுங்கள்</span>
           </div>
           <div>
-            <div class="text-[11px] font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1.5">Gauge (GG)</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1.5">Gauge (GG)</div>
             <div id="knit-gg-chips" class="flex flex-wrap gap-1.5"></div>
           </div>
           <div class="flex flex-wrap items-end gap-3">
             <label class="flex flex-col gap-1.5">
-              <span class="text-[11px] font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400">DIA</span>
-              <select id="knit-dia-select" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-bold text-slate-900 dark:text-white"></select>
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">DIA</span>
+              <select id="knit-dia-select" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-semibold text-slate-900 dark:text-white"></select>
             </label>
             <div class="flex-1 min-w-[220px]">
-              <div class="text-[11px] font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1.5">Machine Type</div>
+              <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1.5">Machine Type</div>
               <div id="knit-type-chips" class="flex flex-wrap gap-1.5"></div>
             </div>
           </div>
@@ -870,9 +870,9 @@
         }
       });
       const ggChips = Object.values(byGG).sort((a, b) => a.gg - b.gg).map(x =>
-        `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-600 text-white">${escapeHtml(x.gg)}GG${x.dias.length ? ' · DIA ' + escapeHtml(x.range && x.dias.length === 2 ? x.min + '–' + x.max : x.dias.join('/')) : ''}</span>`);
+        `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-800 border border-slate-200 dark:bg-slate-900 dark:text-slate-100 dark:border-slate-700">${escapeHtml(x.gg)}GG${x.dias.length ? ' · DIA ' + escapeHtml(x.range && x.dias.length === 2 ? x.min + '–' + x.max : x.dias.join('/')) : ''}</span>`);
       const typeChips = knitTypes(it).map(t =>
-        `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200">${escapeHtml(t)}</span>`);
+        `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-white text-slate-700 border border-slate-200 dark:bg-slate-950 dark:text-slate-300 dark:border-slate-700">${escapeHtml(t)}</span>`);
       const chips = [...ggChips, ...typeChips];
       return chips.length ? `<div class="flex flex-wrap gap-1.5">${chips.join('')}</div>` : '';
     }
@@ -883,7 +883,7 @@
       panel.classList.toggle('hidden', !show);
       if (!show) return;
       const knits = allListings().filter(it => it.category === 'Knitting');
-      const chipCls = active => `inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-extrabold transition active:scale-95 ${active ? 'bg-blue-600 text-white border-transparent shadow-md' : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:border-blue-400'}`;
+      const chipCls = active => `inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${active ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white' : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:border-slate-500'}`;
       const ggWrap = document.getElementById('knit-gg-chips');
       ggWrap.innerHTML = [{ key: '', label: 'All GG', n: knits.length },
         ...KNIT_GGS.map(g => ({ key: g, label: g + 'GG', n: knits.filter(it => knitMatch(it, g, '', '')).length }))]
