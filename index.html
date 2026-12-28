@@ -83,14 +83,16 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .fade-up { animation: fadeUp 0.25s ease forwards; }
-    /* Yarn tables: CSS-column masonry so uneven heights leave no big gaps; wide tables fit inside card */
-    .yarn-pack { column-count: 1; column-gap: 0.75rem; }
-    .yarn-pack > * { break-inside: avoid; -webkit-column-break-inside: avoid; page-break-inside: avoid; width: 100%; margin: 0 0 0.75rem; min-width: 0; }
+    /* Yarn tables: row-wise flex wrap, tallest first, align-start (old-Chrome safe).
+       Column/masonry packing left a huge blank under short columns because one
+       column held two tables and another only one; rows keep blanks to a few rows. */
+    .yarn-pack { display: flex; flex-wrap: wrap; align-items: flex-start; margin: 0 -0.375rem; }
+    .yarn-pack > * { min-width: 0; margin: 0 0.375rem 0.75rem; flex: 1 1 100%; max-width: calc(100% - 0.75rem); }
+    .yarn-pack.cols-2 > * { flex-basis: 47%; max-width: calc(50% - 0.75rem); }
+    .yarn-pack.cols-3 > * { flex-basis: 31%; max-width: calc(33.333% - 0.75rem); }
+    .yarn-pack.cols-4 > * { flex-basis: 23%; max-width: calc(25% - 0.75rem); }
     .yarn-pack table { width: 100%; border-collapse: collapse; }
     .yarn-pack th, .yarn-pack td { padding-left: 0.45rem; padding-right: 0.45rem; }
-    @media (min-width: 640px) and (max-width: 1023px) { .yarn-pack-sm2 { column-count: 2; } }
-    @media (min-width: 1024px) { .yarn-pack-2 { column-count: 3; } .yarn-pack-3 { column-count: 3; } }
-    @media (min-width: 1280px) { .yarn-pack-3 { column-count: 4; } }
     .yarn-chevron { transition: transform .2s ease; }
     [data-yarn-toggle][aria-expanded="true"] .yarn-chevron { transform: rotate(180deg); }
 
@@ -649,8 +651,13 @@
       var cottonTables = addedTables.filter(function(t){ return oeTables.indexOf(t) === -1 && melangeTables.indexOf(t) === -1 && pimaPolyTables.indexOf(t) === -1 && blendTables.indexOf(t) === -1; });
       var otherTables = Array.isArray(yarn.extra_tables) ? yarn.extra_tables : [];
       function yarnPack(tables, cls, fallback) {
+        var w = window.innerWidth || 1024;
+        var cols = /yarn-pack-3/.test(cls)
+          ? (w >= 1280 ? 4 : w >= 1024 ? 3 : w >= 640 ? 2 : 1)
+          : (w >= 1024 ? 3 : 1);
+        cols = Math.max(1, Math.min(cols, tables.length));
         var sorted = tables.slice().sort(function (a, b) { return ((b.rows || []).length) - ((a.rows || []).length); });
-        var h = '<div class="yarn-pack ' + cls + '">';
+        var h = '<div class="yarn-pack cols-' + cols + '">';
         sorted.forEach(function (t) { h += yarnTableCard(t, fallback || ''); });
         return h + '</div>';
       }
@@ -779,6 +786,14 @@
   }
   window.__fmgRefreshUpdates = function () { return loadUpdates(true); };
   loadUpdates(false);
+  var yarnBucket = function () { var w = window.innerWidth || 1024; return w >= 1280 ? 4 : w >= 1024 ? 3 : w >= 640 ? 2 : 1; };
+  var lastYarnBucket = yarnBucket(), yarnResizeTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(yarnResizeTimer);
+    yarnResizeTimer = setTimeout(function () {
+      if (yarnBucket() !== lastYarnBucket) { lastYarnBucket = yarnBucket(); loadUpdates(true); }
+    }, 300);
+  });
 })();
 </script>
 <!-- ===== /Daily Updates ===== -->
