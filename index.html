@@ -508,8 +508,9 @@
       '<div class="flex items-start justify-between gap-3"><span class="inline-block rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-cyan-300 px-2.5 py-1 text-[11px] font-extrabold">' + esc(item.date || '') + '</span>' +
       '<button type="button" data-news-close aria-label="மூடு" class="shrink-0 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-lg font-bold">×</button></div>' +
       '<h3 class="text-xl sm:text-2xl font-extrabold leading-snug">' + esc(item.headline_ta || item.headline || '') + '</h3>' +
-      '<p class="text-[15px] leading-7 text-slate-700 dark:text-slate-200 whitespace-pre-line">' + esc(item.full_ta || item.summary_ta || item.summary || '') + '</p>' +
+      '<p class="text-[15px] leading-7 text-slate-700 dark:text-slate-200 whitespace-pre-line">' + esc(item.summary_ta || item.summary || '') + '</p>' +
       '<p class="text-xs text-slate-500 dark:text-slate-400">ஆதாரம்: ' + esc(item.source_name || '') + '</p>' +
+      '<p class="text-xs text-slate-500 dark:text-slate-400">இது எங்கள் சொந்த வார்த்தைகளில் சுருக்கம் மட்டும். முழு செய்தி மூல இணைப்பில் படிக்கவும்.</p>' +
       (href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white">மூல செய்தியைப் படிக்க →</a>' : '') +
       '</div></article>';
     document.body.appendChild(wrap);
@@ -707,6 +708,8 @@
         <a href="/contact.html" class="hover:underline">Contact · தொடர்பு</a>
         <a href="/privacy.html" class="hover:underline">Privacy Policy</a>
       </div>
+      <div class="pt-3">© 2026 Fabric Manager's Guide · fabricmanagersguide.com · All rights reserved.</div>
+      <div class="max-w-3xl mx-auto leading-5">Vendor பெயர், முகவரி, phone ஆகியவை பொதுவில் கிடைக்கும் தகவல்கள் மற்றும் தொழில் தொடர்புகளில் இருந்து தொகுக்கப்பட்டவை; deal செய்யும் முன் நேரடியாக சரிபார்க்கவும். செய்திகள் எங்கள் சொந்த வார்த்தைகளில் குறுகிய சுருக்கமாக மூல இணைப்புடன் மட்டும் வெளியிடப்படும். திருத்தம் / நீக்கம் / copyright குறித்து: <a class="underline font-semibold" href="https://wa.me/919585488711?text=Vanakkam%2C%20Fabric%20Manager%27s%20Guide-la%20correction%20%2F%20removal%20pathi%20pesanum" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a class="underline font-semibold" href="mailto:karthi.june27@gmail.com">karthi.june27@gmail.com</a></div>
     </div>
   </footer>
 
