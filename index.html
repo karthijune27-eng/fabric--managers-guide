@@ -443,8 +443,8 @@
 <section id="daily-updates" class="rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/90 shadow-xl shadow-slate-900/5 dark:shadow-blue-950/30 p-4 sm:p-6 space-y-4 scroll-mt-32 md:scroll-mt-24">
   <div class="flex flex-wrap items-end justify-between gap-2">
     <div>
-      <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">இன்றைய அப்டேட்</h2>
-      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">பருத்தி தொழில் செய்திகள் மற்றும் நூல் விலை நிலவரம் (GST உட்பட)</p>
+      <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">📰 திருப்பூர் செய்திகள்</h2>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">திருப்பூர் செய்திகள் சுருக்கமாக · செய்தியை அழுத்தினால் முழு விவரம் திறக்கும் · கீழே நூல் விலை நிலவரம்</p>
     </div>
     <p id="daily-updates-date" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300"></p>
   </div>
@@ -489,6 +489,41 @@
     return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" ' +
       'class="font-semibold text-blue-600 dark:text-cyan-400 hover:underline">' + esc(name) + '</a>';
   }
+
+  var newsItems = [];
+  function openNews(idx) {
+    var item = newsItems[idx]; if (!item) return;
+    var old = document.getElementById('news-modal'); if (old) old.remove();
+    var href = safeUrl(item.source_url);
+    var img = '';
+    try { var iu = new URL(String(item.image_url || '')); if (iu.protocol === 'https:') img = iu.href; } catch (e) {}
+    var wrap = document.createElement('div');
+    wrap.id = 'news-modal';
+    wrap.className = 'fixed inset-0 z-[90] flex items-end sm:items-center justify-center p-0 sm:p-4';
+    wrap.setAttribute('role','dialog'); wrap.setAttribute('aria-modal','true');
+    wrap.innerHTML = '<div data-news-close class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"></div>' +
+      '<article class="relative w-full sm:max-w-2xl max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white dark:bg-slate-900 shadow-2xl">' +
+      (img ? '<img src="' + esc(img) + '" alt="" referrerpolicy="no-referrer" class="w-full h-48 sm:h-64 object-cover" onerror="this.remove()" />' : '') +
+      '<div class="p-5 sm:p-7 space-y-3">' +
+      '<div class="flex items-start justify-between gap-3"><span class="inline-block rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-cyan-300 px-2.5 py-1 text-[11px] font-extrabold">' + esc(item.date || '') + '</span>' +
+      '<button type="button" data-news-close aria-label="மூடு" class="shrink-0 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-lg font-bold">×</button></div>' +
+      '<h3 class="text-xl sm:text-2xl font-extrabold leading-snug">' + esc(item.headline_ta || item.headline || '') + '</h3>' +
+      '<p class="text-[15px] leading-7 text-slate-700 dark:text-slate-200 whitespace-pre-line">' + esc(item.full_ta || item.summary_ta || item.summary || '') + '</p>' +
+      '<p class="text-xs text-slate-500 dark:text-slate-400">ஆதாரம்: ' + esc(item.source_name || '') + '</p>' +
+      (href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white">மூல செய்தியைப் படிக்க →</a>' : '') +
+      '</div></article>';
+    document.body.appendChild(wrap);
+    document.body.style.overflow = 'hidden';
+    function close(){ wrap.remove(); document.body.style.overflow=''; document.removeEventListener('keydown', onKey); }
+    function onKey(e){ if (e.key === 'Escape') close(); }
+    wrap.querySelectorAll('[data-news-close]').forEach(function(el){ el.addEventListener('click', close); });
+    document.addEventListener('keydown', onKey);
+    var btn = wrap.querySelector('button[data-news-close]'); if (btn) btn.focus();
+  }
+  bodyEl.addEventListener('click', function(e){
+    var card = e.target.closest('[data-news-index]');
+    if (card) openNews(Number(card.getAttribute('data-news-index')));
+  });
 
   function render(data) {
     if (dateEl) dateEl.textContent = data && data.date ? data.date : '';
@@ -553,10 +588,11 @@
 
     var news = (data && Array.isArray(data.news)) ? data.news.slice() : [];
     news.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+    newsItems = news;
     if (news.length) {
-      newsHtml += '<div class="space-y-3"><h3 class="text-base sm:text-lg font-bold">பருத்தி தொழில் செய்திகள்</h3>' +
+      newsHtml += '<div class="space-y-3"><h3 class="text-base sm:text-lg font-bold">திருப்பூர் செய்திகள்</h3>' +
         '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">';
-      news.forEach(function (item) {
+      news.forEach(function (item, idx) {
         var href = safeUrl(item.source_url);
         var img = '';
         try {
@@ -575,13 +611,9 @@
           '<span class="flex flex-wrap items-center justify-between gap-2 pt-0.5">' +
           '<span class="text-[11px] text-slate-500 dark:text-slate-400">ஆதாரம்: ' + esc(item.source_name || '') + '</span>' +
           '<span class="text-xs font-extrabold text-blue-600 dark:text-cyan-400">முழுசா படிக்க \u2192</span></span></span>';
-        var cls = 'flex sm:flex-col gap-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-2.5';
-        if (href) {
-          newsHtml += '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(item.headline_ta) + ' — முழுசா படிக்க" class="' + cls +
-            ' cursor-pointer transition hover:border-blue-400 hover:shadow-md active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-blue-500">' + inner + '</a>';
-        } else {
-          newsHtml += '<article class="' + cls + '">' + inner + '</article>';
-        }
+        var cls = 'flex sm:flex-col gap-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-2.5 text-left w-full';
+        newsHtml += '<button type="button" data-news-index="' + idx + '" aria-label="' + esc(item.headline_ta) + ' — முழுசா படிக்க" class="' + cls +
+          ' cursor-pointer transition hover:border-blue-400 hover:shadow-md active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-blue-500">' + inner + '</button>';
       });
       newsHtml += '</div></div>';
     }
