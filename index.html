@@ -1170,7 +1170,7 @@ main#top{padding-bottom:180px!important}
       if (a) fmgTrack(a.getAttribute('data-track'), { section: a.getAttribute('data-track-section') || '' });
     });
     function slugify(v) { return String(v || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'vendor'; }
-    function vendorPageHref(it) { return '/' + slugify(it.category) + '/' + slugify(it.name) + '-' + slugify(it.id) + '/'; }
+    const FMG_SLUG_OVERRIDES={"gc_d2": "/dyeing/dgk-dyeing-gc-d2/", "gc_d4": "/dyeing/armstrong-dyeing-gc-d4/", "gc_d7": "/dyeing/allwin-process-gc-d7/", "gc_r2": "/rotary-printing/amass-rotary-hi-look-gc-r2/", "gc_r4": "/rotary-printing/coral-printing-gc-r4/", "gc_sp1": "/spinning-mills/akshara-spinning-mills-gc-sp1/", "gc_sp2": "/spinning-mills/prabhu-spinning-mills-gc-sp2/", "gc_oe7": "/oe-yarn-mills/a-j-poly-yarn-polyester-cone-winding-gc-oe7/", "gc_b3": "/bleaching-units/saraswathi-bleaching-gc-b3/", "gc_b4": "/bleaching-units/vetrivel-bleaching-gc-b4/", "gc_k16": "/knitting/aswin-knits-gc-k16/", "gc_k18": "/knitting/ambigai-knits-gc-k18/", "gc_k19": "/knitting/knit-gallery-palladam-gc-k19/", "gc_k24": "/oe-knitting/jeeve-yes-textiles-lycra-24-gg-oe-gc-k24/", "gc_k34": "/knitting/ofx-global-polar-fleece-gc-k34/", "gc_k39": "/knitting/subhalakshmi-rib-knitting-gc-k39/", "gc_c9": "/compacting/sabari-raising-gc-c9/", "gc_yd2": "/yarn-dyeing/amman-yarn-dyeing-bhavani-gc-yd2/", "gc_rm5": "/knitting/kak-clothing-gc-rm5/", "gc_rm6": "/readymade-suppliers-cotton/tiruppur-gaada-clothings-gc-rm6/", "tg_5": "/knitting/arun-knitting-mills-tg-5/", "tg_9": "/knitting/blossom-knit-tg-9/", "tg_26": "/knitting/gugan-knitwears-p-ltd-tg-26/", "tg_28": "/knitting/isha-texmach-india-p-ltd-tg-28/", "tg_77": "/knitting/fab-tech-int-l-tg-77/", "tg_99": "/dyeing/allwyn-tex-p-ltd-head-tg-99/", "tg_116": "/dyeing/dowin-processing-mill-tg-116/", "tg_125": "/dyeing/jaihind-dyeing-oeko-tex-tg-125/", "tg_137": "/dyeing/s-s-m-dyeing-tg-137/", "tg_143": "/dyeing/shree-guru-process-pvt-ltd-tg-143/", "tg_174": "/bleaching-units/golden-bleaching-tg-174/", "tg_191": "/rotary-printing/jai-bharath-rotary-printerss-tg-191/", "tg_193": "/rotary-printing/poppys-rotary-printing-tg-193/", "tg_203": "/chest-printing/prince-print-tech-tg-203/", "tg_209": "/chest-printing/c-k-screen-prints-tg-209/", "tg_245": "/compacting/sri-brindhaa-knit-finishers-tg-245/", "jd_3": "/readymade-suppliers-cotton/thugil-fabrics-thugil-impex-jd-3/", "jd_88": "/dyeing/tirupur-city-colours-jd-88/", "woven_113": "/woven-suppliers/uma-yarns-fibres-woven-113/"}; function vendorPageHref(it) { return FMG_SLUG_OVERRIDES[it.id] || ('/' + slugify(it.category) + '/' + slugify(it.name) + '-' + slugify(it.id) + '/'); }
     function reportHref(it) { return 'https://wa.me/' + FMG_WHATSAPP + '?text=' + encodeURIComponent("வணக்கம், Fabric Manager's Guide பட்டியல் குறித்து தெரிவிக்கிறேன்: " + it.name + ' (' + it.category + '). தவறான எண் / திருத்தம் / நீக்கம்: '); }
     function claimHref(it) { return 'https://wa.me/' + FMG_WHATSAPP + '?text=' + encodeURIComponent("வணக்கம், இது எங்கள் நிறுவனம்: " + it.name + ' (' + it.category + "). Fabric Manager's Guide பட்டியலில் உரிமை கோர விரும்புகிறேன். விவரங்களை உறுதி செய்கிறேன்."); }
     const FMG_AREAS = ['15 Velampalayam','Velampalayam','Veerapandi','Palladam Road','Avinashi Road','Kangayam Road','Mangalam Road','Dharapuram Road','Kongu Main Road','College Road','PN Road','SIDCO','Mudalipalayam','Anupparpalayam','Angeripalayam','Karuvampalayam','Andipalayam','Pooluvapatti','Chettipalayam','Ganapathipalayam','Chinnakarai','Karaipudur','Uthukuli','Periyapalayam','Perumanallur','Nallur','Iduvai','Semmipalayam','Kaniyampoondi','Boyampalayam','Sultanpet','Thanneer Pandal','Binny Compound','Kunnathur','Somanur','Avinashi','Palladam','Kangayam','Dharapuram','Udumalaipettai','Coimbatore','Erode'];
@@ -1258,7 +1258,7 @@ main#top{padding-bottom:180px!important}
     }
 
     function copySingle(txt, label) {
-      navigator.clipboard?.writeText(txt).then(() => showToast(`Copied ${label}`)).catch(() => showToast(txt));
+      (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(() => showToast(`Copied ${label}`)).catch(() => showToast(txt));
     }
 
     // --- Section Grid (No total vendor counts shown!) ---
@@ -1316,7 +1316,7 @@ main#top{padding-bottom:180px!important}
       const text = `${it.name || ''} ${it.notes || ''}`;
       const segs = [];
       const push = (gg, diaText) => {
-        const nums = String(diaText || '').match(/\d+/g)?.map(Number).filter(n => n >= 8 && n <= 72) || [];
+        const nums = String(diaText || '').(match(/\d+/g)||[]).map(Number).filter(n => n >= 8 && n <= 72) || [];
         const isRange = /[-–]/.test(String(diaText || '')) && nums.length >= 2;
         segs.push({ gg: gg || '', dias: nums, min: nums.length ? Math.min(...nums) : 0, max: nums.length ? Math.max(...nums) : 0, range: isRange });
       };
@@ -1531,7 +1531,7 @@ main#top{padding-bottom:180px!important}
         dotEl.style.background = '#f59e0b';
       } else if (state.activeSection) {
         titleEl.textContent = q.length >= 2 ? `${state.activeSection} — "${q}"` : state.activeSection;
-        dotEl.style.background = CAT_META[state.activeSection]?.color || '#3b82f6';
+        dotEl.style.background = (CAT_META[state.activeSection]||{}).color || '#3b82f6';
       } else {
         titleEl.textContent = `Search: "${q}"`;
         dotEl.style.background = '#3b82f6';
@@ -2766,8 +2766,8 @@ function topicGuess(q,E){
     [['vendor','unit','mill','supplier'],'vendors (search-la peru/idam/phone/28GG type pannunga)']
   ];
   for(var i=0;i<topics.length;i++){for(var j=0;j<topics[i][0].length;j++){if(q.indexOf(topics[i][0][j])>-1)
-    return pick(E,'Indha kelvi '+topics[i][1]+' pathi pola irukku 😊 Konjam detail-a kelunga — eg fabric type, GSM, count, illa enna problem nu sonna, exact-a reply panren. Study Guide-layum 23 chapters irukku: guide.html',
-                   'Indha kelvi '+topics[i][1]+' pathi pola irukku 😊 Konjam detail-a kelunga — eg fabric type, GSM, count, illa enna problem nu sonna, exact-a reply panren. Study Guide-layum 23 chapters irukku: guide.html');}}
+    return pick(E,'Indha kelvi '+topics[i][1]+' pathi pola irukku 😊 Konjam detail-a kelunga — eg fabric type, GSM, count, illa enna problem nu sonna, exact-a reply panren. Study Guide-layum 34 chapters irukku: guide.html',
+                   'Indha kelvi '+topics[i][1]+' pathi pola irukku 😊 Konjam detail-a kelunga — eg fabric type, GSM, count, illa enna problem nu sonna, exact-a reply panren. Study Guide-layum 34 chapters irukku: guide.html');}}
   return null;
 }
 
@@ -2824,7 +2824,7 @@ async function answer(raw){
   if(has(q,'quality','qc','check','defect','inspection'))
     return pick(E,'Stage-wise QC: yarn (count/CSP) → grey (GSM, width, defects) → dyed (shade, fastness, shrinkage) → cutting → sewing (SPI, measurement) → final AQL. Study Guide-la detail irukku ✅','Stage-wise QC: yarn (count/CSP) → grey (GSM, width, defects) → dyed (shade, fastness, shrinkage) → cutting → sewing (SPI, measurement) → final AQL. Study Guide-la detail irukku ✅');
   if(has(q,'guide','study','padikka','formula','material','book'))
-    return pick(E,'Open the Study Guide (guide.html) — 23 chapters: fibres to synthetics, formulas, 4-point, dyeing, printing, vendor management. 📚','Study Guide open pannunga (guide.html) — 23 chapters: fibres to synthetics, formulas, 4-point, dyeing, printing, vendor management ellame 📚');
+    return pick(E,'Open the Study Guide (guide.html) — 34 chapters: fibres to synthetics, formulas, 4-point, dyeing, printing, vendor management. 📚','Study Guide open pannunga (guide.html) — 34 chapters: fibres to synthetics, formulas, 4-point, dyeing, printing, vendor management ellame 📚');
   if(has(q,'sponsor','advertise','vilambaram','ad podu','featured listing'))
     return pick(E,'For sponsor/advertising, tap the WhatsApp button in the sponsor slot on this page. 📣','Sponsor/ad-ku indha page sponsor slot-la irukkura WhatsApp button tap pannunga 📣');
   if(has(q,'emergency','police','hospital','fire','essentials','mukkiya number','ambulance'))
