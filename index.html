@@ -299,6 +299,15 @@ main#top{padding-bottom:180px!important}
  body{padding-bottom:150px!important}
 }
 </style>
+
+<style id="fmg-askai-fix-20261228">
+#askai-btn{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+@media (max-width:767px){
+ #askai-btn{bottom:68px!important;right:8px!important;padding:8px 12px!important;font-size:12px!important;line-height:1.2}
+ #askai-panel{right:8px!important;left:8px!important;width:auto!important;max-width:none!important;bottom:118px!important;max-height:calc(100vh - 150px)!important}
+ #askai-input{background:#fff!important;color:#0f172a!important;-webkit-text-fill-color:#0f172a!important;font-size:16px!important}
+}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 min-h-screen transition-colors duration-300">
 
@@ -2343,7 +2352,7 @@ html.dark #askai-input:focus{background:#ffffff!important;background-color:#ffff
 html.dark #askai-input:-webkit-autofill{-webkit-text-fill-color:#0f172a!important;color:#0f172a!important;box-shadow:0 0 0 40px #ffffff inset!important}
 @media (prefers-reduced-motion:reduce){#askai-btn,#askai-panel.open,.askai-msg{animation:none}}
 </style>
-<button id="askai-btn" type="button" aria-haspopup="dialog">✨ Ask AI · கேளுங்கள்</button>
+<button id="askai-btn" type="button" aria-haspopup="dialog">✨ Ask AI</button>
 <div id="askai-panel" role="dialog" aria-label="Ask AI · FMG Assistant">
   <div id="askai-head"><button id="askai-close" type="button" aria-label="Close">×</button><b>✨ Ask AI</b><small><span class="askai-dot"></span>FMG Assistant · திருப்பூர் ஜவுளி கேள்விகளைக் கேளுங்கள் 🧶</small></div>
   <div id="askai-msgs"></div>
