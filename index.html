@@ -2081,6 +2081,20 @@ async function yarnAnswer(q,E){
       });
       return t.title+' — '+(E?(t.note_en||t.note_ta||''):(t.note_ta||''))+'\n'+lines.join('\n')+pick(E,'\nFull separate table is in Yarn Rates below News. Confirm today’s rate before buying.','\nFull thani table News-ku keela Yarn Rates-la irukku. Vaangum munnadi innaiya rate confirm pannunga.');
     }
+    var shadeNames=['all colours','all colors','navy melange','grey melange','gray melange','andhra melange','white melange','bleach white','half white','steel grey','steel gray','cora','charcoal','black','navy'];
+    var shadeHit=shadeNames.filter(function(sn){return q.indexOf(sn)>-1;})[0];
+    if(shadeHit&&has(q,'rate','price','vilai','yarn','oe','colour','color','shade','melange')){
+      var shadeTable=added.filter(function(t){return /^recycled colour shades/i.test(t.title);})[0];
+      if(shadeTable){
+        var want=shadeHit.replace('gray','grey').replace('all colors','all colours');
+        var srow=(shadeTable.rows||[]).filter(function(r){return r.label.toLowerCase().indexOf(want)>-1;})[0];
+        if(srow){
+          var sci=count?(shadeTable.columns||[]).indexOf(count):-1;
+          var sval=sci>-1&&srow.values[sci]!=null?count+' ₹'+srow.values[sci]+'/kg':(shadeTable.columns||[]).map(function(c,i){return c+' ₹'+srow.values[i];}).join(' · ')+'/kg';
+          return pick(E,'Recycled Colour Shades (Dec 2026, ₹/kg, GST extra): ','Recycled Colour Shades (Dec 2026, ₹/kg, GST extra): ')+srow.label+' — '+sval+pick(E,'\nFull shade table is in OE Yarn section in Yarn Rates. Confirm rate at time of order.','\nFull shade table Yarn Rates-la OE Yarn section-la irukku. Order time-la rate confirm pannunga.');
+        }
+      }
+    }
     if(has(q,'pima')&&!has(q,'supima')){
       var pimaAns=addedAnswer(added.filter(function(t){return /^pima cotton/i.test(t.title);})[0]);
       if(pimaAns)return pimaAns;
@@ -2124,7 +2138,11 @@ async function yarnAnswer(q,E){
     }
     var addedHit=null;
     if(added.length&&(has(q,'oe','melange','recycled','platinum')||q.indexOf('oe ')===0)){
-      if(has(q,'recycled')||has(q,'colour','color'))addedHit=added.filter(function(t){return /recycled/i.test(t.title);})[0];
+      if(has(q,'recycled')||has(q,'colour','color')){
+        var recTables=added.filter(function(t){return /recycled/i.test(t.title);});
+        if(recTables.length>1)return recTables.map(function(t){return addedAnswer(t);}).join('\n\n');
+        addedHit=recTables[0];
+      }
       else if(has(q,'melange'))addedHit=added.filter(function(t){return /^melange/i.test(t.title);})[0];
       else addedHit=added.filter(function(t){return /cotton oe/i.test(t.title);})[0];
     }

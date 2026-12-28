@@ -292,6 +292,116 @@
         "section": "oe"
       },
       {
+        "title": "Recycled Colour Shades — December 2026",
+        "section": "oe",
+        "note_ta": "₹/kg · December 2026 · GST extra · order time-la rate confirm pannunga",
+        "note_en": "₹/kg · December 2026 · GST extra · confirm rate at time of order",
+        "label_head": "Shade",
+        "columns": [
+          "20s",
+          "24s",
+          "28s"
+        ],
+        "rows": [
+          {
+            "label": "Black",
+            "values": [
+              185,
+              200,
+              215
+            ]
+          },
+          {
+            "label": "Navy",
+            "values": [
+              185,
+              200,
+              215
+            ]
+          },
+          {
+            "label": "Navy Melange",
+            "values": [
+              185,
+              200,
+              215
+            ]
+          },
+          {
+            "label": "Grey Melange",
+            "values": [
+              190,
+              205,
+              220
+            ]
+          },
+          {
+            "label": "Andhra Melange",
+            "values": [
+              195,
+              210,
+              225
+            ]
+          },
+          {
+            "label": "Charcoal",
+            "values": [
+              185,
+              200,
+              215
+            ]
+          },
+          {
+            "label": "White Melange",
+            "values": [
+              200,
+              210,
+              230
+            ]
+          },
+          {
+            "label": "Bleach White",
+            "values": [
+              215,
+              225,
+              235
+            ]
+          },
+          {
+            "label": "Half White",
+            "values": [
+              220,
+              230,
+              240
+            ]
+          },
+          {
+            "label": "Cora (Raw White)",
+            "values": [
+              220,
+              230,
+              240
+            ]
+          },
+          {
+            "label": "Steel Grey",
+            "values": [
+              190,
+              205,
+              220
+            ]
+          },
+          {
+            "label": "All Colours — Special Price",
+            "values": [
+              225,
+              240,
+              255
+            ]
+          }
+        ]
+      },
+      {
         "title": "Poly-Cotton Blends — 21 Dec 2026 update",
         "section": "blend",
         "note_ta": "₹/kg, ex-mill + GST · December 2026 (21 Dec update) · rate maaralam, order munnadi confirm pannunga",
