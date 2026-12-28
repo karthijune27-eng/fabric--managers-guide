@@ -3,7 +3,7 @@
 <head><!-- Google Analytics 4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-2KKTWQBQ70"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2KKTWQBQ70');</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self' data:; connect-src 'self' https://site.api.espn.com https://static.cricinfo.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://*.google.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self' data:; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://*.google.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Fabric Manager's Guide — Tirupur Textile Directory</title>
   <meta name="description" content="திருப்பூர் textile directory — 1,519+ knitting, dyeing, compacting, printing vendors, தினமும் வேலைவாய்ப்பு, நூல் விலை, செய்திகள், முக்கிய எண்கள்." />
@@ -472,14 +472,13 @@
     </div>
 
 
-<!-- ===== Cricket live score (source credited; scores are facts only) ===== -->
+<!-- ===== Cricket live score links (no feed data copied; scores open on source site) ===== -->
 <section id="cricket-live" class="rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/90 shadow-xl shadow-slate-900/5 dark:shadow-blue-950/30 p-4 sm:p-6 space-y-3">
   <div class="flex flex-wrap items-end justify-between gap-2">
     <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">🏏 கிரிக்கெட் நேரடி ஸ்கோர்</h2>
     <p id="cricket-updated" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300"></p>
   </div>
-
-  <div id="cricket-ticker" class="overflow-hidden rounded-xl bg-slate-900 dark:bg-slate-950 text-white" style="display:none">
+  <div id="cricket-ticker" class="overflow-hidden rounded-xl bg-slate-900 dark:bg-slate-950 text-white">
     <div id="cricket-ticker-track" class="whitespace-nowrap py-2 text-[13px] font-bold"></div>
   </div>
   <style>
@@ -518,163 +517,49 @@
       </svg>
     </div>
     <div class="flex-1 min-w-0">
-  <div id="cricket-body" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-    <p class="text-sm text-slate-500 dark:text-slate-400">ஸ்கோர் ஏற்றப்படுகிறது…</p>
-  </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <a href="https://www.cricbuzz.com/cricket-match/live-scores" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 p-4 hover:shadow-lg transition">
+          <p class="font-extrabold text-emerald-800 dark:text-emerald-200">🏏 Cricbuzz</p>
+          <p id="cricket-link-cricbuzz" class="text-sm text-slate-600 dark:text-slate-300 mt-1"></p>
+        </a>
+        <a href="https://www.espncricinfo.com/live-cricket-score" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 p-4 hover:shadow-lg transition">
+          <p class="font-extrabold text-blue-800 dark:text-blue-200">🏏 ESPNcricinfo</p>
+          <p id="cricket-link-espn" class="text-sm text-slate-600 dark:text-slate-300 mt-1"></p>
+        </a>
+      </div>
+      <p id="cricket-note" class="text-xs text-slate-500 dark:text-slate-400 mt-3"></p>
     </div>
   </div>
-  <p class="text-[11px] text-slate-500 dark:text-slate-400"><span id="cricket-source-label">ஆதாரம்</span>: <a class="font-bold text-blue-600 dark:text-cyan-400 underline" href="http://www.cricinfo.com" target="_blank" rel="noopener noreferrer">ESPNcricinfo</a> · <a class="font-bold text-blue-600 dark:text-cyan-400 underline" href="https://www.cricbuzz.com/cricket-match/live-scores" target="_blank" rel="noopener noreferrer">Cricbuzz</a></p>
 </section>
 <script>
 (function () {
-  var bodyEl = document.getElementById('cricket-body');
-  var updEl = document.getElementById('cricket-updated');
-  var srcEl = document.getElementById('cricket-source-label');
-  if (!bodyEl) return;
   var L = {
-    ta:{live:'நேரடி',up:'வரவிருக்கும் போட்டி',res:'முடிவு',src:'ஆதாரம்',upd:'புதுப்பிக்கப்பட்டது',none:'இப்போது நேரடி போட்டி இல்லை. வரவிருக்கும் போட்டிகள் விரைவில் இங்கே தெரியும்.',fail:'ஸ்கோர் இப்போது கிடைக்கவில்லை. மேலே உள்ள இணைப்பில் நேரடி ஸ்கோர் பார்க்கவும்.'},
-    en:{live:'LIVE',up:'Upcoming',res:'Result',src:'Source',upd:'Updated',none:'No live match right now. Upcoming matches will appear here.',fail:'Score is not available right now. Use the link above for live scores.'},
-    hi:{live:'लाइव',up:'आगामी मैच',res:'परिणाम',src:'स्रोत',upd:'अपडेट किया गया',none:'अभी कोई लाइव मैच नहीं है। आगामी मैच यहाँ दिखेंगे।',fail:'स्कोर अभी उपलब्ध नहीं है। लाइव स्कोर के लिए ऊपर का लिंक देखें।'},
-    te:{live:'లైవ్',up:'రాబోయే మ్యాచ్',res:'ఫలితం',src:'మూలం',upd:'నవీకరించబడింది',none:'ప్రస్తుతం లైవ్ మ్యాచ్ లేదు. రాబోయే మ్యాచ్‌లు ఇక్కడ కనిపిస్తాయి.',fail:'స్కోర్ ప్రస్తుతం అందుబాటులో లేదు. లైవ్ స్కోర్ కోసం పైన ఉన్న లింక్ చూడండి.'},
-    kn:{live:'ಲೈವ್',up:'ಮುಂಬರುವ ಪಂದ್ಯ',res:'ಫಲಿತಾಂಶ',src:'ಮೂಲ',upd:'ನವೀಕರಿಸಲಾಗಿದೆ',none:'ಈಗ ಲೈವ್ ಪಂದ್ಯವಿಲ್ಲ. ಮುಂಬರುವ ಪಂದ್ಯಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.',fail:'ಸ್ಕೋರ್ ಈಗ ಲಭ್ಯವಿಲ್ಲ. ಲೈವ್ ಸ್ಕೋರ್‌ಗಾಗಿ ಮೇಲಿನ ಲಿಂಕ್ ನೋಡಿ.'},
-    ml:{live:'ലൈവ്',up:'വരാനിരിക്കുന്ന മത്സരം',res:'ഫലം',src:'ഉറവിടം',upd:'അപ്‌ഡേറ്റ് ചെയ്തു',none:'ഇപ്പോൾ ലൈവ് മത്സരമില്ല. വരാനിരിക്കുന്ന മത്സരങ്ങൾ ഇവിടെ കാണാം.',fail:'സ്കോർ ഇപ്പോൾ ലഭ്യമല്ല. ലൈവ് സ്കോറിന് മുകളിലെ ലിങ്ക് കാണുക.'}
+    ta:{pill:'நேரடி இணைப்பு',tick:'நேரடி கிரிக்கெட் ஸ்கோர் பார்க்க Cricbuzz அல்லது ESPNcricinfo இணைப்பை அழுத்தவும்',link:'நேரடி ஸ்கோர் பார்க்க அழுத்தவும் →',note:'ஸ்கோர் அவர்களின் இணையதளத்தில் திறக்கும்; அங்கே நேரடி ஸ்கோர் தானாகப் புதுப்பிக்கும்.'},
+    en:{pill:'Live link',tick:'Tap the Cricbuzz or ESPNcricinfo link to watch live cricket scores',link:'Tap to watch live scores →',note:'Scores open on their website, where live scores update automatically.'},
+    hi:{pill:'लाइव लिंक',tick:'लाइव क्रिकेट स्कोर देखने के लिए Cricbuzz या ESPNcricinfo लिंक दबाएँ',link:'लाइव स्कोर देखने के लिए दबाएँ →',note:'स्कोर उनकी वेबसाइट पर खुलेगा, जहाँ लाइव स्कोर अपने आप अपडेट होता है।'},
+    te:{pill:'లైవ్ లింక్',tick:'లైవ్ క్రికెట్ స్కోర్ చూడటానికి Cricbuzz లేదా ESPNcricinfo లింక్ నొక్కండి',link:'లైవ్ స్కోర్ చూడటానికి నొక్కండి →',note:'స్కోర్ వారి వెబ్‌సైట్‌లో తెరుచుకుంటుంది; అక్కడ లైవ్ స్కోర్ ఆటోమేటిక్‌గా నవీకరించబడుతుంది.'},
+    kn:{pill:'ಲೈವ್ ಲಿಂಕ್',tick:'ಲೈವ್ ಕ್ರಿಕೆಟ್ ಸ್ಕೋರ್ ನೋಡಲು Cricbuzz ಅಥವಾ ESPNcricinfo ಲಿಂಕ್ ಒತ್ತಿರಿ',link:'ಲೈವ್ ಸ್ಕೋರ್ ನೋಡಲು ಒತ್ತಿರಿ →',note:'ಸ್ಕೋರ್ ಅವರ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ; ಅಲ್ಲಿ ಲೈವ್ ಸ್ಕೋರ್ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನವೀಕರಿಸುತ್ತದೆ.'},
+    ml:{pill:'ലൈവ് ലിങ്ക്',tick:'ലൈവ് ക്രിക്കറ്റ് സ്കോർ കാണാൻ Cricbuzz അല്ലെങ്കിൽ ESPNcricinfo ലിങ്ക് അമർത്തുക',link:'ലൈവ് സ്കോർ കാണാൻ അമർത്തുക →',note:'സ്കോർ അവരുടെ വെബ്‌സൈറ്റിൽ തുറക്കും; അവിടെ ലൈവ് സ്കോർ സ്വയം അപ്‌ഡേറ്റ് ആകും.'}
   };
   function lang(){ try { var v = localStorage.getItem('fmg_lang') || 'ta'; return L[v] ? v : 'ta'; } catch(e){ return 'ta'; } }
-  function esc(x){ return String(x == null ? '' : x).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function isIndia(t){ return /\bindia\b/i.test(t || ''); }
-  function collect(node, league, out, depth){
-    if (!node || depth > 8 || out.length > 80) return;
-    if (Array.isArray(node)) { node.forEach(function(n){ collect(n, league, out, depth+1); }); return; }
-    if (typeof node !== 'object') return;
-    var lg = node.name && (node.events || node.slug) ? node.name : league;
-    if (Array.isArray(node.competitions) && node.competitions[0] && Array.isArray(node.competitions[0].competitors)) {
-      out.push({ ev: node, league: league || '' });
-      return;
-    }
-    Object.keys(node).forEach(function(k){
-      if (k === 'links' || k === 'athletes' || k === 'roster') return;
-      collect(node[k], lg, out, depth+1);
-    });
-  }
-  function parseEspn(data){
-    var raw = []; collect(data, '', raw, 0);
-    var seen = {}, matches = [];
-    raw.forEach(function(r){
-      var ev = r.ev, comp = ev.competitions[0];
-      var st = (comp.status && comp.status.type) || (ev.status && ev.status.type) || {};
-      var teams = comp.competitors.map(function(c){
-        var t = c.team || {};
-        return { name: t.displayName || t.shortDisplayName || t.name || t.abbreviation || '', score: c.score == null ? '' : String(c.score) };
-      }).filter(function(t){ return t.name; });
-      if (teams.length < 2) return;
-      var key = String(ev.id || (teams[0].name + '|' + teams[1].name + '|' + (ev.date || '')));
-      if (seen[key]) return; seen[key] = 1;
-      var detail = st.detail || st.shortDetail || st.description || (comp.status && comp.status.summary) || (ev.status && ev.status.summary) || '';
-      matches.push({ league: r.league, teams: teams, state: st.state || '', detail: detail, date: ev.date || '' });
-    });
-    return matches;
-  }
-  function parseRss(text){
-    var doc = new DOMParser().parseFromString(text, 'text/xml');
-    var items = doc.querySelectorAll('item'), matches = [];
-    items.forEach(function(it){
-      var title = (it.querySelector('title') || {}).textContent || '';
-      var link = (it.querySelector('link') || {}).textContent || '';
-      title = title.trim(); if (!title) return;
-      var parts = title.split(/\s+v\s+/);
-      matches.push({ league:'', rssTitle:title, link:link.trim(),
-        teams: parts.length === 2 ? [{name:parts[0].trim(),score:''},{name:parts[1].trim(),score:''}] : [{name:title,score:''}],
-        state: title.indexOf('*') !== -1 ? 'in' : 'pre', detail:'', date:'' });
-    });
-    return matches;
-  }
-  function sortMatches(ms){
-    var rank = { 'in':0, 'pre':1, 'post':2 };
-    return ms.sort(function(a,b){
-      var ai = isIndia(a.teams.map(function(t){return t.name;}).join(' ')) ? 0 : 1;
-      var bi = isIndia(b.teams.map(function(t){return t.name;}).join(' ')) ? 0 : 1;
-      if (ai !== bi) return ai - bi;
-      var ar = rank[a.state] == null ? 1 : rank[a.state], br = rank[b.state] == null ? 1 : rank[b.state];
-      if (ar !== br) return ar - br;
-      return String(a.date).localeCompare(String(b.date));
-    });
-  }
-  function render(matches){
+  function render(){
     var t = L[lang()];
-    if (srcEl) srcEl.textContent = t.src;
-    matches = sortMatches(matches).slice(0, 6);
-    if (!matches.length) {
-      bodyEl.innerHTML = '<p class="text-sm text-slate-500 dark:text-slate-400">' + esc(t.none) + '</p>';
-      return false;
-    }
-    var anyLive = false;
-    bodyEl.innerHTML = matches.map(function(m){
-      var live = m.state === 'in'; if (live) anyLive = true;
-      var badge = live
-        ? '<span class="inline-flex items-center gap-1 rounded-full bg-red-600 px-2 py-0.5 text-[11px] font-extrabold text-white"><span class="inline-block h-1.5 w-1.5 rounded-full bg-white animate-pulse"></span>' + esc(t.live) + '</span>'
-        : '<span class="inline-block rounded-full bg-slate-200 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-extrabold text-slate-600 dark:text-slate-300">' + esc(m.state === 'post' ? t.res : t.up) + '</span>';
-      var rows = m.rssTitle
-        ? '<p class="font-bold leading-snug text-[14px]">' + esc(m.rssTitle) + '</p>'
-        : m.teams.map(function(tm){
-            return '<p class="flex items-baseline justify-between gap-2"><span class="font-bold text-[14px]">' + esc(tm.name) + '</span><span class="font-extrabold text-[14px] whitespace-nowrap">' + esc(tm.score) + '</span></p>';
-          }).join('');
-      var when = '';
-      if (m.state === 'pre' && m.date) {
-        try { when = new Date(m.date).toLocaleString('en-IN', { timeZone:'Asia/Kolkata', day:'numeric', month:'short', hour:'numeric', minute:'2-digit' }) + ' IST'; } catch(e){}
-      }
-      var sub = [m.league, when, m.detail].filter(Boolean).join(' · ');
-      return '<div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-3 space-y-1.5">' +
-        '<p class="flex items-center justify-between gap-2">' + badge + '</p>' + rows +
-        (sub ? '<p class="text-[12px] leading-relaxed text-slate-500 dark:text-slate-400">' + esc(sub) + '</p>' : '') + '</div>';
-    }).join('');
-    var tick = document.getElementById('cricket-ticker');
+    var pill = document.getElementById('cricket-updated'); if (pill) pill.textContent = '🏏 ' + t.pill;
     var track = document.getElementById('cricket-ticker-track');
-    if (tick && track) {
-      var line = matches.map(function(m){
-        var head = (m.state === 'in' ? '🔴 ' + t.live + '  ' : '');
-        if (m.rssTitle) return head + m.rssTitle;
-        return head + m.teams.map(function(tm){ return tm.name + (tm.score ? ' ' + tm.score : ''); }).join('  v  ') + (m.detail ? ' — ' + m.detail : '');
-      }).join('   🏏   ');
-      track.textContent = '🏏  ' + line + '   ·   ' + t.src + ': ESPNcricinfo   🏏   ' + line + '   ·   ' + t.src + ': ESPNcricinfo';
-      tick.style.display = '';
-      tick.ontouchstart = function(){ tick.classList.add('ca-paused'); };
-      tick.ontouchend = function(){ setTimeout(function(){ tick.classList.remove('ca-paused'); }, 2500); };
-    }
-    if (updEl) updEl.textContent = t.upd + ' ' + new Date().toLocaleTimeString('en-IN', { timeZone:'Asia/Kolkata', hour:'numeric', minute:'2-digit', second:'2-digit' }) + ' IST';
-    return anyLive;
+    if (track) track.textContent = '🏏  ' + t.tick + '   ·   🏏  ' + t.tick;
+    var a = document.getElementById('cricket-link-cricbuzz'); if (a) a.textContent = t.link;
+    var b = document.getElementById('cricket-link-espn'); if (b) b.textContent = t.link;
+    var n = document.getElementById('cricket-note'); if (n) n.textContent = t.note;
   }
-  function fail(){
-    var t = L[lang()];
-    if (srcEl) srcEl.textContent = t.src;
-    bodyEl.innerHTML = '<p class="text-sm text-slate-500 dark:text-slate-400">' + esc(t.fail) + '</p>';
+  var tick = document.getElementById('cricket-ticker');
+  if (tick) {
+    tick.ontouchstart = function(){ tick.classList.add('ca-paused'); };
+    tick.ontouchend = function(){ setTimeout(function(){ tick.classList.remove('ca-paused'); }, 2500); };
   }
-  var timer = null;
-  function schedule(ms){ if (timer) clearTimeout(timer); timer = setTimeout(load, ms); }
-  function load(){
-    if (document.hidden) { schedule(60000); return; }
-    fetch('https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel?_=' + Date.now(), { cache:'no-store' })
-      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function(data){
-        var ms = parseEspn(data);
-        if (!ms.length) throw new Error('empty');
-        schedule(render(ms) ? 30000 : 300000);
-      })
-      .catch(function(){
-        fetch('https://static.cricinfo.com/rss/livescores.xml?_=' + Date.now(), { cache:'no-store' })
-          .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-          .then(function(text){
-            var ms = parseRss(text);
-            if (!ms.length) throw new Error('empty');
-            schedule(render(ms) ? 30000 : 300000);
-          })
-          .catch(function(){ fail(); schedule(300000); });
-      });
-  }
-  load();
-  document.addEventListener('visibilitychange', function(){ if (!document.hidden) load(); });
+  render();
+  setInterval(render, 30000);
 })();
 </script>
-
 <!-- ===== Daily Updates: insert this whole block after the hero </section> ===== -->
 <section id="daily-updates" class="rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/90 shadow-xl shadow-slate-900/5 dark:shadow-blue-950/30 p-4 sm:p-6 space-y-4 scroll-mt-32 md:scroll-mt-24">
   <div class="flex flex-wrap items-end justify-between gap-2">
