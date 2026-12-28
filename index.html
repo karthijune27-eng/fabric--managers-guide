@@ -551,6 +551,7 @@ footer a{max-width:100%;white-space:normal!important;overflow-wrap:break-word}
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 text-xs font-bold">வரிசை · Sort <select id="sort-select" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs font-bold"><option value="az">A–Z</option><option value="za">Z–A</option></select></label>
             <button id="btn-phone-only" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-emerald-400 transition">
               <i data-lucide="phone-call" class="w-3.5 h-3.5 text-emerald-500"></i> Direct Phone Only
             </button>
@@ -1221,7 +1222,7 @@ footer a{max-width:100%;white-space:normal!important;overflow-wrap:break-word}
       knitGG: '',
       knitDIA: '',
       knitType: '', wovenTab: '', wovenDistrict: '',
-      area: '',
+      area: '', sort: 'az',
       page: 1,
     };
 
@@ -1269,7 +1270,7 @@ footer a{max-width:100%;white-space:normal!important;overflow-wrap:break-word}
       var sel = document.getElementById('area-select');
       if (!wrap || !sel) return;
       var large = ['Knitting','Dyeing','Compacting','Chest Printing','Yarn Merchants','Embroidery'];
-      if (!state.activeSection || large.indexOf(state.activeSection) === -1 || state.savedOnly) { wrap.classList.add('hidden'); return; }
+      if (!state.activeSection || state.savedOnly) { wrap.classList.add('hidden'); return; }
       var counts = {};
       allListings().filter(function (it) { return it.category === state.activeSection; }).forEach(function (it) { var a = vendorArea(it); if (a) counts[a] = (counts[a] || 0) + 1; });
       var areas = Object.keys(counts).filter(function (a) { return counts[a] >= 2 || a === state.area; }).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); });
@@ -1419,7 +1420,7 @@ footer a{max-width:100%;white-space:normal!important;overflow-wrap:break-word}
       if (it && typeof it === 'object') knitTypeCache.set(it, result);
       return result;
     }
-    let knitFilterOpen = window.innerWidth >= 768;
+    let knitFilterOpen = true;
     function knitSelectionSummary() {
       const parts = [state.knitGG ? state.knitGG + 'GG' : 'All GG', state.knitDIA ? 'DIA ' + state.knitDIA : 'All DIA', state.knitType || 'All Types'];
       return parts.join(' · ');
@@ -1480,7 +1481,7 @@ footer a{max-width:100%;white-space:normal!important;overflow-wrap:break-word}
       ggWrap.innerHTML = [{ key: '', label: 'All GG', n: knits.filter(it => knitMatch(it, '', state.knitDIA, state.knitType)).length },
       ...KNIT_GGS.map(g => ({ key: g, label: g + 'GG', n: knits.filter(it => knitMatch(it, g, state.knitDIA, state.knitType)).length }))]
       .map(c => `<button type="button" data-knit-gg="${escapeHtml(c.key)}" class="${chipCls(state.knitGG === c.key)}">${escapeHtml(c.label)} <span class="opacity-75">${c.n}</span></button>`).join('');
-      ggWrap.querySelectorAll('[data-knit-gg]').forEach(b => b.onclick = () => { state.knitGG = b.getAttribute('data-knit-gg'); state.page = 1; if (window.innerWidth < 768) knitFilterOpen = false; renderView(); scrollKnitResults(); });
+      ggWrap.querySelectorAll('[data-knit-gg]').forEach(b => b.onclick = () => { state.knitGG = b.getAttribute('data-knit-gg'); state.page = 1; renderView(); scrollKnitResults(); });
       const diaSet = new Set();
       knits.forEach(it => knitSegments(it).forEach(x => {
         x.dias.forEach(d => diaSet.add(d));
@@ -1490,12 +1491,12 @@ footer a{max-width:100%;white-space:normal!important;overflow-wrap:break-word}
       sel.innerHTML = `<option value="">All DIA (${knits.filter(it => knitMatch(it, state.knitGG, '', state.knitType)).length})</option>` + [...diaSet].sort((a, b) => a - b)
       .map(d => `<option value="${d}">DIA ${d} (${knits.filter(it => knitMatch(it, state.knitGG, String(d), state.knitType)).length})</option>`).join('');
       sel.value = state.knitDIA;
-      sel.onchange = () => { state.knitDIA = sel.value; state.page = 1; if (window.innerWidth < 768) knitFilterOpen = false; renderView(); scrollKnitResults(); };
+      sel.onchange = () => { state.knitDIA = sel.value; state.page = 1; renderView(); scrollKnitResults(); };
       const typeWrap = document.getElementById('knit-type-chips');
       typeWrap.innerHTML = [{ key: '', label: 'All Types', n: knits.filter(it => knitMatch(it, state.knitGG, state.knitDIA, '')).length },
       ...KNIT_TYPES.map(t => ({ key: t.key, label: t.key, n: knits.filter(it => knitMatch(it, state.knitGG, state.knitDIA, t.key)).length }))]
       .map(c => `<button type="button" data-knit-type="${escapeHtml(c.key)}" class="${chipCls(state.knitType === c.key)}">${escapeHtml(c.label)} <span class="opacity-75">${c.n}</span></button>`).join('');
-      typeWrap.querySelectorAll('[data-knit-type]').forEach(b => b.onclick = () => { state.knitType = b.getAttribute('data-knit-type'); state.page = 1; if (window.innerWidth < 768) knitFilterOpen = false; renderView(); scrollKnitResults(); });
+      typeWrap.querySelectorAll('[data-knit-type]').forEach(b => b.onclick = () => { state.knitType = b.getAttribute('data-knit-type'); state.page = 1; renderView(); scrollKnitResults(); });
     }
 
     function getFiltered() {
@@ -1523,7 +1524,7 @@ footer a{max-width:100%;white-space:normal!important;overflow-wrap:break-word}
         }
         return true;
       });
-      arr.sort((a, b) => String(a.name).localeCompare(String(b.name), 'en', { sensitivity: 'base' }));
+      arr.sort((a, b) => (state.sort==='za'?-1:1) * String(a.name).localeCompare(String(b.name), 'en', { sensitivity: 'base' }));
       return arr;
     }
 
@@ -1586,6 +1587,7 @@ footer a{max-width:100%;white-space:normal!important;overflow-wrap:break-word}
       document.getElementById('btn-saved-only').className = `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition ${state.savedOnly ? 'bg-amber-500 text-white border-transparent shadow-md' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-amber-400'}`;
       document.getElementById('btn-phone-only').className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${state.phoneOnly ? 'bg-emerald-600 text-white border-transparent shadow-md' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-emerald-400'}`;
 
+      var _ss=document.getElementById('sort-select'); if(_ss){_ss.value=state.sort||'az'; if(!_ss.__fmgSortWired){_ss.__fmgSortWired=1; _ss.onchange=function(){state.sort=_ss.value; state.page=1; renderView();};}}
       renderKnitFilters();
       renderWovenFilters();
       renderAreaFilter();
@@ -1852,7 +1854,7 @@ footer a{max-width:100%;white-space:normal!important;overflow-wrap:break-word}
       state.search = '';
       state.phoneOnly = false;
       state.savedOnly = false;
-      state.knitGG = ''; state.knitDIA = ''; state.knitType = ''; state.area = '';
+      state.knitGG = ''; state.knitDIA = ''; state.knitType = ''; state.area = ''; state.wovenTab=''; state.wovenDistrict=''; state.sort='az';
       state.page = 1;
       document.getElementById('search-input').value = '';
       hideSuggestions();
