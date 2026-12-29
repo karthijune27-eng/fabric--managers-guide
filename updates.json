@@ -3,26 +3,42 @@
  "news": [
   {
    "date": "2026-12-29",
-   "headline_ta": "நூல் விலை உயர்வு: ஜவுளி உற்பத்தி 50% குறைப்பு",
-   "summary_ta": "நூல் விலை உயர்ந்தும் துணி விலை உயராததால் திருப்பூர்–கோவை ஜவுளி உற்பத்தியாளர்கள் உற்பத்தியைப் பாதியாகக் குறைக்க முடிவு செய்துள்ளனர். பஞ்சு, நூல் விலையைக் கட்டுப்படுத்த அரசு நடவடிக்கை எடுக்க வேண்டும் என்பது அவர்கள் கோரிக்கை.",
-   "source_name": "Daily Thanthi",
-   "source_url": "https://www.dailythanthi.com/news/tamilnadu/textile-industry-falters-due-to-rising-yarn-prices-production-cut-by-50-percent",
-   "image_url": ""
-  },
-  {
-   "date": "2026-12-29",
-   "headline_ta": "அமெரிக்கா–ஐரோப்பா ஏற்றுமதி 15–20% உயர வாய்ப்பு",
-   "summary_ta": "இந்தியா–ஐரோப்பா வர்த்தக ஒப்பந்தம் மற்றும் அமெரிக்க ஒப்பந்தம் நடைமுறைக்கு வந்தால் திருப்பூர் பின்னலாடை ஏற்றுமதி அடுத்த மூன்று ஆண்டுகளில் 15–20% உயரலாம் என்று தொழில்துறை எதிர்பார்க்கிறது. உறுதியான ஆர்டர்கள் இன்னும் வரவில்லை.",
-   "source_name": "Textile Value Chain",
-   "source_url": "https://textilevaluechain.in/tiruppur-knitwear-exports-to-us-eu-markets-may-rise-15-20-over-next-three-years",
-   "image_url": ""
-  },
-  {
-   "date": "2026-12-29",
    "headline_ta": "திருப்பூர் வறட்சி பாதித்த மாவட்டப் பட்டியலில்",
    "summary_ta": "தமிழகத்தில் 24 மாவட்டங்கள் வறட்சி பாதித்தவையாக அறிவிக்கப்பட்டுள்ளன; திருப்பூரும் அதில் உள்ளது. விவசாயிகள் நிவாரணத்துக்கு முதற்கட்டமாக ₹1,000 கோடி ஒதுக்கப்பட்டுள்ளது.",
    "source_name": "The News Minute",
    "source_url": "https://www.thenewsminute.com/tamil-nadu/tamil-nadu-declares-24-districts-drought-hit-allocates-rs-1000-cr-for-farmer-relief",
+   "image_url": ""
+  },
+  {
+   "date": "2026-12-28",
+   "headline_ta": "ஜனவரி 1 முதல் திருப்பூர் ஊராட்சிகளில் பிளாஸ்டிக் தடை",
+   "summary_ta": "திருப்பூர் மாவட்டத்தின் அனைத்து கிராம ஊராட்சிகளிலும் ஜனவரி 1 முதல் ஒருமுறை பயன்படுத்தும் பிளாஸ்டிக் தடை அமலாகிறது. உணவகங்கள், சாலையோரக் கடைகளில் பாலிதீன் பையில் உணவு கட்டித் தரவும் தடை; மொத்தக் கழிவு உற்பத்தியாளர்கள் டிசம்பர் 31-க்குள் பதிவு செய்ய வேண்டும்.",
+   "source_name": "Dinamalar",
+   "source_url": "https://www.dinamalar.com/news/tamil-nadu-district-news-tiruppur/district-collector-announces-ban-on-plastic-in-panchayats/4415688",
+   "image_url": ""
+  },
+  {
+   "date": "2026-12-28",
+   "headline_ta": "திருப்பூர் குறைதீர் கூட்டம்: 860 மனுக்கள் பெறப்பட்டன",
+   "summary_ta": "திருப்பூர் ஆட்சியர் அலுவலகத்தில் டிசம்பர் 28 நடந்த மக்கள் குறைதீர் கூட்டத்தில் 860 மனுக்கள் பெறப்பட்டன. பட்டா, பால் வினியோகம், புறவழிச்சாலை உள்ளிட்ட கோரிக்கைகள் மீது நடவடிக்கை எடுக்க சம்பந்தப்பட்ட துறைகளுக்கு ஆட்சியர் பரிந்துரைத்தார்.",
+   "source_name": "Dinamalar",
+   "source_url": "https://www.dinamalar.com/news/tamil-nadu-district-news-tiruppur/from-patta-to-milk-860-petitions-seeking-redressal/4415820",
+   "image_url": ""
+  },
+  {
+   "date": "2026-12-28",
+   "headline_ta": "பல்லடம் அருகே வி.ஏ.ஓ. அலுவலகக் கட்டடம் அபாய நிலையில்",
+   "summary_ta": "பல்லடம் அருகே மாதப்பூரில் உள்ள வி.ஏ.ஓ. அலுவலகக் கட்டடத்தில் பெரிய விரிசல்கள் ஏற்பட்டு, மேற்கூரை சிமெண்ட் பூச்சு பெயர்ந்து கம்பிகள் தெரியும் நிலையில் உள்ளது. கட்டடம் இடிந்து விழும் அபாயம் இருப்பதாக தெரிவிக்கப்பட்டுள்ளது.",
+   "source_name": "Dinamalar",
+   "source_url": "https://www.dinamalar.com/amp/news/tamil-nadu-district-news-tiruppur/vao-office-in-danger/4416093",
+   "image_url": ""
+  },
+  {
+   "date": "2026-12-28",
+   "headline_ta": "பொங்கலூர் சாலை விபத்து: இருவர் உயிரிழப்பு",
+   "summary_ta": "திருப்பூர் மாவட்டம் பொங்கலூரில் காரும் இருசக்கர வாகனமும் மோதிய விபத்தில் இருவர் உயிரிழந்தனர். காங்கேயத்தில் இருந்து பல்லடம் நோக்கி வந்தபோது இந்த விபத்து நடந்ததாகவும், பொங்கலூர் போலீசார் வழக்கு பதிவு செய்துள்ளதாகவும் தெரிவிக்கப்பட்டுள்ளது.",
+   "source_name": "Mathrubhumi",
+   "source_url": "https://www.mathrubhumi.com/amp/palakkad/news/two-killed-in-car-bike-collision-in-tiruppur-local203nctl1",
    "image_url": ""
   },
   {
