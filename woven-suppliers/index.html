@@ -38,7 +38,7 @@
    function btn(label,href,bg,track){var a=document.createElement('a');a.textContent=label;a.href=href;a.setAttribute('data-track',track);a.style.cssText='flex:1 1 30%;text-align:center;padding:11px 8px;border-radius:11px;background:'+bg+';color:#fff;font-weight:900;text-decoration:none;font-size:14px';return a;}
    if(tel)div.appendChild(btn('📞 Call','tel:+91'+tel.replace(/^91/,''),'#059669','call_tap'));
    if(mob){div.appendChild(btn('WhatsApp','https://wa.me/91'+mob,'#16a34a','whatsapp_tap'));
-     div.appendChild(btn('Enquire','https://wa.me/91'+mob+'?text='+encodeURIComponent('Vanakkam '+nm+', Fabric Manager Guide vazhiya paarthen. Enquiry irukku.'),'#1d4ed8','enquire_tap'));}
+     div.appendChild(btn('Enquire','https://wa.me/91'+mob+'?text='+encodeURIComponent('Vanakkam '+nm+', Fabric Manager's Guide வழியாகப் பார்த்தேன். விசாரணை உள்ளது.'),'#1d4ed8','enquire_tap'));}
    if(div.children.length)c.appendChild(div);
  });
 

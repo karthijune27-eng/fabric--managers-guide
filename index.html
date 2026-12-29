@@ -202,23 +202,23 @@
   .uni-stat b{display:block;font-size:26px;line-height:1.1}
   .uni-stat span{font-size:12px;color:#bfdbfe;font-weight:600}
     footer{background:#0a1f44!important;color:#cbd5e1!important}
-    footer.font-bold{color:#fff!important}
+    footer .font-bold{color:#fff!important}
 
     /* Trending directory upgrade: autocomplete, recent, sticky filters, bottom nav, sponsor tiers */
   .search-wrap{position:relative}
   .search-suggestions{position:absolute;left:0;right:0;top:64px;z-index:45;background:#fff;color:#0f172a;border:1px solid #dbe3ef;border-radius:16px;box-shadow:0 22px 50px -18px rgba(15,42,92,.45);overflow:hidden}
-  .dark.search-suggestions{background:#0f1a2e;color:#e2e8f0;border-color:#1e293b}
+  html.dark .search-suggestions{background:#0f1a2e;color:#e2e8f0;border-color:#1e293b}
   .search-suggestion{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:11px 14px;border-bottom:1px solid #eef2f7;background:transparent}
-  .dark.search-suggestion{border-color:#1e293b}
+  html.dark .search-suggestion{border-color:#1e293b}
   .search-suggestion:last-child{border-bottom:0}
   .search-suggestion:hover,.search-suggestion.active{background:#eff6ff}
-  .dark.search-suggestion:hover,.dark.search-suggestion.active{background:#172554}
+  html.dark .search-suggestion:hover,html.dark .search-suggestion.active{background:#172554}
   .search-suggestion b{display:block;font-size:13px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .search-suggestion small{display:block;font-size:11px;color:#64748b;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .recent-searches{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px}
-  .recent-searches.recent-label{font-size:11px;font-weight:800;color:#64748b}
+  .recent-searches .recent-label{font-size:11px;font-weight:800;color:#64748b}
   .recent-chip{display:inline-flex;align-items:center;gap:4px;max-width:190px;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid #dbe3ef;color:#334155;font-size:11px;font-weight:750}
-  .dark.recent-chip{background:#0f1a2e;border-color:#1e293b;color:#cbd5e1}
+  html.dark .recent-chip{background:#0f1a2e;border-color:#1e293b;color:#cbd5e1}
   .recent-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .recent-clear{font-size:11px;font-weight:800;color:#2563eb;padding:5px 4px}
   .sticky-filters{position:static;display:grid;gap:10px}
@@ -234,7 +234,7 @@
   .sponsor-tier.featured{background:rgba(245,179,1,.14);border-color:rgba(245,179,1,.55)}
   .sponsor-tier h4{font-size:16px;font-weight:900}
   .sponsor-tier p{font-size:12.5px;line-height:1.55;color:#cbd5e1;flex:1}
-  .sponsor-tier.tier-tag{align-self:flex-start;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.12);color:#fde68a}
+  .sponsor-tier .tier-tag{align-self:flex-start;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.12);color:#fde68a}
   .sponsor-tier a{display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:10px 12px;border-radius:12px;background:#10b981;color:#fff;font-size:12px;font-weight:900}
   .bottom-nav{display:none} @media(min-width:768px){body{padding-bottom:84px} html{scroll-padding-bottom:84px}}
     @media(max-width:767px){
@@ -243,13 +243,20 @@
       #askai-panel{bottom:146px!important;right:12px!important}
       #toast{bottom:84px!important}
     .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.97);border-top:1px solid #dbe3ef;box-shadow:0 -8px 28px rgba(15,42,92,.14);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-    .dark.bottom-nav{background:rgba(11,21,38,.97);border-color:#1e293b}
+    html.dark .bottom-nav{background:rgba(11,21,38,.97);border-color:#1e293b}
     .bottom-nav a,.bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:12px;color:#475569;font-size:10px;font-weight:850;text-decoration:none;background:transparent}
-    .dark.bottom-nav a,.dark.bottom-nav button{color:#cbd5e1}
-    .bottom-nav.bn-icon{font-size:19px;line-height:1}
+    html.dark .bottom-nav a,html.dark .bottom-nav button{color:#cbd5e1}
+    .bottom-nav .bn-icon{font-size:19px;line-height:1}
     .bottom-nav a:active,.bottom-nav button:active{background:#eff6ff;color:#1d4ed8}
     }
-  </style>
+  
+/* full inspect fix 2026-12-29 */
+body.fmg-panel-open #askai-btn,body.fmg-panel-open #askai-panel{display:none!important}
+input::placeholder{color:#475569!important;opacity:1}
+html.dark input::placeholder{color:#cbd5e1!important}
+.sponsor-tier a{background:#047857!important}
+#career-panel .bg-green-500{background:#15803d!important}
+</style>
 
 <style id="fmg-home-fix-20261228">
 /* Homepage header/tabs/overlap fix */
@@ -490,7 +497,7 @@ html.dark #career-date-tabs button:not(.bg-emerald-600) span,html.dark #career-c
     (function () {
       var items = [
         '🧶 டிசம்பர் 2026 நூல் விலை: Cotton 30s VL ₹341/kg (GST உட்பட)',
-        '💼 வேலைவாய்ப்புகள் (3 நாட்கள்): <span class="hl-jobs-count">267</span> காலியிடங்கள் — Career பிரிவில் பாருங்கள்',
+        '💼 வேலைவாய்ப்புகள் (3 நாட்கள்): <span class="hl-jobs-count">374</span> காலியிடங்கள் — Career பிரிவில் பாருங்கள்',
         '🏛 திருப்பூர் முக்கிய எண்கள்: Police, Fire, Hospital முக்கிய எண்கள் ஒரே இடத்தில்',
         '📰 தினமும் திருப்பூர் ஜவுளிச் செய்திகள் + நூல் விலை நிலவரம்',
         '🏭 1,706+ நிறுவனங்கள் — Knitting, Dyeing, Compacting, Printing மற்றும் பல'
@@ -560,7 +567,7 @@ html.dark #career-date-tabs button:not(.bg-emerald-600) span,html.dark #career-c
     <div class="uni-stats" aria-label="Site highlights">
       <div class="uni-stat"><b>1,706+</b><span>Phone Vendors</span></div>
       <div class="uni-stat"><b>19</b><span>Textile Sections</span></div>
-      <div class="uni-stat"><b class="hl-jobs-count">267</b><span>Job Vacancies</span></div>
+      <div class="uni-stat"><b class="hl-jobs-count">374</b><span>Job Vacancies</span></div>
       <div class="uni-stat"><b>141</b><span>Essential Numbers</span></div>
     </div>
 
@@ -1140,7 +1147,7 @@ html.dark #career-date-tabs button:not(.bg-emerald-600) span,html.dark #career-c
         <a href="/privacy.html" class="hover:underline">Privacy Policy</a>
       </div>
       <div class="pt-3">© 2026 Fabric Manager's Guide · fabricmanagersguide.com · All rights reserved.</div>
-      <div class="max-w-3xl mx-auto leading-5">நிறுவனப் பெயர், முகவரி, தொலைபேசி எண் ஆகியவை பொதுவில் கிடைக்கும் தகவல்கள் மற்றும் தொழில் தொடர்புகளில் இருந்து தொகுக்கப்பட்டவை; ஒப்பந்தம் செய்யும் முன் நேரடியாகச் சரிபார்க்கவும். செய்திகள் எங்கள் சொந்த வார்த்தைகளில் குறுகிய சுருக்கமாக மூல இணைப்புடன் மட்டும் வெளியிடப்படும். திருத்தம் / நீக்கம் / பதிப்புரிமை குறித்து: <a class="underline font-semibold" href="https://wa.me/919585488711?text=%E0%AE%B5%E0%AE%A3%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D%2C%20Fabric%20Manager%27s%20Guide-%E0%AE%87%E0%AE%B2%E0%AF%8D%20%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%AE%E0%AF%8D%20%2F%20%E0%AE%A8%E0%AF%80%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D%20%E0%AE%AA%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AE%BF%20%E0%AE%AA%E0%AF%87%E0%AE%9A%20%E0%AE%B5%E0%AF%87%E0%AE%A3%E0%AF%8D%E0%AE%9F%E0%AF%81%E0%AE%AE%E0%AF%8D" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a class="underline font-semibold" href="mailto:karthi.june27@gmail.com">✉️ மின்னஞ்சல்</a></div>
+      <div class="max-w-3xl mx-auto leading-5">நிறுவனப் பெயர், முகவரி, தொலைபேசி எண் ஆகியவை பொதுவில் கிடைக்கும் தகவல்கள் மற்றும் தொழில் தொடர்புகளில் இருந்து தொகுக்கப்பட்டவை; ஒப்பந்தம் செய்யும் முன் நேரடியாகச் சரிபார்க்கவும். செய்திகள் எங்கள் சொந்த வார்த்தைகளில் குறுகிய சுருக்கமாக மூல இணைப்புடன் மட்டும் வெளியிடப்படும். திருத்தம் / நீக்கம் / பதிப்புரிமை குறித்து: <a class="underline font-semibold" href="https://wa.me/919585488711?text=%E0%AE%B5%E0%AE%A3%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D%2C%20Fabric%20Manager%27s%20Guide-%E0%AE%87%E0%AE%B2%E0%AF%8D%20%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%AE%E0%AF%8D%20%2F%20%E0%AE%A8%E0%AF%80%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D%20%E0%AE%AA%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AE%BF%20%E0%AE%AA%E0%AF%87%E0%AE%9A%20%E0%AE%B5%E0%AF%87%E0%AE%A3%E0%AF%8D%E0%AE%9F%E0%AF%81%E0%AE%AE%E0%AF%8D" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a class="underline font-semibold" href="/contact.html">✉️ மின்னஞ்சல்</a></div>
     </div>
   </footer>
 
@@ -2123,7 +2130,7 @@ html.dark #career-date-tabs button:not(.bg-emerald-600) span,html.dark #career-c
         lastJobDate = j.posted_date;
         const url = /^https:\/\//.test(j.source_url || '') ? j.source_url : '';
         const tel = essTel(j.phone);
-        const digits = String(j.phone || '').replace(/\D/g, '');
+        const digits = String(j.phone || '').split(/[,/]/)[0].replace(/\D/g, '').replace(/^91(?=\d{10}$)/,'');
         const waNum = digits.length === 12 && digits.startsWith('91') ? digits : (digits.length === 10 && /^[6-9]/.test(digits) ? '91' + digits : '');
         const meta = [j.experience, j.salary].filter(Boolean).map(x => '<span class="inline-flex items-center rounded-full bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-bold text-slate-600 dark:text-slate-300">' + escapeHtml(x) + '</span>').join(' ');
         return dateHead + '<div class="rounded-2xl bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800 shadow-sm p-4 flex flex-col gap-1.5">'
@@ -2497,7 +2504,7 @@ html.dark #career-date-tabs button:not(.bg-emerald-600) span,html.dark #career-c
 @media (prefers-color-scheme:dark){#askai-panel{background:#101827;color:#e8eefc}#askai-msgs{background:linear-gradient(180deg,#0b1220,#101827)}.askai-bot{background:#16213a;color:#e8eefc;border-color:#26365c}#askai-chips,#askai-form{background:#101827;border-color:#26365c}#askai-chips button{background:#16213a;color:#e8eefc;border-color:#334a7a}#askai-input{background:#ffffff!important;background-color:#ffffff!important;color:#0f172a!important;-webkit-text-fill-color:#0f172a!important;caret-color:#1d4ed8!important;border-color:#b9c8e4;color-scheme:light!important}#askai-input::placeholder{color:#64748b!important;-webkit-text-fill-color:#64748b!important;opacity:1!important}#askai-input:focus{background:#ffffff!important;background-color:#ffffff!important;color:#0f172a!important;-webkit-text-fill-color:#0f172a!important}#askai-input:-webkit-autofill{-webkit-text-fill-color:#0f172a!important;color:#0f172a!important;box-shadow:0 0 0 40px #ffffff inset!important}}
 html.dark #askai-panel{background:#101827;color:#e8eefc}
 html.dark #askai-msgs{background:linear-gradient(180deg,#0b1220,#101827)}
-html.dark.askai-bot{background:#16213a;color:#e8eefc;border-color:#26365c}
+html.dark .askai-bot{background:#16213a;color:#e8eefc;border-color:#26365c}
 html.dark #askai-chips,html.dark #askai-form{background:#101827;border-color:#26365c}
 html.dark #askai-chips button{background:#16213a;color:#e8eefc;border-color:#334a7a}
 html.dark #askai-input{background:#ffffff!important;background-color:#ffffff!important;color:#0f172a!important;-webkit-text-fill-color:#0f172a!important;caret-color:#1d4ed8!important;border-color:#b9c8e4;color-scheme:light!important;opacity:1!important}
@@ -2711,7 +2718,7 @@ function gsmSetting(q,E){
   if(!m)return null;
   var g=Number(m[1]);
   if(g===160&&!has(q,'rib','interlock','pique','fleece','terry'))
-    return pick(E,'For 100% cotton 160 GSM single jersey, Karthi’s practical setting: 30s count, 28 gauge, loop length 27–27.5 (2.70–2.75 mm). Confirm with trial + GSM/shrinkage before bulk. 🧶','100% cotton 160 GSM single jersey-ku Karthi practical setting: 30s count, 28 gauge, loop length 27–27.5 (2.70–2.75 mm). Bulk-ku munnadi trial + GSM/shrinkage confirm pannunga 🧶');
+    return pick(E,'For 100% cotton 160 GSM single jersey, Practical setting: 30s count, 28 gauge, loop length 27–27.5 (2.70–2.75 mm). Confirm with trial + GSM/shrinkage before bulk. 🧶','100% cotton 160 GSM single jersey-ku Karthi practical setting: 30s count, 28 gauge, loop length 27–27.5 (2.70–2.75 mm). Bulk-ku munnadi trial + GSM/shrinkage confirm pannunga 🧶');
   var fab='jersey',label='Single Jersey',rows=[
     [120,140,'34s/36s · 28 GG'],[140,160,'30s · 28 GG'],[160,180,'26s/28s · 24/28 GG'],
     [180,220,'24s · 24 GG'],[220,260,'20s · 20/24 GG'],[260,320,'16s/20s · 20 GG']];
@@ -2916,7 +2923,7 @@ function topicGuess(q,E){
 async function answer(raw){
   var q=norm(raw),E=isEn(q);
   if(has(q,'edit pannu','delete pannu','change pannu','maathu','add pannu','remove pannu','update pannu','website la podu','listing add','listing podu'))
-    return pick(E,'Adhukku sponsor WhatsApp button irukku 😊 Listing / ad-ku adha tap pannunga, Karthi paathu solvaru.','Adhukku sponsor WhatsApp button irukku 😊 Listing / ad-na adha tap pannunga, Karthi paathu solvaru.');
+    return pick(E,'Adhukku sponsor WhatsApp button irukku 😊 Listing / ad-ku adha tap pannunga, Paathu solluvom.','Adhukku sponsor WhatsApp button irukku 😊 Listing / ad-na adha tap pannunga, Paathu solluvom.');
   if(has(q,'vanakkam','hello',' hi ','hey')&&q.trim().length<25)
     return pick(E,'Hello! ✨ Naan FMG Assistant. Fibre, yarn, fabric, GSM/count/GG, fleece, dyeing, printing, quality, costing, vendors, jobs, yarn rates — edhu venum, kelunga! 🧶','Vanakkam! ✨ Naan FMG Assistant. Fibre, yarn, fabric, GSM/count/GG, fleece, dyeing, printing, quality, costing, vendor, jobs, yarn rate — edhu venumnaalum kelunga! 🧶');
   if(has(q,'yaaru','who are you','nee yaar','un peru','your name'))
@@ -2927,7 +2934,7 @@ async function answer(raw){
   var calc=calcAnswer(q,E); if(calc)return calc;
 
   if(has(q,'160')&&has(q,'gsm','setting','jersey','loop','gauge','count'))
-    return pick(E,'For 100% cotton 160 GSM single jersey, Karthi’s practical setting: 30s count, 28 gauge, loop length 27–27.5 (2.70–2.75 mm). Confirm with trial + GSM/shrinkage before bulk. 🧶','100% cotton 160 GSM single jersey-ku Karthi practical setting: 30s count, 28 gauge, loop length 27–27.5 (2.70–2.75 mm). Bulk-ku munnadi trial + GSM/shrinkage confirm pannunga 🧶');
+    return pick(E,'For 100% cotton 160 GSM single jersey, Practical setting: 30s count, 28 gauge, loop length 27–27.5 (2.70–2.75 mm). Confirm with trial + GSM/shrinkage before bulk. 🧶','100% cotton 160 GSM single jersey-ku Karthi practical setting: 30s count, 28 gauge, loop length 27–27.5 (2.70–2.75 mm). Bulk-ku munnadi trial + GSM/shrinkage confirm pannunga 🧶');
 
   if((has(q,'cvc')||has(q,'60/40')||(hasW(q,'60')&&hasW(q,'40')))&&(has(q,'fleece','face','loop','semi','denier','count','setting','terry')))
     return pick(E,'✨ 60/40 CVC fleece (300 GSM, 3-thread assumption) — starting construction:\n🧶 Face: CVC 60/40, 20s Ne\n🪢 Tie: 100% polyester 75D\n🔁 Loop: 100% polyester 150D (300D trial for softer, bulkier back)\n⚙️ Machine: 20 GG / 22 GG, brushed + compacted\n\nLoop-um 60/40-na denier/consumption maarum. Trial-la GSM + shrinkage confirm pannunga! 💪',
@@ -3209,7 +3216,7 @@ form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);}
   var list=jobsCache.filter(function(j){return dateMatchF(j)&&(jobCat==='All'||j.category===jobCat)&&(!q||(j.title+' '+j.company+' '+j.area+' '+j.category).toLowerCase().indexOf(q)>-1);});
   var chipBox=document.getElementById('career-chips');if(chipBox){var bs=chipBox.querySelectorAll('[data-job-cat-fallback],[data-job-date-fallback]');for(var i=0;i<bs.length;i++){var on=bs[i].getAttribute('data-job-cat-fallback')===jobCat;bs[i].style.background=on?'#059669':'#fff';bs[i].style.color=on?'#fff':'#0f172a';bs[i].style.borderColor=on?'#059669':'#cbd5e1';}}
   var count=document.getElementById('career-count');if(count)count.textContent=list.length+' / '+jobsCache.length+' jobs';
-  grid.innerHTML=list.map(function(j){var ph=String(j.phone||'').replace(/\D/g,'');var wa=ph.length===10?'91'+ph:ph;
+  grid.innerHTML=list.map(function(j){var ph=String(j.phone||'').split(/[,/]/)[0].replace(/\D/g,'');if(ph.length===12&&ph.indexOf('91')===0)ph=ph.slice(2);var wa=ph.length===10?'91'+ph:'';
    return '<div style="background:#fff;color:#0f172a;border:1px solid #e2e8f0;border-radius:14px;padding:14px"><b style="color:#0f172a">'+esc(j.title)+'</b><div>'+esc(j.company)+'</div><div style="font-size:12px;color:#64748b">'+esc(j.area)+' · '+esc(j.category)+' · '+esc(j.posted_date)+(j.posted_date===jobsCache.reduce(function(m,x){return x.posted_date>m?x.posted_date:m;},'')?' <b style="color:#dc2626">NEW</b>':'')+'</div><div style="margin-top:8px;display:flex;gap:8px"><a href="tel:'+esc(ph)+'" style="background:#059669;color:#fff;padding:8px 14px;border-radius:10px;font-weight:800;text-decoration:none">Call</a>'+(wa?'<a href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener noreferrer" style="background:#16a34a;color:#fff;padding:8px 14px;border-radius:10px;font-weight:800;text-decoration:none">WhatsApp</a>':'')+'</div></div>';}).join('')||'<p>No jobs found.</p>';
  }
  function loadJobsFallback(){
@@ -3219,13 +3226,13 @@ form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);}
   fetch('/jobs.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
    jobsCache=(d&&d.jobs)||[];
    var chips=document.getElementById('career-chips');
-   var dtabs=document.getElementById('career-date-tabs');if(dtabs&&!dtabs.children.length){var tabs=[['all','எல்லாம் · All'],['new','✨ புதியது · New'],['today','இன்று · Today'],['yesterday','நேற்று · Yesterday'],['last3','கடைசி 3 நாட்கள் · Last 3 Days']];dtabs.innerHTML=tabs.map(function(t){var keep=jobDateTab;jobDateTab=t[0];var n=jobsCache.filter(dateMatchF).length;jobDateTab=keep;return '<button type="button" data-job-date-fallback="'+t[0]+'" style="border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:800">'+t[1]+' '+n+'</button>';}).join(' ');}if(chips&&!chips.children.length){var cats=['All','Fabric','Merchandiser','Production','Finishing','Office','Other'];
+   var dtabs=document.getElementById('career-date-tabs');if(dtabs&&!dtabs.children.length){var tabs=[['all','எல்லாம் · All'],['new','✨ புதியது · New'],['today','இன்று · Today'],['yesterday','நேற்று · Yesterday'],['last3','கடைசி 3 நாட்கள் · Last 3 Days']];dtabs.innerHTML=tabs.map(function(t){var keep=jobDateTab;jobDateTab=t[0];var n=jobsCache.filter(dateMatchF).length;jobDateTab=keep;return '<button type="button" data-job-date-fallback="'+t[0]+'" style="border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:800">'+t[1]+' '+n+'</button>';}).join(' ');}if(chips&&!chips.children.length){var cats=['All','Fabric','Merchandiser','Production','Finishing','Quality','Garment/Sewing','Dyeing','Knitting','Office','Other'];
     chips.innerHTML=cats.map(function(c){var n=c==='All'?jobsCache.length:jobsCache.filter(function(j){return j.category===c;}).length;return '<button type="button" data-job-cat-fallback="'+c+'" style="border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:999px;padding:7px 12px;font-weight:800">'+c+' '+n+'</button>';}).join(' ');}
    renderJobsFallback();
-  }).catch(function(){grid.innerHTML='<p style="padding:16px;font-weight:700">Jobs load aagala. Refresh panni paarunga.</p>';});
+  }).catch(function(){grid.innerHTML='<p style="padding:16px;font-weight:700">வேலைகள் ஏற்ற முடியவில்லை. புதுப்பித்துப் பாருங்கள்.</p>';});
  }
  document.addEventListener('click',function(e){
-  var el=e.target&&e.target.closest?e.target.closest('#btn-career,#btn-essentials,#btn-career-back,#btn-essentials-back,#detail-close,#add-close,[data-job-cat-fallback]'):null;
+  var el=e.target&&e.target.closest?e.target.closest('#btn-career,#btn-essentials,#btn-career-back,#btn-essentials-back,#detail-close,#add-close,[data-job-cat-fallback],[data-job-date-fallback]'):null;
   if(!el)return;
   if(el.id==='btn-career'){openPanel('career-panel');setTimeout(loadJobsFallback,600);}
   if(el.id==='btn-essentials'){openPanel('essentials-panel');}
