@@ -1,6 +1,38 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "news": [
+  {
+   "date": "2026-12-29",
+   "headline_ta": "நூல் விலை உயர்வு: ஜவுளி உற்பத்தி 50% குறைப்பு",
+   "summary_ta": "நூல் விலை உயர்ந்தும் துணி விலை உயராததால் திருப்பூர்–கோவை ஜவுளி உற்பத்தியாளர்கள் உற்பத்தியைப் பாதியாகக் குறைக்க முடிவு செய்துள்ளனர். பஞ்சு, நூல் விலையைக் கட்டுப்படுத்த அரசு நடவடிக்கை எடுக்க வேண்டும் என்பது அவர்கள் கோரிக்கை.",
+   "source_name": "Daily Thanthi",
+   "source_url": "https://www.dailythanthi.com/news/tamilnadu/textile-industry-falters-due-to-rising-yarn-prices-production-cut-by-50-percent",
+   "image_url": ""
+  },
+  {
+   "date": "2026-12-29",
+   "headline_ta": "அமெரிக்கா–ஐரோப்பா ஏற்றுமதி 15–20% உயர வாய்ப்பு",
+   "summary_ta": "இந்தியா–ஐரோப்பா வர்த்தக ஒப்பந்தம் மற்றும் அமெரிக்க ஒப்பந்தம் நடைமுறைக்கு வந்தால் திருப்பூர் பின்னலாடை ஏற்றுமதி அடுத்த மூன்று ஆண்டுகளில் 15–20% உயரலாம் என்று தொழில்துறை எதிர்பார்க்கிறது. உறுதியான ஆர்டர்கள் இன்னும் வரவில்லை.",
+   "source_name": "Textile Value Chain",
+   "source_url": "https://textilevaluechain.in/tiruppur-knitwear-exports-to-us-eu-markets-may-rise-15-20-over-next-three-years",
+   "image_url": ""
+  },
+  {
+   "date": "2026-12-29",
+   "headline_ta": "திருப்பூர் வறட்சி பாதித்த மாவட்டப் பட்டியலில்",
+   "summary_ta": "தமிழகத்தில் 24 மாவட்டங்கள் வறட்சி பாதித்தவையாக அறிவிக்கப்பட்டுள்ளன; திருப்பூரும் அதில் உள்ளது. விவசாயிகள் நிவாரணத்துக்கு முதற்கட்டமாக ₹1,000 கோடி ஒதுக்கப்பட்டுள்ளது.",
+   "source_name": "The News Minute",
+   "source_url": "https://www.thenewsminute.com/tamil-nadu/tamil-nadu-declares-24-districts-drought-hit-allocates-rs-1000-cr-for-farmer-relief",
+   "image_url": ""
+  },
+  {
+   "date": "2026-12-28",
+   "headline_ta": "பருத்தி விலை: CCI ஏல விலையில் மாற்றமில்லை",
+   "summary_ta": "டிசம்பர் 28 அன்று CCI மின்-ஏல அடிப்படை விலையில் மாற்றமில்லை என்று தெரிவிக்கப்பட்டுள்ளது. வகைக்கு ஏற்ப கேண்டிக்கு ₹64,600 முதல் ₹65,100 வரை விலை நிர்ணயிக்கப்பட்டுள்ளது.",
+   "source_name": "SIMA",
+   "source_url": "https://www.instagram.com/p/DhfSH7gn4qg/",
+   "image_url": ""
+  },
   {
    "date": "2026-12-28",
    "headline_ta": "கீழ்பவானி (LBP) கால்வாய் நீர்: திருப்பூர் மாவட்டத்தில் 10,500 ஏக்கர் பயன்",
@@ -63,14 +95,6 @@
    "summary_ta": "கோடை காலத்தில் தடையின்றிக் குடிநீர் வழங்கத் திருப்பூர் மாநகராட்சி முன்னேற்பாடுகளைத் தொடங்கியுள்ளது. ஆணையர் டிசம்பர் 26 அன்று பிள்ளூர் அணையின் நீர் இருப்பு, வரத்து, வெளியேற்றம் ஆகியவற்றை ஆய்வு செய்தார்.",
    "source_name": "The Hindu",
    "source_url": "https://www.thehindu.com/news/cities/Coimbatore/tiruppur-corporation-prepares-for-challenge-in-ensuring-drinking-water-during-summer-months/article71862295.ece",
-   "image_url": ""
-  },
-  {
-   "date": "2026-12-27",
-   "headline_ta": "திருப்பூர் பின்னலாடை நிறுவனங்கள் வெளிமாநிலங்களுக்கு இடம்பெயர்வு",
-   "summary_ta": "தொழிலாளர் பற்றாக்குறை, மூலப்பொருள் விலை, மின்கட்டணம் உயர்வால் பனியன் நிறுவனங்கள் ஒடிசா, ஆந்திரா போன்ற மாநிலங்களின் சலுகைகளை நோக்கி நகர்கின்றன. தமிழகத்திலும் சாதகமான சூழல், விரைவு ஒப்புதல் வேண்டும் என உற்பத்தியாளர்கள் கோரிக்கை.",
-   "source_name": "Daily Thanthi",
-   "source_url": "https://www.dailythanthi.com/business/knitwear-companies-relocating-from-tamil-nadu-to-other-states",
    "image_url": ""
   }
  ],
