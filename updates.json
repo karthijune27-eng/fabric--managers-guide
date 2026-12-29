@@ -3,10 +3,34 @@
  "news": [
   {
    "date": "2026-12-29",
-   "headline_ta": "திருப்பூர் வறட்சி பாதித்த மாவட்டப் பட்டியலில்",
-   "summary_ta": "தமிழகத்தில் 24 மாவட்டங்கள் வறட்சி பாதித்தவையாக அறிவிக்கப்பட்டுள்ளன; திருப்பூரும் அதில் உள்ளது. விவசாயிகள் நிவாரணத்துக்கு முதற்கட்டமாக ₹1,000 கோடி ஒதுக்கப்பட்டுள்ளது.",
-   "source_name": "The News Minute",
-   "source_url": "https://www.thenewsminute.com/tamil-nadu/tamil-nadu-declares-24-districts-drought-hit-allocates-rs-1000-cr-for-farmer-relief",
+   "headline_ta": "தமிழகம் முழுவதும் வறட்சி: திருப்பூர் உட்பட 38 மாவட்டங்கள், ₹6,000 கோடி நிவாரணம்",
+   "summary_ta": "தமிழகத்தின் 38 மாவட்டங்களும் வறட்சி பாதித்தவையாக அறிவிக்கப்பட்டுள்ளன. பயிர் இழப்பு நிவாரணம், குடிநீர் பணிகள் மற்றும் வாழ்வாதாரப் பாதுகாப்புக்கு மொத்தம் ₹6,000 கோடி ஒதுக்கப்பட்டுள்ளது.",
+   "source_name": "The Hindu BusinessLine",
+   "source_url": "https://www.thehindubusinessline.com/news/national/tamil-nadu-declares-all-38-districts-drought-affected-due-to-deficient-northeast-monsoon/article71867383.ece",
+   "image_url": ""
+  },
+  {
+   "date": "2026-12-29",
+   "headline_ta": "பருத்தி இறக்குமதி வரி விலக்கு டிசம்பர் 31-உடன் முடிவு: நூல் விலை கவனம்",
+   "summary_ta": "பருத்தி இறக்குமதிக்கான வரி விலக்கு டிசம்பர் 31-உடன் முடிகிறது; நீட்டிப்பு அறிவிக்கப்படாவிட்டால் ஜனவரி 1 முதல் 11% வரி திரும்பும். இது நூல் மற்றும் ஜவுளி உற்பத்தி செலவைப் பாதிக்கலாம்.",
+   "source_name": "Benny Cotts",
+   "source_url": "https://www.bennycotts.com/blog/cotton-yarn-mills-booked-to-pongal-duty-free-cotton-ends-31-december-2026",
+   "image_url": ""
+  },
+  {
+   "date": "2026-12-29",
+   "headline_ta": "திருப்பூர் சாலை விபத்து: பள்ளி மாணவி உயிரிழப்பு",
+   "summary_ta": "திருப்பூரில் இருசக்கர வாகனங்கள் மோதிய விபத்தில் பள்ளி மாணவி உயிரிழந்தார், கல்லூரி மாணவி படுகாயத்துடன் மருத்துவமனையில் அனுமதிக்கப்பட்டார். வடக்கு போலீசார் விசாரணை நடத்தி வருகின்றனர்.",
+   "source_name": "Theekkathir",
+   "source_url": "https://theekkathir.in/news/tiruppur-road-accident-school-student-killed-drunk-driving-youths",
+   "image_url": ""
+  },
+  {
+   "date": "2026-12-29",
+   "headline_ta": "ஆட்சியர் அலுவலகத்தில் பெண் ஆட்டோ ஓட்டுநர் தற்கொலை முயற்சி",
+   "summary_ta": "திருப்பூர் ஆட்சியர் அலுவலகத்துக்கு வந்த பெண் ஆட்டோ ஓட்டுநர் தற்கொலைக்கு முயன்ற சம்பவத்தால் பரபரப்பு ஏற்பட்டது. குடும்ப வாழ்வாதாரப் பிரச்சினையே காரணம் என அவர் போலீசாரிடம் தெரிவித்ததாக செய்தி கூறுகிறது.",
+   "source_name": "Theekkathir",
+   "source_url": "https://theekkathir.in/news/female-auto-driver-suicide-attempt-tiruppur-collectorate",
    "image_url": ""
   },
   {
@@ -27,22 +51,6 @@
   },
   {
    "date": "2026-12-28",
-   "headline_ta": "பல்லடம் அருகே வி.ஏ.ஓ. அலுவலகக் கட்டடம் அபாய நிலையில்",
-   "summary_ta": "பல்லடம் அருகே மாதப்பூரில் உள்ள வி.ஏ.ஓ. அலுவலகக் கட்டடத்தில் பெரிய விரிசல்கள் ஏற்பட்டு, மேற்கூரை சிமெண்ட் பூச்சு பெயர்ந்து கம்பிகள் தெரியும் நிலையில் உள்ளது. கட்டடம் இடிந்து விழும் அபாயம் இருப்பதாக தெரிவிக்கப்பட்டுள்ளது.",
-   "source_name": "Dinamalar",
-   "source_url": "https://www.dinamalar.com/amp/news/tamil-nadu-district-news-tiruppur/vao-office-in-danger/4416093",
-   "image_url": ""
-  },
-  {
-   "date": "2026-12-28",
-   "headline_ta": "பொங்கலூர் சாலை விபத்து: இருவர் உயிரிழப்பு",
-   "summary_ta": "திருப்பூர் மாவட்டம் பொங்கலூரில் காரும் இருசக்கர வாகனமும் மோதிய விபத்தில் இருவர் உயிரிழந்தனர். காங்கேயத்தில் இருந்து பல்லடம் நோக்கி வந்தபோது இந்த விபத்து நடந்ததாகவும், பொங்கலூர் போலீசார் வழக்கு பதிவு செய்துள்ளதாகவும் தெரிவிக்கப்பட்டுள்ளது.",
-   "source_name": "Mathrubhumi",
-   "source_url": "https://www.mathrubhumi.com/amp/palakkad/news/two-killed-in-car-bike-collision-in-tiruppur-local203nctl1",
-   "image_url": ""
-  },
-  {
-   "date": "2026-12-28",
    "headline_ta": "பருத்தி விலை: CCI ஏல விலையில் மாற்றமில்லை",
    "summary_ta": "டிசம்பர் 28 அன்று CCI மின்-ஏல அடிப்படை விலையில் மாற்றமில்லை என்று தெரிவிக்கப்பட்டுள்ளது. வகைக்கு ஏற்ப கேண்டிக்கு ₹64,600 முதல் ₹65,100 வரை விலை நிர்ணயிக்கப்பட்டுள்ளது.",
    "source_name": "SIMA",
@@ -59,58 +67,10 @@
   },
   {
    "date": "2026-12-28",
-   "headline_ta": "திருப்பூரில் 12 ஜோதிர்லிங்க தரிசன விழா நிறைவு",
-   "summary_ta": "தாராபுரம் சாலை புதூர் பிரிவில் டிசம்பர் 24 முதல் நடந்த சிவலிங்க விழாவின் நிறைவு நாளில் ஆயிரக்கணக்கான பக்தர்கள் பங்கேற்றனர். 12 குதிரைகளுடன் அஸ்வ பூஜையும் மஹா ருத்ர ஹோமமும் நடைபெற்றன.",
-   "source_name": "Dinamalar",
-   "source_url": "https://temple.dinamalar.com/news_detail.php?id=167757",
-   "image_url": ""
-  },
-  {
-   "date": "2026-12-28",
-   "headline_ta": "காங்கேயம் அருகே பாதை ஆக்கிரமிப்பை அகற்றக் கோரி உண்ணாவிரதம்",
-   "summary_ta": "சிவன்மலை ஊராட்சி காரக்காட்டுபுதூரில் நூறு ஆண்டுகளுக்கும் மேலாகப் பயன்பாட்டில் இருந்த வண்டிப்பாதை ஆக்கிரமிக்கப்பட்டதாகக் கூறி பொதுமக்கள் தொடர் உண்ணாவிரதம் தொடங்கினர். நீதிமன்ற உத்தரவுப்படி அளந்து ஆக்கிரமிப்பை அகற்ற வருவாய்த் துறை நடவடிக்கை எடுக்கவில்லை என்பது அவர்களின் குற்றச்சாட்டு.",
-   "source_name": "Dinamalar",
-   "source_url": "https://www.dinamalar.com/amp/news/tamil-nadu-district-news-tiruppur/continued-hunger-strike-demanding-removal-of-road-encroachment/4415321",
-   "image_url": ""
-  },
-  {
-   "date": "2026-12-28",
-   "headline_ta": "காங்கேயம் வழியாக பழனிக்குப் பாதயாத்திரை செல்லும் முருக பக்தர்கள்",
-   "summary_ta": "மார்கழி மாத விரதத்துடன் பல மாவட்டங்களிலிருந்து வரும் முருக பக்தர்கள் குடும்பத்துடன் காங்கேயம் வழியாக பழனி நோக்கிப் பாதயாத்திரை செல்கின்றனர். அலங்கரிக்கப்பட்ட காவடிகளுடன் ஏராளமானோர் இந்த வழியாகச் சென்றனர்.",
-   "source_name": "Dinamalar",
-   "source_url": "https://www.dinamalar.com/amp/news/tamil-nadu-district-news-tiruppur/muruga-devotees-on-a-padyatra-to-palani/4415320",
-   "image_url": ""
-  },
-  {
-   "date": "2026-12-28",
    "headline_ta": "ஜவுளி ஏற்றுமதி $100 பில்லியன்: 2.62 லட்சம் நிறுவனங்கள் கணக்கெடுப்பு",
    "summary_ta": "2030-க்குள் ஜவுளி, ஆடை ஏற்றுமதியை $100 பில்லியனாக உயர்த்த, வெளிநாட்டு வர்த்தகத்தில் பதிவு செய்த 2.62 லட்சம் ஜவுளி நிறுவனங்களை ஜவுளி அமைச்சகம் கண்டறிந்துள்ளது. 200 மாவட்டங்களில் தொடர்பு இயக்கம் நடத்த திட்டம்.",
    "source_name": "Industry Odisha",
    "source_url": "https://www.industryodisha.com/india/india-maps-2-62-lakh-textile-firms-to-push-exports-to-100-billion",
-   "image_url": ""
-  },
-  {
-   "date": "2026-12-28",
-   "headline_ta": "பங்களாதேஷ் எல்லையில் வர்த்தகம் நிறுத்தம்: 800+ லாரிகள் தேக்கம்",
-   "summary_ta": "பெட்ராபோல்–பெனாபோல் எல்லையில் டிச.27–28 வேலை நிறுத்தத்தால் சரக்கு போக்குவரத்து நின்றது. பருத்தி நூல், துணி ஏற்றுமதியும் ஆயத்த ஆடை இறக்குமதியும் இந்த வழியில் நடப்பதால் ஜவுளி வர்த்தகம் பாதிக்கப்பட்டது; டிச.29 மீண்டும் தொடங்கலாம் என எதிர்பார்ப்பு.",
-   "source_name": "Maritime Gateway",
-   "source_url": "https://www.maritimegateway.com/india-bangladesh-trade-disrupted-at-petrapole-benapole-border-over-800-trucks-stranded/",
-   "image_url": ""
-  },
-  {
-   "date": "2026-12-27",
-   "headline_ta": "நெசவுக் குழுமங்களில் ஆள் பற்றாக்குறை: அரசு ஆதரவு கோரும் தொழில்துறை",
-   "summary_ta": "பல்லடம், திருப்பூர், கோயம்புத்தூர் நெசவு/ஜவுளி அலகுகளில் தொழிலாளர் பற்றாக்குறையும் வருகைக் குறைவும் பெரும் சவாலாக உள்ளதாகத் தொழில்துறை தெரிவித்துள்ளது. தொழிலாளர் விடுதிகளுக்கு மூலதன மானியம், நவீன நெசவு இயந்திரங்களுக்கு 50% மானியம் உள்ளிட்டவை கோரப்பட்டுள்ளன.",
-   "source_name": "The Hindu",
-   "source_url": "https://www.thehindu.com/news/cities/Coimbatore/weaving-clusters-seek-government-support-to-overcome-labour-shortage/article71862783.ece",
-   "image_url": ""
-  },
-  {
-   "date": "2026-12-27",
-   "headline_ta": "கோடைக் குடிநீருக்கு முன்னேற்பாடு: பிள்ளூர் அணையில் மாநகராட்சி ஆணையர் ஆய்வு",
-   "summary_ta": "கோடை காலத்தில் தடையின்றிக் குடிநீர் வழங்கத் திருப்பூர் மாநகராட்சி முன்னேற்பாடுகளைத் தொடங்கியுள்ளது. ஆணையர் டிசம்பர் 26 அன்று பிள்ளூர் அணையின் நீர் இருப்பு, வரத்து, வெளியேற்றம் ஆகியவற்றை ஆய்வு செய்தார்.",
-   "source_name": "The Hindu",
-   "source_url": "https://www.thehindu.com/news/cities/Coimbatore/tiruppur-corporation-prepares-for-challenge-in-ensuring-drinking-water-during-summer-months/article71862295.ece",
    "image_url": ""
   }
  ],
