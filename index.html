@@ -417,6 +417,17 @@ html.dark #knit-gg-chips button.bg-slate-900,html.dark #knit-type-chips button.b
 html.dark #ess-search,html.dark #career-search{color:#f8fafc!important}
 html.dark #ess-grid .text-slate-400,html.dark #ess-grid .dark\:text-slate-500{color:#cbd5e1!important}
 #news-grid article,#yarn-section table{color:inherit}
+
+#career-date-tabs.career-date-seg,#career-chips.fmg-tabs{display:flex;flex-wrap:wrap;overflow:visible;gap:6px;padding:6px;box-sizing:border-box;max-width:100%}
+#career-chips.fmg-tabs{background:transparent;padding:4px 0 8px}
+#career-date-tabs button,#career-chips button{flex:1 1 30%;min-width:0;max-width:100%;white-space:normal;word-break:break-word;text-align:center;justify-content:center;padding:10px 6px!important;font-size:12.5px;line-height:1.35;box-sizing:border-box}
+#career-date-tabs button span,#career-chips button span{opacity:1!important;font-weight:900}
+#career-count{color:#334155!important;opacity:1!important}
+html.dark #career-count{color:#e2e8f0!important}
+#career-grid .text-slate-400,#career-grid .text-slate-500,#career-grid .text-slate-600{color:#475569!important;opacity:1!important}
+html.dark #career-grid .text-slate-400,html.dark #career-grid .text-slate-500,html.dark #career-grid .text-slate-600,html.dark #career-grid .dark\:text-slate-300,html.dark #career-grid .dark\:text-slate-400{color:#cbd5e1!important;opacity:1!important}
+html.dark #career-grid .bg-slate-100,html.dark #career-grid .dark\:bg-slate-800{background:#24334d!important;color:#f1f5f9!important}
+@media(max-width:420px){#career-date-tabs button,#career-chips button{flex-basis:31%}}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 min-h-screen transition-colors duration-300">
@@ -2057,8 +2068,7 @@ html.dark #ess-grid .text-slate-400,html.dark #ess-grid .dark\:text-slate-500{co
         { key: 'yesterday', label: 'நேற்று · Yesterday' },
         { key: 'last3', label: 'கடைசி 3 நாட்கள் · Last 3 Days' }
       ];
-      const datePool = searchPool.filter(j => careerState.cat === 'All' || (j.category || 'Other') === careerState.cat)
-      .filter(j => jobDateMatch(j, careerState.dateTab));
+      const datePool = searchPool.filter(j => careerState.cat === 'All' || (j.category || 'Other') === careerState.cat);
       const dateBox = document.getElementById('career-date-tabs');
       if (dateBox) {
         dateBox.innerHTML = dateTabs.map(t => {
@@ -2091,6 +2101,7 @@ html.dark #ess-grid .text-slate-400,html.dark #ess-grid .dark\:text-slate-500{co
       const q = careerState.q.trim().toLowerCase();
       const list = careerState.jobs
       .filter(j => careerState.cat === 'All' || (j.category || 'Other') === careerState.cat)
+      .filter(j => jobDateMatch(j, careerState.dateTab))
       .filter(j => !q || [j.title, j.company, j.area, j.category, j.experience].join(' ').toLowerCase().includes(q))
       .sort((a, b) => String(b.posted_date || '').localeCompare(String(a.posted_date || '')));
       const byDate = {}; list.forEach(j => { const d = j.posted_date || ''; byDate[d] = (byDate[d] || 0) + 1; });
