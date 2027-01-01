@@ -81,7 +81,7 @@
     "source_name": "",
     "source_url": "",
     "unit": "₹/kg (GST உட்பட)",
-    "note_ta": "“SSM Group: January rate change illa, December rate-e.” மேலே உள்ள SSM Group Cotton விலைகள் ஜனவரி 2027-க்கும் அதே விலை, ஒரு கிலோவுக்கு (₹/kg), GST உட்பட. கீழே Sulochana Mill ஜனவரி 2027 விலைகள் தனியாக உள்ளன. வாங்கும் முன் இன்றைய விலையை உறுதி செய்யவும்.",
+    "note_ta": "“SSM Group: January rate change illa, December rate-e.” மேலே உள்ள SSM Group Cotton விலைகள் ஜனவரி 2027-க்கும் அதே விலை, ஒரு கிலோவுக்கு (₹/kg), GST உட்பட. கீழே Sulochana Mill மற்றும் KPR Mill Limited ஜனவரி 2027 விலைகள் தனியாக உள்ளன. வாங்கும் முன் இன்றைய விலையை உறுதி செய்யவும்.",
     "added_tables": [
       {
         "title": "Sulochana Mill — Cotton Greige/Kora, January 2027",
@@ -139,6 +139,92 @@
               385,
               368,
               400
+            ]
+          }
+        ]
+      },
+      {
+        "title": "KPR Mill Limited — Cotton Yarn, January 2027",
+        "section": "cotton",
+        "note_ta": "“KPR Mill Limited rate: Cotton GST உட்பட.” ₹/kg · ஜனவரி 2027 · வாங்கும் முன் இன்றைய விலையை உறுதி செய்யவும்",
+        "note_en": "“KPR Mill Limited rate: Cotton incl. GST.” ₹/kg · January 2027 · confirm today's rate before buying",
+        "label_head": "Count",
+        "columns": [
+          "Semi Combed",
+          "Combed",
+          "Compact",
+          "RL Combed",
+          "Organic Combed"
+        ],
+        "rows": [
+          {
+            "label": "10s",
+            "values": [
+              null,
+              316,
+              null,
+              null,
+              391
+            ]
+          },
+          {
+            "label": "16s",
+            "values": [
+              309,
+              320,
+              325,
+              327,
+              395
+            ]
+          },
+          {
+            "label": "20s",
+            "values": [
+              309,
+              320,
+              325,
+              327,
+              395
+            ]
+          },
+          {
+            "label": "25s",
+            "values": [
+              318,
+              329,
+              334,
+              336,
+              404
+            ]
+          },
+          {
+            "label": "30s",
+            "values": [
+              330,
+              341,
+              346,
+              348,
+              416
+            ]
+          },
+          {
+            "label": "34s",
+            "values": [
+              342,
+              353,
+              358,
+              360,
+              428
+            ]
+          },
+          {
+            "label": "40s",
+            "values": [
+              358,
+              369,
+              374,
+              376,
+              444
             ]
           }
         ]
