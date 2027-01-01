@@ -1,2062 +1,2234 @@
 {
- "date": "2027-01-01",
- "news": [
-  {
-   "date": "2027-01-01",
-   "headline_ta": "பருத்தி இறக்குமதி வரி விலக்கு ஜூன் 30 வரை நீட்டிப்பு: ஜவுளித் தொழிலுக்கு புத்தாண்டு நிவாரணம்",
-   "summary_ta": "டிசம்பர் 31-உடன் முடிவடைய இருந்த பருத்தி இறக்குமதிக்கான 11% வரி விலக்கை மத்திய அரசு 2027 ஜூன் 30 வரை நீட்டித்துள்ளது. உள்நாட்டு பருத்தி உற்பத்தி தேவையைவிட குறைவாக உள்ள நிலையில் இது மூலப்பொருள் கிடைப்பதையும் செலவுக் கட்டுப்பாட்டையும் எளிதாக்கும் என தொழில் அமைப்புகள் வரவேற்றுள்ளன.",
-   "source_name": "The Hindu BusinessLine",
-   "source_url": "https://www.thehindubusinessline.com/economy/cotton-import-duty-waiver-extension-a-new-year-gift-for-textile-industry-offers-relief-ahead-of-ftas/article71878931.ece",
-   "image_url": ""
-  },
-  {
-   "date": "2027-01-01",
-   "headline_ta": "பருத்தி விலை உயர்வால் ஜனவரி நூல் விலை கிலோவுக்கு ரூ.7 அதிகரிப்பு",
-   "summary_ta": "பருத்திப் பஞ்சு விலை கேண்டிக்கு ரூ.70,500 ஆக உயர்ந்ததைத் தொடர்ந்து, ஜனவரி மாதத்துக்கான நூல் விலையை கிலோவுக்கு ரூ.7 உயர்த்தி நூற்பாலைகள் அறிவித்துள்ளன. வரி நீங்கலாக செமி கோம்டு 30-ஆம் நம்பர் ரூ.319, கோம்டு 30-ஆம் நம்பர் ரூ.329 என விலை நிர்ணயிக்கப்பட்டுள்ளது. கடந்த மாதம் 15-ஆம் தேதியும் இதே அளவு உயர்வு நடந்ததால் பின்னலாடை ஏற்றுமதியாளர்கள் கவலை தெரிவித்துள்ளனர்.",
-   "source_name": "Daily Thanthi",
-   "source_url": "https://www.dailythanthi.com/business/yarn-prices-for-january-increase-by-rs-7-per-kg",
-   "image_url": ""
-  },
-  {
-   "date": "2027-01-01",
-   "headline_ta": "மின் பராமரிப்பு: ஜனவரி 2-இல் வீரபாண்டி, ஆண்டிபாளையம் பகுதிகளில் மின்தடை",
-   "summary_ta": "வீரபாண்டி, சி.ஜி.புதூர், ஆண்டிபாளையம் துணை மின் நிலையங்களில் மாதாந்திர பராமரிப்புப் பணி காரணமாக ஜனவரி 2 சனிக்கிழமை காலை 10 மணி முதல் பிற்பகல் 3 மணி வரை மின் விநியோகம் நிறுத்தப்படும். வீரபாண்டி, முருகம்பாளையம், சுண்டமேடு, இடுவம்பாளையம், வஞ்சிபாளையம் உள்ளிட்ட பகுதிகள் இதில் அடங்கும் என மின்வாரியம் தெரிவித்துள்ளது.",
-   "source_name": "Dinamani",
-   "source_url": "https://www.dinamani.com/amp/story/all-editions/edition-coimbatore/tiruppur/2026/Dec/31/power-outage-tomorrow-veerapandi-cg-pudur-andipalayam",
-   "image_url": ""
-  },
-  {
-   "date": "2026-12-31",
-   "headline_ta": "ஜவுளி நகரம் திருப்பூர்: 2027-ல் வர்த்தக ஒப்பந்த வாய்ப்புகளை அறுவடை செய்யுமா டாலர் சிட்டி?",
-   "summary_ta": "2025-26 நிதியாண்டில் திருப்பூர் பின்னலாடை ஏற்றுமதி ரூ.46 ஆயிரம் கோடியை எட்டிய நிலையில், பிரிட்டன், ஐரோப்பிய ஒன்றியம் உள்ளிட்ட வர்த்தக ஒப்பந்தங்கள் 2027-ல் புதிய வாய்ப்புகளைத் திறக்கும் என எதிர்பார்க்கப்படுகிறது. அதே நேரம் நூல் விலை, தொழிலாளர் திறன், தொழில்நுட்ப முதலீடு ஆகியவை முக்கிய சவால்களாக உள்ளன.",
-   "source_name": "Dinamalar",
-   "source_url": "https://www.dinamalar.com/news/tamil-nadu-district-news-tiruppur/tiruppur-unlimited/4417491",
-   "image_url": ""
-  },
-  {
-   "date": "2026-12-31",
-   "headline_ta": "அவிநாசி பருத்தி ஏலம்: 5.8 மெட்ரிக் டன் பருத்தி ரூ.5.30 லட்சத்துக்கு விற்பனை",
-   "summary_ta": "அவிநாசி தொடக்க வேளாண்மை கூட்டுறவு விற்பனை ஏல சங்கத்தில் 198 மூட்டைகளில் 5.8 மெட்ரிக் டன் பருத்தி ஏலத்துக்கு வந்தது. ஆர்.சி.எச். ரகம் குவின்டால் அதிகபட்சம் ரூ.9,789 வரை ஏலம் போனது; மொத்தம் ரூ.5,29,883-க்கு பருத்தி விற்பனையானது.",
-   "source_name": "Dinamalar",
-   "source_url": "https://www.dinamalar.com/news/tamil-nadu-district-news-tiruppur/5-8-metric-tonne-cotton-rs-auctioned-for-5-30-lakhs/4417911",
-   "image_url": ""
-  },
-  {
-   "date": "2026-12-31",
-   "headline_ta": "ஜனவரி 2-ம் தேதி அவிநாசி பகுதியில் மின் நிறுத்தம்",
-   "summary_ta": "ஜனவரி 2-ம் தேதி காலை 10 மணி முதல் மதியம் 3 மணி வரை அவிநாசி துணை மின் நிலையத்துக்கு உட்பட்ட அவிநாசி, வேலாயுதம்பாளையம், உப்பிலிபாளையம், பழங்கரை, சேவூர் ரோடு உள்ளிட்ட பகுதிகளில் மின் நிறுத்தம் இருக்கும் என அறிவிக்கப்பட்டுள்ளது.",
-   "source_name": "Dinamalar",
-   "source_url": "https://www.dinamalar.com/news/tamil-nadu-district-news-tiruppur/power-outage-on-january-2/4417946",
-   "image_url": ""
-  },
-  {
-   "date": "2026-12-31",
-   "headline_ta": "திருப்பூர் குடிநீர்: பிள்ளூர் அணை நீரை சிக்கனமாகப் பயன்படுத்தினால் அடுத்த பருவமழை வரை போதும்",
-   "summary_ta": "பிள்ளூர் அணை மற்றும் நீலகிரி நீர்த்தேக்கங்களில் உள்ள நீர், சிக்கனமாகப் பயன்படுத்தினால் அடுத்த பருவமழை வரை திருப்பூர் மாநகராட்சியின் குடிநீர் தேவைக்குப் போதுமானதாக இருக்கும் என மாநகராட்சி நம்புகிறது. 60 வார்டுகளுக்கு நாள்தோறும் 195 MLD குடிநீர் தேவைப்படுகிறது; பிள்ளூர் அணையில் தற்போது 60 அடி நீர் உள்ளது. மின்வாரிய உச்ச தேவைக்காக எடுக்கப்படும் கூடுதல் 300 MLD நீர் குறித்து அரசிடம் மாற்று ஏற்பாடு கோரப்பட உள்ளது.",
-   "source_name": "The New Indian Express",
-   "source_url": "https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/31/if-used-sparingly-tiruppurs-water-needs-can-be-sustained-until-next-monsoon",
-   "image_url": ""
-  },
-  {
-   "date": "2026-12-31",
-   "headline_ta": "பருத்தி வர்த்தகத்தில் ஜனவரி 1 முதல் 4 நாள் வேலைநிறுத்தம்: ஜவுளி வர்த்தகம் பாதிப்பு அச்சம்",
-   "summary_ta": "GST தலைகீழ் வரி முறையில் புதிய சுய மின்-விலைப்பட்டியல் கட்டாயத்தை எதிர்த்து நாடு முழுவதும் பருத்தி வர்த்தகர்களும் ஜின்னிங் ஆலைகளும் ஜனவரி 1 முதல் 4 நாள் வேலைநிறுத்தம் அறிவித்துள்ளனர். இந்த விதியை திரும்பப் பெறவோ தளர்த்தவோ மத்திய அரசை அவர்கள் வலியுறுத்தியுள்ளனர்.",
-   "source_name": "The Hindu",
-   "source_url": "https://www.thehindu.com/news/national/andhra-pradesh/cotton-traders-ginning-mills-gear-up-for-four-day-nationwide-strike-from-january-1/article71877187.ece",
-   "image_url": ""
-  },
-  {
-   "date": "2026-12-31",
-   "headline_ta": "புத்தாண்டு கொண்டாட்டம்: திருப்பூரில் 1,400 போலீசார் பாதுகாப்புப் பணியில்",
-   "summary_ta": "ஆங்கிலப் புத்தாண்டு கொண்டாட்டத்தையொட்டி திருப்பூர் மாநகரம் மற்றும் புறநகரில் மொத்தம் 1,400 போலீசார் பாதுகாப்பு மற்றும் கண்காணிப்புப் பணியில் ஈடுபடுத்தப்பட்டனர். முக்கிய சாலைகளில் வாகன சோதனைகளும் தற்காலிக சோதனைச் சாவடிகளும் அமைக்கப்பட்டன.",
-   "source_name": "Dinamalar",
-   "source_url": "https://www.dinamalar.com/amp/news/tamil-nadu-district-news-tiruppur/1400-police-on-duty-for-english-new-year-s-eve-security/4418755",
-   "image_url": ""
+  "date": "2027-01-01",
+  "news": [
+    {
+      "date": "2027-01-01",
+      "headline_ta": "பருத்தி இறக்குமதி வரி விலக்கு ஜூன் 30 வரை நீட்டிப்பு: ஜவுளித் தொழிலுக்கு புத்தாண்டு நிவாரணம்",
+      "summary_ta": "டிசம்பர் 31-உடன் முடிவடைய இருந்த பருத்தி இறக்குமதிக்கான 11% வரி விலக்கை மத்திய அரசு 2027 ஜூன் 30 வரை நீட்டித்துள்ளது. உள்நாட்டு பருத்தி உற்பத்தி தேவையைவிட குறைவாக உள்ள நிலையில் இது மூலப்பொருள் கிடைப்பதையும் செலவுக் கட்டுப்பாட்டையும் எளிதாக்கும் என தொழில் அமைப்புகள் வரவேற்றுள்ளன.",
+      "source_name": "The Hindu BusinessLine",
+      "source_url": "https://www.thehindubusinessline.com/economy/cotton-import-duty-waiver-extension-a-new-year-gift-for-textile-industry-offers-relief-ahead-of-ftas/article71878931.ece",
+      "image_url": ""
+    },
+    {
+      "date": "2027-01-01",
+      "headline_ta": "பருத்தி விலை உயர்வால் ஜனவரி நூல் விலை கிலோவுக்கு ரூ.7 அதிகரிப்பு",
+      "summary_ta": "பருத்திப் பஞ்சு விலை கேண்டிக்கு ரூ.70,500 ஆக உயர்ந்ததைத் தொடர்ந்து, ஜனவரி மாதத்துக்கான நூல் விலையை கிலோவுக்கு ரூ.7 உயர்த்தி நூற்பாலைகள் அறிவித்துள்ளன. வரி நீங்கலாக செமி கோம்டு 30-ஆம் நம்பர் ரூ.319, கோம்டு 30-ஆம் நம்பர் ரூ.329 என விலை நிர்ணயிக்கப்பட்டுள்ளது. கடந்த மாதம் 15-ஆம் தேதியும் இதே அளவு உயர்வு நடந்ததால் பின்னலாடை ஏற்றுமதியாளர்கள் கவலை தெரிவித்துள்ளனர்.",
+      "source_name": "Daily Thanthi",
+      "source_url": "https://www.dailythanthi.com/business/yarn-prices-for-january-increase-by-rs-7-per-kg",
+      "image_url": ""
+    },
+    {
+      "date": "2027-01-01",
+      "headline_ta": "மின் பராமரிப்பு: ஜனவரி 2-இல் வீரபாண்டி, ஆண்டிபாளையம் பகுதிகளில் மின்தடை",
+      "summary_ta": "வீரபாண்டி, சி.ஜி.புதூர், ஆண்டிபாளையம் துணை மின் நிலையங்களில் மாதாந்திர பராமரிப்புப் பணி காரணமாக ஜனவரி 2 சனிக்கிழமை காலை 10 மணி முதல் பிற்பகல் 3 மணி வரை மின் விநியோகம் நிறுத்தப்படும். வீரபாண்டி, முருகம்பாளையம், சுண்டமேடு, இடுவம்பாளையம், வஞ்சிபாளையம் உள்ளிட்ட பகுதிகள் இதில் அடங்கும் என மின்வாரியம் தெரிவித்துள்ளது.",
+      "source_name": "Dinamani",
+      "source_url": "https://www.dinamani.com/amp/story/all-editions/edition-coimbatore/tiruppur/2026/Dec/31/power-outage-tomorrow-veerapandi-cg-pudur-andipalayam",
+      "image_url": ""
+    },
+    {
+      "date": "2026-12-31",
+      "headline_ta": "ஜவுளி நகரம் திருப்பூர்: 2027-ல் வர்த்தக ஒப்பந்த வாய்ப்புகளை அறுவடை செய்யுமா டாலர் சிட்டி?",
+      "summary_ta": "2025-26 நிதியாண்டில் திருப்பூர் பின்னலாடை ஏற்றுமதி ரூ.46 ஆயிரம் கோடியை எட்டிய நிலையில், பிரிட்டன், ஐரோப்பிய ஒன்றியம் உள்ளிட்ட வர்த்தக ஒப்பந்தங்கள் 2027-ல் புதிய வாய்ப்புகளைத் திறக்கும் என எதிர்பார்க்கப்படுகிறது. அதே நேரம் நூல் விலை, தொழிலாளர் திறன், தொழில்நுட்ப முதலீடு ஆகியவை முக்கிய சவால்களாக உள்ளன.",
+      "source_name": "Dinamalar",
+      "source_url": "https://www.dinamalar.com/news/tamil-nadu-district-news-tiruppur/tiruppur-unlimited/4417491",
+      "image_url": ""
+    },
+    {
+      "date": "2026-12-31",
+      "headline_ta": "அவிநாசி பருத்தி ஏலம்: 5.8 மெட்ரிக் டன் பருத்தி ரூ.5.30 லட்சத்துக்கு விற்பனை",
+      "summary_ta": "அவிநாசி தொடக்க வேளாண்மை கூட்டுறவு விற்பனை ஏல சங்கத்தில் 198 மூட்டைகளில் 5.8 மெட்ரிக் டன் பருத்தி ஏலத்துக்கு வந்தது. ஆர்.சி.எச். ரகம் குவின்டால் அதிகபட்சம் ரூ.9,789 வரை ஏலம் போனது; மொத்தம் ரூ.5,29,883-க்கு பருத்தி விற்பனையானது.",
+      "source_name": "Dinamalar",
+      "source_url": "https://www.dinamalar.com/news/tamil-nadu-district-news-tiruppur/5-8-metric-tonne-cotton-rs-auctioned-for-5-30-lakhs/4417911",
+      "image_url": ""
+    },
+    {
+      "date": "2026-12-31",
+      "headline_ta": "ஜனவரி 2-ம் தேதி அவிநாசி பகுதியில் மின் நிறுத்தம்",
+      "summary_ta": "ஜனவரி 2-ம் தேதி காலை 10 மணி முதல் மதியம் 3 மணி வரை அவிநாசி துணை மின் நிலையத்துக்கு உட்பட்ட அவிநாசி, வேலாயுதம்பாளையம், உப்பிலிபாளையம், பழங்கரை, சேவூர் ரோடு உள்ளிட்ட பகுதிகளில் மின் நிறுத்தம் இருக்கும் என அறிவிக்கப்பட்டுள்ளது.",
+      "source_name": "Dinamalar",
+      "source_url": "https://www.dinamalar.com/news/tamil-nadu-district-news-tiruppur/power-outage-on-january-2/4417946",
+      "image_url": ""
+    },
+    {
+      "date": "2026-12-31",
+      "headline_ta": "திருப்பூர் குடிநீர்: பிள்ளூர் அணை நீரை சிக்கனமாகப் பயன்படுத்தினால் அடுத்த பருவமழை வரை போதும்",
+      "summary_ta": "பிள்ளூர் அணை மற்றும் நீலகிரி நீர்த்தேக்கங்களில் உள்ள நீர், சிக்கனமாகப் பயன்படுத்தினால் அடுத்த பருவமழை வரை திருப்பூர் மாநகராட்சியின் குடிநீர் தேவைக்குப் போதுமானதாக இருக்கும் என மாநகராட்சி நம்புகிறது. 60 வார்டுகளுக்கு நாள்தோறும் 195 MLD குடிநீர் தேவைப்படுகிறது; பிள்ளூர் அணையில் தற்போது 60 அடி நீர் உள்ளது. மின்வாரிய உச்ச தேவைக்காக எடுக்கப்படும் கூடுதல் 300 MLD நீர் குறித்து அரசிடம் மாற்று ஏற்பாடு கோரப்பட உள்ளது.",
+      "source_name": "The New Indian Express",
+      "source_url": "https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/31/if-used-sparingly-tiruppurs-water-needs-can-be-sustained-until-next-monsoon",
+      "image_url": ""
+    },
+    {
+      "date": "2026-12-31",
+      "headline_ta": "பருத்தி வர்த்தகத்தில் ஜனவரி 1 முதல் 4 நாள் வேலைநிறுத்தம்: ஜவுளி வர்த்தகம் பாதிப்பு அச்சம்",
+      "summary_ta": "GST தலைகீழ் வரி முறையில் புதிய சுய மின்-விலைப்பட்டியல் கட்டாயத்தை எதிர்த்து நாடு முழுவதும் பருத்தி வர்த்தகர்களும் ஜின்னிங் ஆலைகளும் ஜனவரி 1 முதல் 4 நாள் வேலைநிறுத்தம் அறிவித்துள்ளனர். இந்த விதியை திரும்பப் பெறவோ தளர்த்தவோ மத்திய அரசை அவர்கள் வலியுறுத்தியுள்ளனர்.",
+      "source_name": "The Hindu",
+      "source_url": "https://www.thehindu.com/news/national/andhra-pradesh/cotton-traders-ginning-mills-gear-up-for-four-day-nationwide-strike-from-january-1/article71877187.ece",
+      "image_url": ""
+    },
+    {
+      "date": "2026-12-31",
+      "headline_ta": "புத்தாண்டு கொண்டாட்டம்: திருப்பூரில் 1,400 போலீசார் பாதுகாப்புப் பணியில்",
+      "summary_ta": "ஆங்கிலப் புத்தாண்டு கொண்டாட்டத்தையொட்டி திருப்பூர் மாநகரம் மற்றும் புறநகரில் மொத்தம் 1,400 போலீசார் பாதுகாப்பு மற்றும் கண்காணிப்புப் பணியில் ஈடுபடுத்தப்பட்டனர். முக்கிய சாலைகளில் வாகன சோதனைகளும் தற்காலிக சோதனைச் சாவடிகளும் அமைக்கப்பட்டன.",
+      "source_name": "Dinamalar",
+      "source_url": "https://www.dinamalar.com/amp/news/tamil-nadu-district-news-tiruppur/1400-police-on-duty-for-english-new-year-s-eve-security/4418755",
+      "image_url": ""
+    }
+  ],
+  "title_ta": "திருப்பூர் செய்திகள்",
+  "yarn_rates": {
+    "as_of": "2027-01",
+    "reported_on": "2027-01-01",
+    "source_name": "",
+    "source_url": "",
+    "unit": "₹/kg (GST உட்பட)",
+    "note_ta": "“SSM Group: January rate change illa, December rate-e.” மேலே உள்ள SSM Group Cotton விலைகள் ஜனவரி 2027-க்கும் அதே விலை, ஒரு கிலோவுக்கு (₹/kg), GST உட்பட. கீழே Sulochana Mill ஜனவரி 2027 விலைகள் தனியாக உள்ளன. வாங்கும் முன் இன்றைய விலையை உறுதி செய்யவும்.",
+    "added_tables": [
+      {
+        "title": "Sulochana Mill — Cotton Greige/Kora, January 2027",
+        "section": "cotton",
+        "note_ta": "“Sulochana Mill rate: Cotton GST உட்பட.” ₹/kg · ஜனவரி 1–15, 2027 வரை · Compact +₹5/kg, Slub +₹20/kg (GST-க்கு முன்)",
+        "note_en": "“Sulochana Mill rate: Cotton incl. GST.” ₹/kg · valid 1–15 Jan 2027 · Compact +₹5/kg, Slub +₹20/kg before GST",
+        "label_head": "Count",
+        "columns": [
+          "VL",
+          "RL",
+          "GL",
+          "SLUB"
+        ],
+        "rows": [
+          {
+            "label": "20s",
+            "values": [
+              340,
+              348,
+              330,
+              361
+            ]
+          },
+          {
+            "label": "25s",
+            "values": [
+              345,
+              353,
+              335,
+              366
+            ]
+          },
+          {
+            "label": "30s",
+            "values": [
+              351,
+              358,
+              340,
+              372
+            ]
+          },
+          {
+            "label": "34s",
+            "values": [
+              358,
+              364,
+              348,
+              379
+            ]
+          },
+          {
+            "label": "40s",
+            "values": [
+              379,
+              385,
+              368,
+              400
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Sulochana Mill — Cotton/Polyester 60/40, January 2027",
+        "section": "blend",
+        "note_ta": "“Sulochana Mill rate: 60/40 ex-mill, GST கூடுதல்.” ₹/kg · ஜனவரி 1–15, 2027 வரை",
+        "note_en": "“Sulochana Mill rate: 60/40 ex-mill, GST extra.” ₹/kg · valid 1–15 Jan 2027",
+        "label_head": "Count",
+        "columns": [
+          "₹/kg (ex-mill, GST கூடுதல்)"
+        ],
+        "rows": [
+          {
+            "label": "20s",
+            "values": [
+              318
+            ]
+          },
+          {
+            "label": "25s",
+            "values": [
+              323
+            ]
+          },
+          {
+            "label": "30s",
+            "values": [
+              328
+            ]
+          },
+          {
+            "label": "34s",
+            "values": [
+              339
+            ]
+          },
+          {
+            "label": "40s",
+            "values": [
+              358
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cotton OE — Platinum (CSP 1500+)",
+        "note_ta": "₹/kg, GST உட்பட · டிசம்பர் 2026 – ஜனவரி 15, 2027 வரை",
+        "note_en": "₹/kg, incl. GST · December 2026 – valid up to 15 Jan 2027",
+        "label_head": "Count",
+        "columns": [
+          "₹/kg (GST உட்பட)"
+        ],
+        "rows": [
+          {
+            "label": "16s OE",
+            "values": [
+              241.5
+            ]
+          },
+          {
+            "label": "20s OE",
+            "values": [
+              246.75
+            ]
+          },
+          {
+            "label": "25s OE",
+            "values": [
+              262.5
+            ]
+          },
+          {
+            "label": "30s OE",
+            "values": [
+              283.5
+            ]
+          }
+        ],
+        "section": "oe"
+      },
+      {
+        "title": "Sulochana Mill — Melange Yarns, January 2027",
+        "note_ta": "“Sulochana Mill rate: Melange ex-mill, GST கூடுதல்.” ₹/kg · ஜனவரி 1–15, 2027 வரை செல்லும்",
+        "note_en": "“Sulochana Mill rate: Melange ex-mill, GST extra.” ₹/kg · valid 1–15 Jan 2027",
+        "label_head": "Shade",
+        "columns": [
+          "20s",
+          "25s",
+          "30s",
+          "34s",
+          "40s"
+        ],
+        "rows": [
+          {
+            "label": "SR01 Ecru 98C/2P",
+            "values": [
+              327,
+              332,
+              337,
+              350,
+              364
+            ]
+          },
+          {
+            "label": "SR02 Lt Grey 93C/7P",
+            "values": [
+              329,
+              334,
+              339,
+              352,
+              366
+            ]
+          },
+          {
+            "label": "SR03 Grey 88C/12P",
+            "values": [
+              329,
+              334,
+              339,
+              352,
+              366
+            ]
+          },
+          {
+            "label": "SR04 Anthra 55C/45P",
+            "values": [
+              374,
+              379,
+              384,
+              396,
+              411
+            ]
+          },
+          {
+            "label": "SR06 Charcoal 55C/45P",
+            "values": [
+              391,
+              396,
+              401,
+              414,
+              425
+            ]
+          },
+          {
+            "label": "7646-B OAT 55C/45P",
+            "values": [
+              329,
+              334,
+              339,
+              352,
+              366
+            ]
+          },
+          {
+            "label": "SR01/SR02/SR03 ECO 55C/45P",
+            "values": [
+              309,
+              314,
+              319,
+              332,
+              346
+            ]
+          }
+        ],
+        "section": "melange"
+      },
+      {
+        "title": "OE Recycled Colour — C/P 60/40",
+        "note_ta": "₹/kg, ex-mill · டிசம்பர் 2026 · GST சேர்ந்துள்ளதா என்பதை வாங்கும் முன் உறுதி செய்யவும்",
+        "note_en": "₹/kg, ex-mill · December 2026 · confirm GST before buying",
+        "label_head": "Shade",
+        "columns": [
+          "20s",
+          "25s",
+          "28s",
+          "32s",
+          "40s"
+        ],
+        "rows": [
+          {
+            "label": "Dark shades",
+            "values": [
+              195,
+              210,
+              225,
+              246,
+              272
+            ]
+          },
+          {
+            "label": "Grey Melange",
+            "values": [
+              205,
+              220,
+              235,
+              256,
+              282
+            ]
+          },
+          {
+            "label": "Silver Melange",
+            "values": [
+              218,
+              233,
+              248,
+              269,
+              295
+            ]
+          },
+          {
+            "label": "Tomato Red / Royal / Ink Blue / Red / Regal",
+            "values": [
+              220,
+              235,
+              250,
+              271,
+              297
+            ]
+          },
+          {
+            "label": "Matra shades",
+            "values": [
+              225,
+              240,
+              255,
+              276,
+              302
+            ]
+          }
+        ],
+        "section": "oe"
+      },
+      {
+        "title": "Recycled Colour Shades — December 2026",
+        "section": "oe",
+        "note_ta": "₹/kg · டிசம்பர் 2026 · GST கூடுதல் · ஆர்டர் செய்யும் போது விலையை உறுதி செய்யவும்",
+        "note_en": "₹/kg · December 2026 · GST extra · confirm rate at time of order",
+        "label_head": "Shade",
+        "columns": [
+          "20s",
+          "24s",
+          "28s"
+        ],
+        "rows": [
+          {
+            "label": "Black",
+            "values": [
+              185,
+              200,
+              215
+            ]
+          },
+          {
+            "label": "Navy",
+            "values": [
+              185,
+              200,
+              215
+            ]
+          },
+          {
+            "label": "Navy Melange",
+            "values": [
+              185,
+              200,
+              215
+            ]
+          },
+          {
+            "label": "Grey Melange",
+            "values": [
+              190,
+              205,
+              220
+            ]
+          },
+          {
+            "label": "Andhra Melange",
+            "values": [
+              195,
+              210,
+              225
+            ]
+          },
+          {
+            "label": "Charcoal",
+            "values": [
+              185,
+              200,
+              215
+            ]
+          },
+          {
+            "label": "White Melange",
+            "values": [
+              200,
+              210,
+              230
+            ]
+          },
+          {
+            "label": "Bleach White",
+            "values": [
+              215,
+              225,
+              235
+            ]
+          },
+          {
+            "label": "Half White",
+            "values": [
+              220,
+              230,
+              240
+            ]
+          },
+          {
+            "label": "Cora (Raw White)",
+            "values": [
+              220,
+              230,
+              240
+            ]
+          },
+          {
+            "label": "Steel Grey",
+            "values": [
+              190,
+              205,
+              220
+            ]
+          },
+          {
+            "label": "All Colours — Special Price",
+            "values": [
+              225,
+              240,
+              255
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Poly-Cotton Blends — 21 Dec 2026 update",
+        "section": "blend",
+        "note_ta": "₹/kg, ex-mill + GST · டிசம்பர் 2026 (டிசம்பர் 21 புதுப்பிப்பு) · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும்",
+        "note_en": "₹/kg, ex-mill + GST · December 2026 (21 Dec update) · rates may change, confirm before ordering",
+        "label_head": "Blend",
+        "columns": [
+          "10s",
+          "16s",
+          "20s",
+          "24s",
+          "30s",
+          "34s",
+          "40s"
+        ],
+        "rows": [
+          {
+            "label": "PC Combed Compact 40/60",
+            "values": [
+              268,
+              273,
+              276,
+              280,
+              285,
+              296,
+              315
+            ]
+          },
+          {
+            "label": "PC 48/52",
+            "values": [
+              null,
+              null,
+              270,
+              274,
+              279,
+              290,
+              309
+            ]
+          },
+          {
+            "label": "PC 20/80",
+            "values": [
+              305,
+              310,
+              313,
+              317,
+              322,
+              333,
+              352
+            ]
+          },
+          {
+            "label": "PC Combed 65/35",
+            "values": [
+              null,
+              257,
+              261,
+              266,
+              271,
+              282,
+              296
+            ]
+          },
+          {
+            "label": "PC Semi 40/60",
+            "values": [
+              247,
+              257,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "PC Semi 65/35",
+            "values": [
+              230,
+              240,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Pima Cotton — 21 Dec 2026 update",
+        "section": "cotton",
+        "note_ta": "₹/kg, ex-mill + GST · டிசம்பர் 2026 (டிசம்பர் 21 புதுப்பிப்பு) · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும்",
+        "note_en": "₹/kg, ex-mill + GST · December 2026 (21 Dec update) · rates may change, confirm before ordering",
+        "label_head": "Count",
+        "columns": [
+          "₹/kg"
+        ],
+        "rows": [
+          {
+            "label": "20s",
+            "values": [
+              608
+            ]
+          },
+          {
+            "label": "24s",
+            "values": [
+              613
+            ]
+          },
+          {
+            "label": "30s",
+            "values": [
+              619
+            ]
+          },
+          {
+            "label": "34s",
+            "values": [
+              633
+            ]
+          },
+          {
+            "label": "40s",
+            "values": [
+              653
+            ]
+          },
+          {
+            "label": "45s",
+            "values": [
+              673
+            ]
+          },
+          {
+            "label": "50s",
+            "values": [
+              698
+            ]
+          },
+          {
+            "label": "60s",
+            "values": [
+              738
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Polyester — 21 Dec 2026 update",
+        "section": "blend",
+        "note_ta": "₹/kg, ex-mill + GST · டிசம்பர் 2026 (டிசம்பர் 21 புதுப்பிப்பு) · பழைய Polyester அட்டவணையும் கீழே உள்ளது, தேதியைப் பார்த்து ஒப்பிடவும் · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும்",
+        "note_en": "₹/kg, ex-mill + GST · December 2026 (21 Dec update) · earlier Polyester table below, compare by date · rates may change, confirm before ordering",
+        "label_head": "Count",
+        "columns": [
+          "₹/kg"
+        ],
+        "rows": [
+          {
+            "label": "10s",
+            "values": [
+              191
+            ]
+          },
+          {
+            "label": "16s",
+            "values": [
+              195
+            ]
+          },
+          {
+            "label": "20s",
+            "values": [
+              199
+            ]
+          },
+          {
+            "label": "24s",
+            "values": [
+              203
+            ]
+          },
+          {
+            "label": "30s",
+            "values": [
+              215
+            ]
+          },
+          {
+            "label": "34s",
+            "values": [
+              223
+            ]
+          },
+          {
+            "label": "40s",
+            "values": [
+              235
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cotton Semi / Combed / Compact / RL / Organic / Slub",
+        "section": "cotton",
+        "note_ta": "₹/kg · டிசம்பர் 2026 · GST நிலையை உறுதி செய்யவும் · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும் · Compact-இல் RL/Organic/Slub +₹2/kg · Double yarn 2/20s–2/80s உள்ளது (விலை இல்லை)",
+        "note_en": "₹/kg · December 2026 · confirm GST position · rates may change, confirm before ordering · RL/Organic/Slub in Compact +₹2/kg · Double yarn 2/20s–2/80s available (no rates)",
+        "label_head": "Type",
+        "columns": [
+          "10s",
+          "16s",
+          "20s",
+          "25s",
+          "30s",
+          "34s",
+          "40s"
+        ],
+        "rows": [
+          {
+            "label": "Semi",
+            "values": [
+              312,
+              316,
+              320,
+              328,
+              334,
+              344,
+              358
+            ]
+          },
+          {
+            "label": "Combed",
+            "values": [
+              318,
+              322,
+              326,
+              334,
+              340,
+              350,
+              364
+            ]
+          },
+          {
+            "label": "Compact",
+            "values": [
+              324,
+              328,
+              332,
+              340,
+              346,
+              356,
+              370
+            ]
+          },
+          {
+            "label": "RL",
+            "values": [
+              null,
+              null,
+              333,
+              341,
+              347,
+              357,
+              371
+            ]
+          },
+          {
+            "label": "Organic",
+            "values": [
+              null,
+              null,
+              353,
+              361,
+              367,
+              377,
+              391
+            ]
+          },
+          {
+            "label": "Combed Slub",
+            "values": [
+              null,
+              null,
+              351,
+              359,
+              365,
+              375,
+              389
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Melange Shades — Cotton",
+        "section": "melange",
+        "note_ta": "₹/kg · டிசம்பர் 2026 · GST நிலையை உறுதி செய்யவும் · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும் · Compact-இல் Melange +₹2/kg",
+        "note_en": "₹/kg · December 2026 · confirm GST position · rates may change, confirm before ordering · Melange in Compact +₹2/kg",
+        "label_head": "Shade",
+        "columns": [
+          "20s",
+          "25s",
+          "30s",
+          "34s",
+          "40s"
+        ],
+        "rows": [
+          {
+            "label": "Melange Ecru",
+            "values": [
+              346,
+              354,
+              360,
+              370,
+              384
+            ]
+          },
+          {
+            "label": "Melange Lt",
+            "values": [
+              348,
+              356,
+              362,
+              372,
+              386
+            ]
+          },
+          {
+            "label": "Melange Dk",
+            "values": [
+              356,
+              364,
+              370,
+              380,
+              394
+            ]
+          },
+          {
+            "label": "Melange Andhra",
+            "values": [
+              358,
+              366,
+              372,
+              382,
+              396
+            ]
+          },
+          {
+            "label": "Melange Charcoal",
+            "values": [
+              371,
+              379,
+              385,
+              395,
+              409
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Poly-Cotton Blends — December 2026",
+        "section": "blend",
+        "note_ta": "₹/kg · டிசம்பர் 2026 · GST நிலையை உறுதி செய்யவும் · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும்",
+        "note_en": "₹/kg · December 2026 · confirm GST position · rates may change, confirm before ordering",
+        "label_head": "Blend",
+        "columns": [
+          "10s",
+          "16s",
+          "20s",
+          "25s",
+          "30s",
+          "34s",
+          "40s"
+        ],
+        "rows": [
+          {
+            "label": "C60/P40 Semi",
+            "values": [
+              264,
+              271,
+              276,
+              282,
+              290,
+              300,
+              314
+            ]
+          },
+          {
+            "label": "C60/P40 Combed",
+            "values": [
+              270,
+              277,
+              282,
+              288,
+              296,
+              306,
+              320
+            ]
+          },
+          {
+            "label": "P65/C35 Semi",
+            "values": [
+              260,
+              267,
+              272,
+              278,
+              286,
+              296,
+              310
+            ]
+          },
+          {
+            "label": "P65/C35 Combed",
+            "values": [
+              266,
+              273,
+              278,
+              284,
+              292,
+              302,
+              316
+            ]
+          },
+          {
+            "label": "C80/P20 Semi",
+            "values": [
+              null,
+              null,
+              290,
+              298,
+              306,
+              316,
+              330
+            ]
+          },
+          {
+            "label": "C80/P20 Combed",
+            "values": [
+              null,
+              null,
+              296,
+              304,
+              312,
+              322,
+              336
+            ]
+          },
+          {
+            "label": "C52/P48 Semi",
+            "values": [
+              268,
+              275,
+              280,
+              286,
+              294,
+              304,
+              318
+            ]
+          },
+          {
+            "label": "C52/P48 Combed",
+            "values": [
+              274,
+              281,
+              286,
+              292,
+              300,
+              310,
+              324
+            ]
+          }
+        ]
+      },
+      {
+        "title": "OE White",
+        "section": "oe",
+        "note_ta": "₹/kg, GST இல்லாமல் (excluding GST) · டிசம்பர் 2026 · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும்",
+        "note_en": "₹/kg, excluding GST · December 2026 · rates may change, confirm before ordering",
+        "label_head": "Count",
+        "columns": [
+          "₹/kg (GST இல்லாமல்)"
+        ],
+        "rows": [
+          {
+            "label": "2s / 3s / 4s / 6s / 8s",
+            "values": [
+              162
+            ]
+          },
+          {
+            "label": "10s",
+            "values": [
+              165
+            ]
+          },
+          {
+            "label": "12s",
+            "values": [
+              167
+            ]
+          },
+          {
+            "label": "14s",
+            "values": [
+              170
+            ]
+          },
+          {
+            "label": "16s",
+            "values": [
+              172
+            ]
+          },
+          {
+            "label": "18s",
+            "values": [
+              175
+            ]
+          },
+          {
+            "label": "20s",
+            "values": [
+              178
+            ]
+          },
+          {
+            "label": "25s",
+            "values": [
+              191
+            ]
+          },
+          {
+            "label": "30s",
+            "values": [
+              209
+            ]
+          },
+          {
+            "label": "34s",
+            "values": [
+              230
+            ]
+          },
+          {
+            "label": "40s",
+            "values": [
+              252
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cotton Semi / Combed / Compact — ex-mill",
+        "section": "cotton",
+        "note_ta": "₹/kg, ex-mill + GST மற்றும் TCS 0.100% · டிசம்பர் 2026 · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும்",
+        "note_en": "₹/kg, ex-mill + GST & TCS 0.100% · December 2026 · rates may change, confirm before ordering",
+        "label_head": "Count",
+        "columns": [
+          "Semi",
+          "Combed",
+          "Compact"
+        ],
+        "rows": [
+          {
+            "label": "10s",
+            "values": [
+              315,
+              320,
+              325
+            ]
+          },
+          {
+            "label": "16s",
+            "values": [
+              320,
+              325,
+              330
+            ]
+          },
+          {
+            "label": "20s",
+            "values": [
+              325,
+              330,
+              335
+            ]
+          },
+          {
+            "label": "24s",
+            "values": [
+              330,
+              335,
+              340
+            ]
+          },
+          {
+            "label": "25s",
+            "values": [
+              331,
+              336,
+              341
+            ]
+          },
+          {
+            "label": "28s",
+            "values": [
+              337,
+              342,
+              347
+            ]
+          },
+          {
+            "label": "30s",
+            "values": [
+              340,
+              345,
+              350
+            ]
+          },
+          {
+            "label": "32s",
+            "values": [
+              346,
+              351,
+              356
+            ]
+          },
+          {
+            "label": "34s",
+            "values": [
+              350,
+              355,
+              360
+            ]
+          },
+          {
+            "label": "36s",
+            "values": [
+              353,
+              358,
+              363
+            ]
+          },
+          {
+            "label": "38s",
+            "values": [
+              356,
+              361,
+              366
+            ]
+          },
+          {
+            "label": "40s",
+            "values": [
+              360,
+              365,
+              370
+            ]
+          },
+          {
+            "label": "45s",
+            "values": [
+              null,
+              380,
+              385
+            ]
+          },
+          {
+            "label": "50s",
+            "values": [
+              null,
+              390,
+              395
+            ]
+          },
+          {
+            "label": "60s",
+            "values": [
+              null,
+              430,
+              435
+            ]
+          },
+          {
+            "label": "70s",
+            "values": [
+              null,
+              460,
+              465
+            ]
+          },
+          {
+            "label": "80s",
+            "values": [
+              null,
+              490,
+              495
+            ]
+          },
+          {
+            "label": "90s",
+            "values": [
+              null,
+              560,
+              565
+            ]
+          },
+          {
+            "label": "100s",
+            "values": [
+              null,
+              610,
+              615
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cotton Slub / Organic — ex-mill",
+        "section": "cotton",
+        "note_ta": "₹/kg, ex-mill + GST மற்றும் TCS 0.100% · டிசம்பர் 2026 · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும்",
+        "note_en": "₹/kg, ex-mill + GST & TCS 0.100% · December 2026 · rates may change, confirm before ordering",
+        "label_head": "Count",
+        "columns": [
+          "Combed Slub",
+          "Compact Slub",
+          "Organic",
+          "Compact Organic"
+        ],
+        "rows": [
+          {
+            "label": "20s",
+            "values": [
+              360,
+              365,
+              360,
+              365
+            ]
+          },
+          {
+            "label": "24s",
+            "values": [
+              365,
+              370,
+              365,
+              370
+            ]
+          },
+          {
+            "label": "25s",
+            "values": [
+              366,
+              371,
+              366,
+              371
+            ]
+          },
+          {
+            "label": "28s",
+            "values": [
+              372,
+              377,
+              372,
+              377
+            ]
+          },
+          {
+            "label": "30s",
+            "values": [
+              375,
+              380,
+              375,
+              380
+            ]
+          },
+          {
+            "label": "32s",
+            "values": [
+              381,
+              386,
+              381,
+              386
+            ]
+          },
+          {
+            "label": "34s",
+            "values": [
+              385,
+              390,
+              385,
+              390
+            ]
+          },
+          {
+            "label": "36s",
+            "values": [
+              388,
+              393,
+              388,
+              393
+            ]
+          },
+          {
+            "label": "38s",
+            "values": [
+              391,
+              396,
+              391,
+              396
+            ]
+          },
+          {
+            "label": "40s",
+            "values": [
+              395,
+              400,
+              395,
+              400
+            ]
+          },
+          {
+            "label": "45s",
+            "values": [
+              410,
+              415,
+              410,
+              415
+            ]
+          },
+          {
+            "label": "50s",
+            "values": [
+              420,
+              425,
+              420,
+              425
+            ]
+          },
+          {
+            "label": "60s",
+            "values": [
+              460,
+              465,
+              460,
+              465
+            ]
+          },
+          {
+            "label": "70s",
+            "values": [
+              490,
+              495,
+              490,
+              495
+            ]
+          },
+          {
+            "label": "80s",
+            "values": [
+              520,
+              525,
+              520,
+              525
+            ]
+          },
+          {
+            "label": "90s",
+            "values": [
+              590,
+              595,
+              590,
+              595
+            ]
+          },
+          {
+            "label": "100s",
+            "values": [
+              640,
+              645,
+              640,
+              645
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cotton RL — ex-mill",
+        "section": "cotton",
+        "note_ta": "₹/kg, ex-mill + GST மற்றும் TCS 0.100% · டிசம்பர் 2026 · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும்",
+        "note_en": "₹/kg, ex-mill + GST & TCS 0.100% · December 2026 · rates may change, confirm before ordering",
+        "label_head": "Count",
+        "columns": [
+          "Semi RL",
+          "Combed RL",
+          "Compact RL"
+        ],
+        "rows": [
+          {
+            "label": "20s",
+            "values": [
+              340,
+              345,
+              350
+            ]
+          },
+          {
+            "label": "24s",
+            "values": [
+              345,
+              350,
+              355
+            ]
+          },
+          {
+            "label": "25s",
+            "values": [
+              346,
+              351,
+              356
+            ]
+          },
+          {
+            "label": "28s",
+            "values": [
+              352,
+              357,
+              362
+            ]
+          },
+          {
+            "label": "30s",
+            "values": [
+              355,
+              360,
+              365
+            ]
+          },
+          {
+            "label": "32s",
+            "values": [
+              361,
+              366,
+              371
+            ]
+          },
+          {
+            "label": "34s",
+            "values": [
+              365,
+              370,
+              375
+            ]
+          },
+          {
+            "label": "36s",
+            "values": [
+              368,
+              373,
+              378
+            ]
+          },
+          {
+            "label": "38s",
+            "values": [
+              371,
+              376,
+              381
+            ]
+          },
+          {
+            "label": "40s",
+            "values": [
+              375,
+              380,
+              385
+            ]
+          },
+          {
+            "label": "45s",
+            "values": [
+              null,
+              395,
+              400
+            ]
+          },
+          {
+            "label": "50s",
+            "values": [
+              null,
+              405,
+              410
+            ]
+          },
+          {
+            "label": "60s",
+            "values": [
+              null,
+              445,
+              450
+            ]
+          },
+          {
+            "label": "70s",
+            "values": [
+              null,
+              475,
+              480
+            ]
+          },
+          {
+            "label": "80s",
+            "values": [
+              null,
+              505,
+              510
+            ]
+          },
+          {
+            "label": "90s",
+            "values": [
+              null,
+              575,
+              580
+            ]
+          },
+          {
+            "label": "100s",
+            "values": [
+              null,
+              625,
+              630
+            ]
+          }
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "count": "10s",
+        "vl": 316,
+        "rl": null,
+        "gl": null,
+        "slub": null
+      },
+      {
+        "count": "16s",
+        "vl": 316,
+        "rl": null,
+        "gl": 305,
+        "slub": null
+      },
+      {
+        "count": "18s",
+        "vl": 318,
+        "rl": null,
+        "gl": 307,
+        "slub": null
+      },
+      {
+        "count": "20s",
+        "vl": 320,
+        "rl": 327,
+        "gl": 309,
+        "slub": 345
+      },
+      {
+        "count": "22s",
+        "vl": 327,
+        "rl": null,
+        "gl": null,
+        "slub": null
+      },
+      {
+        "count": "25s",
+        "vl": 329,
+        "rl": 336,
+        "gl": 318,
+        "slub": 354
+      },
+      {
+        "count": "26s",
+        "vl": 332,
+        "rl": 339,
+        "gl": null,
+        "slub": null
+      },
+      {
+        "count": "28s",
+        "vl": 340,
+        "rl": 347,
+        "gl": null,
+        "slub": null
+      },
+      {
+        "count": "30s",
+        "vl": 341,
+        "rl": 348,
+        "gl": 330,
+        "slub": 366
+      },
+      {
+        "count": "32s",
+        "vl": 352,
+        "rl": 359,
+        "gl": null,
+        "slub": null
+      },
+      {
+        "count": "34s",
+        "vl": 353,
+        "rl": 360,
+        "gl": 342,
+        "slub": 378
+      },
+      {
+        "count": "36s",
+        "vl": 355,
+        "rl": 362,
+        "gl": null,
+        "slub": null
+      },
+      {
+        "count": "40s",
+        "vl": 369,
+        "rl": 376,
+        "gl": 358,
+        "slub": 394
+      },
+      {
+        "count": "44s",
+        "vl": 397,
+        "rl": null,
+        "gl": null,
+        "slub": null
+      },
+      {
+        "count": "50s",
+        "vl": null,
+        "rl": 426,
+        "gl": null,
+        "slub": null
+      }
+    ],
+    "extra_note_ta": "கீழே உள்ள மற்ற நூல் வகைகள்: December 2026 ex-mill விலைகள் (₹/kg). இவற்றில் GST சேர்ந்துள்ளதா என்பதை வாங்கும் முன் உறுதி செய்யவும்.",
+    "extra_tables": [
+      {
+        "title": "100% Viscose",
+        "columns": [
+          "RING",
+          "LLT"
+        ],
+        "rows": [
+          {
+            "count": "20/1",
+            "values": [
+              250,
+              225
+            ]
+          },
+          {
+            "count": "24/1",
+            "values": [
+              255,
+              230
+            ]
+          },
+          {
+            "count": "30/1",
+            "values": [
+              260,
+              235
+            ]
+          },
+          {
+            "count": "34/1",
+            "values": [
+              270,
+              245
+            ]
+          },
+          {
+            "count": "40/1",
+            "values": [
+              290,
+              265
+            ]
+          }
+        ]
+      },
+      {
+        "title": "100% Lenzing EcoVero",
+        "columns": [
+          "RING",
+          "LLT"
+        ],
+        "rows": [
+          {
+            "count": "20/1",
+            "values": [
+              275,
+              265
+            ]
+          },
+          {
+            "count": "24/1",
+            "values": [
+              280,
+              270
+            ]
+          },
+          {
+            "count": "30/1",
+            "values": [
+              285,
+              275
+            ]
+          },
+          {
+            "count": "34/1",
+            "values": [
+              295,
+              285
+            ]
+          },
+          {
+            "count": "40/1",
+            "values": [
+              315,
+              305
+            ]
+          }
+        ]
+      },
+      {
+        "title": "100% Livaeco",
+        "columns": [
+          "LLT"
+        ],
+        "rows": [
+          {
+            "count": "20/1",
+            "values": [
+              260
+            ]
+          },
+          {
+            "count": "24/1",
+            "values": [
+              265
+            ]
+          },
+          {
+            "count": "30/1",
+            "values": [
+              270
+            ]
+          },
+          {
+            "count": "34/1",
+            "values": [
+              280
+            ]
+          },
+          {
+            "count": "40/1",
+            "values": [
+              300
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cotton/Viscose 52/48",
+        "columns": [
+          "RING"
+        ],
+        "rows": [
+          {
+            "count": "20/1",
+            "values": [
+              305
+            ]
+          },
+          {
+            "count": "24/1",
+            "values": [
+              310
+            ]
+          },
+          {
+            "count": "30/1",
+            "values": [
+              315
+            ]
+          },
+          {
+            "count": "34/1",
+            "values": [
+              325
+            ]
+          },
+          {
+            "count": "40/1",
+            "values": [
+              345
+            ]
+          }
+        ]
+      },
+      {
+        "title": "100% Lenzing MicroModal",
+        "columns": [
+          "RING",
+          "LLT"
+        ],
+        "rows": [
+          {
+            "count": "20/1",
+            "values": [
+              450,
+              440
+            ]
+          },
+          {
+            "count": "24/1",
+            "values": [
+              455,
+              445
+            ]
+          },
+          {
+            "count": "30/1",
+            "values": [
+              460,
+              450
+            ]
+          },
+          {
+            "count": "34/1",
+            "values": [
+              475,
+              465
+            ]
+          },
+          {
+            "count": "40/1",
+            "values": [
+              495,
+              485
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cotton/Modal",
+        "columns": [
+          "52/48",
+          "60/40"
+        ],
+        "rows": [
+          {
+            "count": "20/1",
+            "values": [
+              400,
+              390
+            ]
+          },
+          {
+            "count": "24/1",
+            "values": [
+              405,
+              395
+            ]
+          },
+          {
+            "count": "30/1",
+            "values": [
+              410,
+              400
+            ]
+          },
+          {
+            "count": "34/1",
+            "values": [
+              420,
+              410
+            ]
+          },
+          {
+            "count": "40/1",
+            "values": [
+              440,
+              430
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Supima/MicroModal 52/48",
+        "columns": [
+          "52/48"
+        ],
+        "rows": [
+          {
+            "count": "20/1",
+            "values": [
+              null
+            ]
+          },
+          {
+            "count": "24/1",
+            "values": [
+              null
+            ]
+          },
+          {
+            "count": "30/1",
+            "values": [
+              600
+            ]
+          },
+          {
+            "count": "34/1",
+            "values": [
+              615
+            ]
+          },
+          {
+            "count": "40/1",
+            "values": [
+              640
+            ]
+          }
+        ]
+      },
+      {
+        "title": "100% Bamboo",
+        "columns": [
+          "RING"
+        ],
+        "rows": [
+          {
+            "count": "20/1",
+            "values": [
+              325
+            ]
+          },
+          {
+            "count": "24/1",
+            "values": [
+              330
+            ]
+          },
+          {
+            "count": "30/1",
+            "values": [
+              335
+            ]
+          },
+          {
+            "count": "34/1",
+            "values": [
+              345
+            ]
+          },
+          {
+            "count": "40/1",
+            "values": [
+              365
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Tencel",
+        "columns": [
+          "A100",
+          "LF"
+        ],
+        "rows": [
+          {
+            "count": "20/1",
+            "values": [
+              575,
+              405
+            ]
+          },
+          {
+            "count": "24/1",
+            "values": [
+              580,
+              410
+            ]
+          },
+          {
+            "count": "30/1",
+            "values": [
+              585,
+              415
+            ]
+          },
+          {
+            "count": "34/1",
+            "values": [
+              600,
+              425
+            ]
+          },
+          {
+            "count": "40/1",
+            "values": [
+              620,
+              445
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Tencel LF/Cotton 48/52",
+        "columns": [
+          "48/52"
+        ],
+        "rows": [
+          {
+            "count": "20/1",
+            "values": [
+              375
+            ]
+          },
+          {
+            "count": "24/1",
+            "values": [
+              380
+            ]
+          },
+          {
+            "count": "30/1",
+            "values": [
+              390
+            ]
+          },
+          {
+            "count": "34/1",
+            "values": [
+              400
+            ]
+          },
+          {
+            "count": "40/1",
+            "values": [
+              420
+            ]
+          }
+        ]
+      },
+      {
+        "title": "100% Birla MicroModal",
+        "columns": [
+          "RING"
+        ],
+        "rows": [
+          {
+            "count": "20/1",
+            "values": [
+              415
+            ]
+          },
+          {
+            "count": "24/1",
+            "values": [
+              420
+            ]
+          },
+          {
+            "count": "30/1",
+            "values": [
+              425
+            ]
+          },
+          {
+            "count": "34/1",
+            "values": [
+              435
+            ]
+          },
+          {
+            "count": "40/1",
+            "values": [
+              455
+            ]
+          }
+        ]
+      },
+      {
+        "title": "100% Polyester",
+        "columns": [
+          "LLT"
+        ],
+        "rows": [
+          {
+            "count": "20/1",
+            "values": [
+              210
+            ]
+          },
+          {
+            "count": "24/1",
+            "values": [
+              215
+            ]
+          },
+          {
+            "count": "30/1",
+            "values": [
+              220
+            ]
+          },
+          {
+            "count": "34/1",
+            "values": [
+              230
+            ]
+          },
+          {
+            "count": "40/1",
+            "values": [
+              250
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Polyester/Viscose 65/35",
+        "columns": [
+          "LLT"
+        ],
+        "rows": [
+          {
+            "count": "20/1",
+            "values": [
+              215
+            ]
+          },
+          {
+            "count": "24/1",
+            "values": [
+              220
+            ]
+          },
+          {
+            "count": "30/1",
+            "values": [
+              225
+            ]
+          },
+          {
+            "count": "34/1",
+            "values": [
+              235
+            ]
+          },
+          {
+            "count": "40/1",
+            "values": [
+              260
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Polyester/Cotton 65/35",
+        "columns": [
+          "LLT"
+        ],
+        "rows": [
+          {
+            "count": "20/1",
+            "values": [
+              245
+            ]
+          },
+          {
+            "count": "24/1",
+            "values": [
+              250
+            ]
+          },
+          {
+            "count": "30/1",
+            "values": [
+              255
+            ]
+          },
+          {
+            "count": "34/1",
+            "values": [
+              265
+            ]
+          },
+          {
+            "count": "40/1",
+            "values": [
+              290
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cotton/Polyester 60/40",
+        "columns": [
+          "LLT"
+        ],
+        "rows": [
+          {
+            "count": "20/1",
+            "values": [
+              318
+            ]
+          },
+          {
+            "count": "25/1",
+            "values": [
+              323
+            ]
+          },
+          {
+            "count": "30/1",
+            "values": [
+              328
+            ]
+          },
+          {
+            "count": "34/1",
+            "values": [
+              339
+            ]
+          },
+          {
+            "count": "40/1",
+            "values": [
+              358
+            ]
+          }
+        ]
+      }
+    ]
   }
- ],
- "title_ta": "திருப்பூர் செய்திகள்",
- "yarn_rates": {
-  "as_of": "2027-01",
-  "reported_on": "2027-01-01",
-  "source_name": "",
-  "source_url": "",
-  "unit": "₹/kg (GST உட்பட)",
-  "note_ta": "குறிப்பு: Greige/Kora 100% Cotton விலைகள் ஒரு கிலோவுக்கு (₹/kg), GST உட்பட — ஜனவரி 1–15, 2027 வரை செல்லும். டிசம்பர் 2026 GST உட்பட விலையுடன் ஒப்பிடும்போது: 20s +₹20–21, 25s +₹16–17, 30s +₹10, 34s +₹4–6, 40s +₹9–10 (VL/RL/GL). Compact yarn +₹5/kg, Slub +₹20/kg கூடுதல் (GST-க்கு முன்). வாங்கும் முன் இன்றைய விலையை உறுதி செய்யவும்.",
-  "added_tables": [
-   {
-    "title": "Cotton OE — Platinum (CSP 1500+)",
-    "note_ta": "₹/kg, GST உட்பட · டிசம்பர் 2026 – ஜனவரி 15, 2027 வரை",
-    "note_en": "₹/kg, incl. GST · December 2026 – valid up to 15 Jan 2027",
-    "label_head": "Count",
-    "columns": [
-     "₹/kg (GST உட்பட)"
-    ],
-    "rows": [
-     {
-      "label": "16s OE",
-      "values": [
-       241.5
-      ]
-     },
-     {
-      "label": "20s OE",
-      "values": [
-       246.75
-      ]
-     },
-     {
-      "label": "25s OE",
-      "values": [
-       262.5
-      ]
-     },
-     {
-      "label": "30s OE",
-      "values": [
-       283.5
-      ]
-     }
-    ],
-    "section": "oe"
-   },
-   {
-    "title": "Melange Yarns — January 2027",
-    "note_ta": "₹/kg, ex-mill, GST கூடுதல் · ஜனவரி 1–15, 2027 வரை செல்லும்",
-    "note_en": "₹/kg, ex-mill, GST extra · valid 1–15 Jan 2027",
-    "label_head": "Shade",
-    "columns": [
-     "20s",
-     "25s",
-     "30s",
-     "34s",
-     "40s"
-    ],
-    "rows": [
-     {
-      "label": "SR01 Ecru 98C/2P",
-      "values": [
-       327,
-       332,
-       337,
-       350,
-       364
-      ]
-     },
-     {
-      "label": "SR02 Lt Grey 93C/7P",
-      "values": [
-       329,
-       334,
-       339,
-       352,
-       366
-      ]
-     },
-     {
-      "label": "SR03 Grey 88C/12P",
-      "values": [
-       329,
-       334,
-       339,
-       352,
-       366
-      ]
-     },
-     {
-      "label": "SR04 Anthra 55C/45P",
-      "values": [
-       374,
-       379,
-       384,
-       396,
-       411
-      ]
-     },
-     {
-      "label": "SR06 Charcoal 55C/45P",
-      "values": [
-       391,
-       396,
-       401,
-       414,
-       425
-      ]
-     },
-     {
-      "label": "7646-B OAT 55C/45P",
-      "values": [
-       329,
-       334,
-       339,
-       352,
-       366
-      ]
-     },
-     {
-      "label": "SR01/SR02/SR03 ECO 55C/45P",
-      "values": [
-       309,
-       314,
-       319,
-       332,
-       346
-      ]
-     }
-    ],
-    "section": "melange"
-   },
-   {
-    "title": "OE Recycled Colour — C/P 60/40",
-    "note_ta": "₹/kg, ex-mill · டிசம்பர் 2026 · GST சேர்ந்துள்ளதா என்பதை வாங்கும் முன் உறுதி செய்யவும்",
-    "note_en": "₹/kg, ex-mill · December 2026 · confirm GST before buying",
-    "label_head": "Shade",
-    "columns": [
-     "20s",
-     "25s",
-     "28s",
-     "32s",
-     "40s"
-    ],
-    "rows": [
-     {
-      "label": "Dark shades",
-      "values": [
-       195,
-       210,
-       225,
-       246,
-       272
-      ]
-     },
-     {
-      "label": "Grey Melange",
-      "values": [
-       205,
-       220,
-       235,
-       256,
-       282
-      ]
-     },
-     {
-      "label": "Silver Melange",
-      "values": [
-       218,
-       233,
-       248,
-       269,
-       295
-      ]
-     },
-     {
-      "label": "Tomato Red / Royal / Ink Blue / Red / Regal",
-      "values": [
-       220,
-       235,
-       250,
-       271,
-       297
-      ]
-     },
-     {
-      "label": "Matra shades",
-      "values": [
-       225,
-       240,
-       255,
-       276,
-       302
-      ]
-     }
-    ],
-    "section": "oe"
-   },
-   {
-    "title": "Recycled Colour Shades — December 2026",
-    "section": "oe",
-    "note_ta": "₹/kg · டிசம்பர் 2026 · GST கூடுதல் · ஆர்டர் செய்யும் போது விலையை உறுதி செய்யவும்",
-    "note_en": "₹/kg · December 2026 · GST extra · confirm rate at time of order",
-    "label_head": "Shade",
-    "columns": [
-     "20s",
-     "24s",
-     "28s"
-    ],
-    "rows": [
-     {
-      "label": "Black",
-      "values": [
-       185,
-       200,
-       215
-      ]
-     },
-     {
-      "label": "Navy",
-      "values": [
-       185,
-       200,
-       215
-      ]
-     },
-     {
-      "label": "Navy Melange",
-      "values": [
-       185,
-       200,
-       215
-      ]
-     },
-     {
-      "label": "Grey Melange",
-      "values": [
-       190,
-       205,
-       220
-      ]
-     },
-     {
-      "label": "Andhra Melange",
-      "values": [
-       195,
-       210,
-       225
-      ]
-     },
-     {
-      "label": "Charcoal",
-      "values": [
-       185,
-       200,
-       215
-      ]
-     },
-     {
-      "label": "White Melange",
-      "values": [
-       200,
-       210,
-       230
-      ]
-     },
-     {
-      "label": "Bleach White",
-      "values": [
-       215,
-       225,
-       235
-      ]
-     },
-     {
-      "label": "Half White",
-      "values": [
-       220,
-       230,
-       240
-      ]
-     },
-     {
-      "label": "Cora (Raw White)",
-      "values": [
-       220,
-       230,
-       240
-      ]
-     },
-     {
-      "label": "Steel Grey",
-      "values": [
-       190,
-       205,
-       220
-      ]
-     },
-     {
-      "label": "All Colours — Special Price",
-      "values": [
-       225,
-       240,
-       255
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Poly-Cotton Blends — 21 Dec 2026 update",
-    "section": "blend",
-    "note_ta": "₹/kg, ex-mill + GST · டிசம்பர் 2026 (டிசம்பர் 21 புதுப்பிப்பு) · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும்",
-    "note_en": "₹/kg, ex-mill + GST · December 2026 (21 Dec update) · rates may change, confirm before ordering",
-    "label_head": "Blend",
-    "columns": [
-     "10s",
-     "16s",
-     "20s",
-     "24s",
-     "30s",
-     "34s",
-     "40s"
-    ],
-    "rows": [
-     {
-      "label": "PC Combed Compact 40/60",
-      "values": [
-       268,
-       273,
-       276,
-       280,
-       285,
-       296,
-       315
-      ]
-     },
-     {
-      "label": "PC 48/52",
-      "values": [
-       null,
-       null,
-       270,
-       274,
-       279,
-       290,
-       309
-      ]
-     },
-     {
-      "label": "PC 20/80",
-      "values": [
-       305,
-       310,
-       313,
-       317,
-       322,
-       333,
-       352
-      ]
-     },
-     {
-      "label": "PC Combed 65/35",
-      "values": [
-       null,
-       257,
-       261,
-       266,
-       271,
-       282,
-       296
-      ]
-     },
-     {
-      "label": "PC Semi 40/60",
-      "values": [
-       247,
-       257,
-       null,
-       null,
-       null,
-       null,
-       null
-      ]
-     },
-     {
-      "label": "PC Semi 65/35",
-      "values": [
-       230,
-       240,
-       null,
-       null,
-       null,
-       null,
-       null
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Pima Cotton — 21 Dec 2026 update",
-    "section": "cotton",
-    "note_ta": "₹/kg, ex-mill + GST · டிசம்பர் 2026 (டிசம்பர் 21 புதுப்பிப்பு) · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும்",
-    "note_en": "₹/kg, ex-mill + GST · December 2026 (21 Dec update) · rates may change, confirm before ordering",
-    "label_head": "Count",
-    "columns": [
-     "₹/kg"
-    ],
-    "rows": [
-     {
-      "label": "20s",
-      "values": [
-       608
-      ]
-     },
-     {
-      "label": "24s",
-      "values": [
-       613
-      ]
-     },
-     {
-      "label": "30s",
-      "values": [
-       619
-      ]
-     },
-     {
-      "label": "34s",
-      "values": [
-       633
-      ]
-     },
-     {
-      "label": "40s",
-      "values": [
-       653
-      ]
-     },
-     {
-      "label": "45s",
-      "values": [
-       673
-      ]
-     },
-     {
-      "label": "50s",
-      "values": [
-       698
-      ]
-     },
-     {
-      "label": "60s",
-      "values": [
-       738
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Polyester — 21 Dec 2026 update",
-    "section": "blend",
-    "note_ta": "₹/kg, ex-mill + GST · டிசம்பர் 2026 (டிசம்பர் 21 புதுப்பிப்பு) · பழைய Polyester அட்டவணையும் கீழே உள்ளது, தேதியைப் பார்த்து ஒப்பிடவும் · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும்",
-    "note_en": "₹/kg, ex-mill + GST · December 2026 (21 Dec update) · earlier Polyester table below, compare by date · rates may change, confirm before ordering",
-    "label_head": "Count",
-    "columns": [
-     "₹/kg"
-    ],
-    "rows": [
-     {
-      "label": "10s",
-      "values": [
-       191
-      ]
-     },
-     {
-      "label": "16s",
-      "values": [
-       195
-      ]
-     },
-     {
-      "label": "20s",
-      "values": [
-       199
-      ]
-     },
-     {
-      "label": "24s",
-      "values": [
-       203
-      ]
-     },
-     {
-      "label": "30s",
-      "values": [
-       215
-      ]
-     },
-     {
-      "label": "34s",
-      "values": [
-       223
-      ]
-     },
-     {
-      "label": "40s",
-      "values": [
-       235
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Cotton Semi / Combed / Compact / RL / Organic / Slub",
-    "section": "cotton",
-    "note_ta": "₹/kg · டிசம்பர் 2026 · GST நிலையை உறுதி செய்யவும் · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும் · Compact-இல் RL/Organic/Slub +₹2/kg · Double yarn 2/20s–2/80s உள்ளது (விலை இல்லை)",
-    "note_en": "₹/kg · December 2026 · confirm GST position · rates may change, confirm before ordering · RL/Organic/Slub in Compact +₹2/kg · Double yarn 2/20s–2/80s available (no rates)",
-    "label_head": "Type",
-    "columns": [
-     "10s",
-     "16s",
-     "20s",
-     "25s",
-     "30s",
-     "34s",
-     "40s"
-    ],
-    "rows": [
-     {
-      "label": "Semi",
-      "values": [
-       312,
-       316,
-       320,
-       328,
-       334,
-       344,
-       358
-      ]
-     },
-     {
-      "label": "Combed",
-      "values": [
-       318,
-       322,
-       326,
-       334,
-       340,
-       350,
-       364
-      ]
-     },
-     {
-      "label": "Compact",
-      "values": [
-       324,
-       328,
-       332,
-       340,
-       346,
-       356,
-       370
-      ]
-     },
-     {
-      "label": "RL",
-      "values": [
-       null,
-       null,
-       333,
-       341,
-       347,
-       357,
-       371
-      ]
-     },
-     {
-      "label": "Organic",
-      "values": [
-       null,
-       null,
-       353,
-       361,
-       367,
-       377,
-       391
-      ]
-     },
-     {
-      "label": "Combed Slub",
-      "values": [
-       null,
-       null,
-       351,
-       359,
-       365,
-       375,
-       389
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Melange Shades — Cotton",
-    "section": "melange",
-    "note_ta": "₹/kg · டிசம்பர் 2026 · GST நிலையை உறுதி செய்யவும் · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும் · Compact-இல் Melange +₹2/kg",
-    "note_en": "₹/kg · December 2026 · confirm GST position · rates may change, confirm before ordering · Melange in Compact +₹2/kg",
-    "label_head": "Shade",
-    "columns": [
-     "20s",
-     "25s",
-     "30s",
-     "34s",
-     "40s"
-    ],
-    "rows": [
-     {
-      "label": "Melange Ecru",
-      "values": [
-       346,
-       354,
-       360,
-       370,
-       384
-      ]
-     },
-     {
-      "label": "Melange Lt",
-      "values": [
-       348,
-       356,
-       362,
-       372,
-       386
-      ]
-     },
-     {
-      "label": "Melange Dk",
-      "values": [
-       356,
-       364,
-       370,
-       380,
-       394
-      ]
-     },
-     {
-      "label": "Melange Andhra",
-      "values": [
-       358,
-       366,
-       372,
-       382,
-       396
-      ]
-     },
-     {
-      "label": "Melange Charcoal",
-      "values": [
-       371,
-       379,
-       385,
-       395,
-       409
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Poly-Cotton Blends — December 2026",
-    "section": "blend",
-    "note_ta": "₹/kg · டிசம்பர் 2026 · GST நிலையை உறுதி செய்யவும் · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும்",
-    "note_en": "₹/kg · December 2026 · confirm GST position · rates may change, confirm before ordering",
-    "label_head": "Blend",
-    "columns": [
-     "10s",
-     "16s",
-     "20s",
-     "25s",
-     "30s",
-     "34s",
-     "40s"
-    ],
-    "rows": [
-     {
-      "label": "C60/P40 Semi",
-      "values": [
-       264,
-       271,
-       276,
-       282,
-       290,
-       300,
-       314
-      ]
-     },
-     {
-      "label": "C60/P40 Combed",
-      "values": [
-       270,
-       277,
-       282,
-       288,
-       296,
-       306,
-       320
-      ]
-     },
-     {
-      "label": "P65/C35 Semi",
-      "values": [
-       260,
-       267,
-       272,
-       278,
-       286,
-       296,
-       310
-      ]
-     },
-     {
-      "label": "P65/C35 Combed",
-      "values": [
-       266,
-       273,
-       278,
-       284,
-       292,
-       302,
-       316
-      ]
-     },
-     {
-      "label": "C80/P20 Semi",
-      "values": [
-       null,
-       null,
-       290,
-       298,
-       306,
-       316,
-       330
-      ]
-     },
-     {
-      "label": "C80/P20 Combed",
-      "values": [
-       null,
-       null,
-       296,
-       304,
-       312,
-       322,
-       336
-      ]
-     },
-     {
-      "label": "C52/P48 Semi",
-      "values": [
-       268,
-       275,
-       280,
-       286,
-       294,
-       304,
-       318
-      ]
-     },
-     {
-      "label": "C52/P48 Combed",
-      "values": [
-       274,
-       281,
-       286,
-       292,
-       300,
-       310,
-       324
-      ]
-     }
-    ]
-   },
-   {
-    "title": "OE White",
-    "section": "oe",
-    "note_ta": "₹/kg, GST இல்லாமல் (excluding GST) · டிசம்பர் 2026 · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும்",
-    "note_en": "₹/kg, excluding GST · December 2026 · rates may change, confirm before ordering",
-    "label_head": "Count",
-    "columns": [
-     "₹/kg (GST இல்லாமல்)"
-    ],
-    "rows": [
-     {
-      "label": "2s / 3s / 4s / 6s / 8s",
-      "values": [
-       162
-      ]
-     },
-     {
-      "label": "10s",
-      "values": [
-       165
-      ]
-     },
-     {
-      "label": "12s",
-      "values": [
-       167
-      ]
-     },
-     {
-      "label": "14s",
-      "values": [
-       170
-      ]
-     },
-     {
-      "label": "16s",
-      "values": [
-       172
-      ]
-     },
-     {
-      "label": "18s",
-      "values": [
-       175
-      ]
-     },
-     {
-      "label": "20s",
-      "values": [
-       178
-      ]
-     },
-     {
-      "label": "25s",
-      "values": [
-       191
-      ]
-     },
-     {
-      "label": "30s",
-      "values": [
-       209
-      ]
-     },
-     {
-      "label": "34s",
-      "values": [
-       230
-      ]
-     },
-     {
-      "label": "40s",
-      "values": [
-       252
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Cotton Semi / Combed / Compact — ex-mill",
-    "section": "cotton",
-    "note_ta": "₹/kg, ex-mill + GST மற்றும் TCS 0.100% · டிசம்பர் 2026 · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும்",
-    "note_en": "₹/kg, ex-mill + GST & TCS 0.100% · December 2026 · rates may change, confirm before ordering",
-    "label_head": "Count",
-    "columns": [
-     "Semi",
-     "Combed",
-     "Compact"
-    ],
-    "rows": [
-     {
-      "label": "10s",
-      "values": [
-       315,
-       320,
-       325
-      ]
-     },
-     {
-      "label": "16s",
-      "values": [
-       320,
-       325,
-       330
-      ]
-     },
-     {
-      "label": "20s",
-      "values": [
-       325,
-       330,
-       335
-      ]
-     },
-     {
-      "label": "24s",
-      "values": [
-       330,
-       335,
-       340
-      ]
-     },
-     {
-      "label": "25s",
-      "values": [
-       331,
-       336,
-       341
-      ]
-     },
-     {
-      "label": "28s",
-      "values": [
-       337,
-       342,
-       347
-      ]
-     },
-     {
-      "label": "30s",
-      "values": [
-       340,
-       345,
-       350
-      ]
-     },
-     {
-      "label": "32s",
-      "values": [
-       346,
-       351,
-       356
-      ]
-     },
-     {
-      "label": "34s",
-      "values": [
-       350,
-       355,
-       360
-      ]
-     },
-     {
-      "label": "36s",
-      "values": [
-       353,
-       358,
-       363
-      ]
-     },
-     {
-      "label": "38s",
-      "values": [
-       356,
-       361,
-       366
-      ]
-     },
-     {
-      "label": "40s",
-      "values": [
-       360,
-       365,
-       370
-      ]
-     },
-     {
-      "label": "45s",
-      "values": [
-       null,
-       380,
-       385
-      ]
-     },
-     {
-      "label": "50s",
-      "values": [
-       null,
-       390,
-       395
-      ]
-     },
-     {
-      "label": "60s",
-      "values": [
-       null,
-       430,
-       435
-      ]
-     },
-     {
-      "label": "70s",
-      "values": [
-       null,
-       460,
-       465
-      ]
-     },
-     {
-      "label": "80s",
-      "values": [
-       null,
-       490,
-       495
-      ]
-     },
-     {
-      "label": "90s",
-      "values": [
-       null,
-       560,
-       565
-      ]
-     },
-     {
-      "label": "100s",
-      "values": [
-       null,
-       610,
-       615
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Cotton Slub / Organic — ex-mill",
-    "section": "cotton",
-    "note_ta": "₹/kg, ex-mill + GST மற்றும் TCS 0.100% · டிசம்பர் 2026 · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும்",
-    "note_en": "₹/kg, ex-mill + GST & TCS 0.100% · December 2026 · rates may change, confirm before ordering",
-    "label_head": "Count",
-    "columns": [
-     "Combed Slub",
-     "Compact Slub",
-     "Organic",
-     "Compact Organic"
-    ],
-    "rows": [
-     {
-      "label": "20s",
-      "values": [
-       360,
-       365,
-       360,
-       365
-      ]
-     },
-     {
-      "label": "24s",
-      "values": [
-       365,
-       370,
-       365,
-       370
-      ]
-     },
-     {
-      "label": "25s",
-      "values": [
-       366,
-       371,
-       366,
-       371
-      ]
-     },
-     {
-      "label": "28s",
-      "values": [
-       372,
-       377,
-       372,
-       377
-      ]
-     },
-     {
-      "label": "30s",
-      "values": [
-       375,
-       380,
-       375,
-       380
-      ]
-     },
-     {
-      "label": "32s",
-      "values": [
-       381,
-       386,
-       381,
-       386
-      ]
-     },
-     {
-      "label": "34s",
-      "values": [
-       385,
-       390,
-       385,
-       390
-      ]
-     },
-     {
-      "label": "36s",
-      "values": [
-       388,
-       393,
-       388,
-       393
-      ]
-     },
-     {
-      "label": "38s",
-      "values": [
-       391,
-       396,
-       391,
-       396
-      ]
-     },
-     {
-      "label": "40s",
-      "values": [
-       395,
-       400,
-       395,
-       400
-      ]
-     },
-     {
-      "label": "45s",
-      "values": [
-       410,
-       415,
-       410,
-       415
-      ]
-     },
-     {
-      "label": "50s",
-      "values": [
-       420,
-       425,
-       420,
-       425
-      ]
-     },
-     {
-      "label": "60s",
-      "values": [
-       460,
-       465,
-       460,
-       465
-      ]
-     },
-     {
-      "label": "70s",
-      "values": [
-       490,
-       495,
-       490,
-       495
-      ]
-     },
-     {
-      "label": "80s",
-      "values": [
-       520,
-       525,
-       520,
-       525
-      ]
-     },
-     {
-      "label": "90s",
-      "values": [
-       590,
-       595,
-       590,
-       595
-      ]
-     },
-     {
-      "label": "100s",
-      "values": [
-       640,
-       645,
-       640,
-       645
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Cotton RL — ex-mill",
-    "section": "cotton",
-    "note_ta": "₹/kg, ex-mill + GST மற்றும் TCS 0.100% · டிசம்பர் 2026 · விலை மாறலாம், ஆர்டருக்கு முன் உறுதி செய்யவும்",
-    "note_en": "₹/kg, ex-mill + GST & TCS 0.100% · December 2026 · rates may change, confirm before ordering",
-    "label_head": "Count",
-    "columns": [
-     "Semi RL",
-     "Combed RL",
-     "Compact RL"
-    ],
-    "rows": [
-     {
-      "label": "20s",
-      "values": [
-       340,
-       345,
-       350
-      ]
-     },
-     {
-      "label": "24s",
-      "values": [
-       345,
-       350,
-       355
-      ]
-     },
-     {
-      "label": "25s",
-      "values": [
-       346,
-       351,
-       356
-      ]
-     },
-     {
-      "label": "28s",
-      "values": [
-       352,
-       357,
-       362
-      ]
-     },
-     {
-      "label": "30s",
-      "values": [
-       355,
-       360,
-       365
-      ]
-     },
-     {
-      "label": "32s",
-      "values": [
-       361,
-       366,
-       371
-      ]
-     },
-     {
-      "label": "34s",
-      "values": [
-       365,
-       370,
-       375
-      ]
-     },
-     {
-      "label": "36s",
-      "values": [
-       368,
-       373,
-       378
-      ]
-     },
-     {
-      "label": "38s",
-      "values": [
-       371,
-       376,
-       381
-      ]
-     },
-     {
-      "label": "40s",
-      "values": [
-       375,
-       380,
-       385
-      ]
-     },
-     {
-      "label": "45s",
-      "values": [
-       null,
-       395,
-       400
-      ]
-     },
-     {
-      "label": "50s",
-      "values": [
-       null,
-       405,
-       410
-      ]
-     },
-     {
-      "label": "60s",
-      "values": [
-       null,
-       445,
-       450
-      ]
-     },
-     {
-      "label": "70s",
-      "values": [
-       null,
-       475,
-       480
-      ]
-     },
-     {
-      "label": "80s",
-      "values": [
-       null,
-       505,
-       510
-      ]
-     },
-     {
-      "label": "90s",
-      "values": [
-       null,
-       575,
-       580
-      ]
-     },
-     {
-      "label": "100s",
-      "values": [
-       null,
-       625,
-       630
-      ]
-     }
-    ]
-   }
-  ],
-  "rows": [
-   {
-    "count": "20s",
-    "vl": 340,
-    "rl": 348,
-    "gl": 330,
-    "slub": 361
-   },
-   {
-    "count": "25s",
-    "vl": 345,
-    "rl": 353,
-    "gl": 335,
-    "slub": 366
-   },
-   {
-    "count": "30s",
-    "vl": 351,
-    "rl": 358,
-    "gl": 340,
-    "slub": 372
-   },
-   {
-    "count": "34s",
-    "vl": 358,
-    "rl": 364,
-    "gl": 348,
-    "slub": 379
-   },
-   {
-    "count": "40s",
-    "vl": 379,
-    "rl": 385,
-    "gl": 368,
-    "slub": 400
-   }
-  ],
-  "extra_note_ta": "கீழே உள்ள மற்ற நூல் வகைகள்: December 2026 ex-mill விலைகள் (₹/kg). இவற்றில் GST சேர்ந்துள்ளதா என்பதை வாங்கும் முன் உறுதி செய்யவும்.",
-  "extra_tables": [
-   {
-    "title": "100% Viscose",
-    "columns": [
-     "RING",
-     "LLT"
-    ],
-    "rows": [
-     {
-      "count": "20/1",
-      "values": [
-       250,
-       225
-      ]
-     },
-     {
-      "count": "24/1",
-      "values": [
-       255,
-       230
-      ]
-     },
-     {
-      "count": "30/1",
-      "values": [
-       260,
-       235
-      ]
-     },
-     {
-      "count": "34/1",
-      "values": [
-       270,
-       245
-      ]
-     },
-     {
-      "count": "40/1",
-      "values": [
-       290,
-       265
-      ]
-     }
-    ]
-   },
-   {
-    "title": "100% Lenzing EcoVero",
-    "columns": [
-     "RING",
-     "LLT"
-    ],
-    "rows": [
-     {
-      "count": "20/1",
-      "values": [
-       275,
-       265
-      ]
-     },
-     {
-      "count": "24/1",
-      "values": [
-       280,
-       270
-      ]
-     },
-     {
-      "count": "30/1",
-      "values": [
-       285,
-       275
-      ]
-     },
-     {
-      "count": "34/1",
-      "values": [
-       295,
-       285
-      ]
-     },
-     {
-      "count": "40/1",
-      "values": [
-       315,
-       305
-      ]
-     }
-    ]
-   },
-   {
-    "title": "100% Livaeco",
-    "columns": [
-     "LLT"
-    ],
-    "rows": [
-     {
-      "count": "20/1",
-      "values": [
-       260
-      ]
-     },
-     {
-      "count": "24/1",
-      "values": [
-       265
-      ]
-     },
-     {
-      "count": "30/1",
-      "values": [
-       270
-      ]
-     },
-     {
-      "count": "34/1",
-      "values": [
-       280
-      ]
-     },
-     {
-      "count": "40/1",
-      "values": [
-       300
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Cotton/Viscose 52/48",
-    "columns": [
-     "RING"
-    ],
-    "rows": [
-     {
-      "count": "20/1",
-      "values": [
-       305
-      ]
-     },
-     {
-      "count": "24/1",
-      "values": [
-       310
-      ]
-     },
-     {
-      "count": "30/1",
-      "values": [
-       315
-      ]
-     },
-     {
-      "count": "34/1",
-      "values": [
-       325
-      ]
-     },
-     {
-      "count": "40/1",
-      "values": [
-       345
-      ]
-     }
-    ]
-   },
-   {
-    "title": "100% Lenzing MicroModal",
-    "columns": [
-     "RING",
-     "LLT"
-    ],
-    "rows": [
-     {
-      "count": "20/1",
-      "values": [
-       450,
-       440
-      ]
-     },
-     {
-      "count": "24/1",
-      "values": [
-       455,
-       445
-      ]
-     },
-     {
-      "count": "30/1",
-      "values": [
-       460,
-       450
-      ]
-     },
-     {
-      "count": "34/1",
-      "values": [
-       475,
-       465
-      ]
-     },
-     {
-      "count": "40/1",
-      "values": [
-       495,
-       485
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Cotton/Modal",
-    "columns": [
-     "52/48",
-     "60/40"
-    ],
-    "rows": [
-     {
-      "count": "20/1",
-      "values": [
-       400,
-       390
-      ]
-     },
-     {
-      "count": "24/1",
-      "values": [
-       405,
-       395
-      ]
-     },
-     {
-      "count": "30/1",
-      "values": [
-       410,
-       400
-      ]
-     },
-     {
-      "count": "34/1",
-      "values": [
-       420,
-       410
-      ]
-     },
-     {
-      "count": "40/1",
-      "values": [
-       440,
-       430
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Supima/MicroModal 52/48",
-    "columns": [
-     "52/48"
-    ],
-    "rows": [
-     {
-      "count": "20/1",
-      "values": [
-       null
-      ]
-     },
-     {
-      "count": "24/1",
-      "values": [
-       null
-      ]
-     },
-     {
-      "count": "30/1",
-      "values": [
-       600
-      ]
-     },
-     {
-      "count": "34/1",
-      "values": [
-       615
-      ]
-     },
-     {
-      "count": "40/1",
-      "values": [
-       640
-      ]
-     }
-    ]
-   },
-   {
-    "title": "100% Bamboo",
-    "columns": [
-     "RING"
-    ],
-    "rows": [
-     {
-      "count": "20/1",
-      "values": [
-       325
-      ]
-     },
-     {
-      "count": "24/1",
-      "values": [
-       330
-      ]
-     },
-     {
-      "count": "30/1",
-      "values": [
-       335
-      ]
-     },
-     {
-      "count": "34/1",
-      "values": [
-       345
-      ]
-     },
-     {
-      "count": "40/1",
-      "values": [
-       365
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Tencel",
-    "columns": [
-     "A100",
-     "LF"
-    ],
-    "rows": [
-     {
-      "count": "20/1",
-      "values": [
-       575,
-       405
-      ]
-     },
-     {
-      "count": "24/1",
-      "values": [
-       580,
-       410
-      ]
-     },
-     {
-      "count": "30/1",
-      "values": [
-       585,
-       415
-      ]
-     },
-     {
-      "count": "34/1",
-      "values": [
-       600,
-       425
-      ]
-     },
-     {
-      "count": "40/1",
-      "values": [
-       620,
-       445
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Tencel LF/Cotton 48/52",
-    "columns": [
-     "48/52"
-    ],
-    "rows": [
-     {
-      "count": "20/1",
-      "values": [
-       375
-      ]
-     },
-     {
-      "count": "24/1",
-      "values": [
-       380
-      ]
-     },
-     {
-      "count": "30/1",
-      "values": [
-       390
-      ]
-     },
-     {
-      "count": "34/1",
-      "values": [
-       400
-      ]
-     },
-     {
-      "count": "40/1",
-      "values": [
-       420
-      ]
-     }
-    ]
-   },
-   {
-    "title": "100% Birla MicroModal",
-    "columns": [
-     "RING"
-    ],
-    "rows": [
-     {
-      "count": "20/1",
-      "values": [
-       415
-      ]
-     },
-     {
-      "count": "24/1",
-      "values": [
-       420
-      ]
-     },
-     {
-      "count": "30/1",
-      "values": [
-       425
-      ]
-     },
-     {
-      "count": "34/1",
-      "values": [
-       435
-      ]
-     },
-     {
-      "count": "40/1",
-      "values": [
-       455
-      ]
-     }
-    ]
-   },
-   {
-    "title": "100% Polyester",
-    "columns": [
-     "LLT"
-    ],
-    "rows": [
-     {
-      "count": "20/1",
-      "values": [
-       210
-      ]
-     },
-     {
-      "count": "24/1",
-      "values": [
-       215
-      ]
-     },
-     {
-      "count": "30/1",
-      "values": [
-       220
-      ]
-     },
-     {
-      "count": "34/1",
-      "values": [
-       230
-      ]
-     },
-     {
-      "count": "40/1",
-      "values": [
-       250
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Polyester/Viscose 65/35",
-    "columns": [
-     "LLT"
-    ],
-    "rows": [
-     {
-      "count": "20/1",
-      "values": [
-       215
-      ]
-     },
-     {
-      "count": "24/1",
-      "values": [
-       220
-      ]
-     },
-     {
-      "count": "30/1",
-      "values": [
-       225
-      ]
-     },
-     {
-      "count": "34/1",
-      "values": [
-       235
-      ]
-     },
-     {
-      "count": "40/1",
-      "values": [
-       260
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Polyester/Cotton 65/35",
-    "columns": [
-     "LLT"
-    ],
-    "rows": [
-     {
-      "count": "20/1",
-      "values": [
-       245
-      ]
-     },
-     {
-      "count": "24/1",
-      "values": [
-       250
-      ]
-     },
-     {
-      "count": "30/1",
-      "values": [
-       255
-      ]
-     },
-     {
-      "count": "34/1",
-      "values": [
-       265
-      ]
-     },
-     {
-      "count": "40/1",
-      "values": [
-       290
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Cotton/Polyester 60/40",
-    "columns": [
-     "LLT"
-    ],
-    "rows": [
-     {
-      "count": "20/1",
-      "values": [
-       318
-      ]
-     },
-     {
-      "count": "25/1",
-      "values": [
-       323
-      ]
-     },
-     {
-      "count": "30/1",
-      "values": [
-       328
-      ]
-     },
-     {
-      "count": "34/1",
-      "values": [
-       339
-      ]
-     },
-     {
-      "count": "40/1",
-      "values": [
-       358
-      ]
-     }
-    ]
-   }
-  ]
- }
 }

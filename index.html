@@ -503,7 +503,7 @@ html.dark #career-date-tabs button:not(.bg-emerald-600) span,html.dark #career-c
     <script>
     (function () {
       var items = [
-        '🧶 ஜனவரி 2027 நூல் விலை: Cotton 30s VL ₹334/kg (ex-mill, GST கூடுதல்)',
+        '🧶 ஜனவரி 2027 நூல் விலை: SSM Group Cotton 30s VL ₹341/kg (GST உட்பட) · Sulochana Mill ₹351/kg (GST உட்பட)',
         '💼 வேலைவாய்ப்புகள் (3 நாட்கள்): <span class="hl-jobs-count">450</span> காலியிடங்கள் — Career பிரிவில் பாருங்கள்',
         '🏛 திருப்பூர் முக்கிய எண்கள்: Police, Fire, Hospital முக்கிய எண்கள் ஒரே இடத்தில்',
         '📰 தினமும் திருப்பூர் ஜவுளிச் செய்திகள் + நூல் விலை நிலவரம்',
@@ -888,8 +888,8 @@ html.dark #career-date-tabs button:not(.bg-emerald-600) span,html.dark #career-c
         function findRow(list, pred) { for (var i = 0; i < list.length; i++) if (pred(list[i])) return list[i]; return null; }
         var lines = [];
         var c30 = findRow(rows, function(r){ return r.count === '30s'; });
-        if (c30 && c30.vl != null) lines.push(['Cotton 30s VL (ex-mill, GST கூடுதல்)', money(c30.vl)]);
-        if (c30 && c30.rl != null) lines.push(['Cotton 30s RL (ex-mill, GST கூடுதல்)', money(c30.rl)]);
+        if (c30 && c30.vl != null) lines.push(['SSM Group Cotton 30s VL (GST உட்பட)', money(c30.vl)]);
+        if (c30 && c30.rl != null) lines.push(['SSM Group Cotton 30s RL (GST உட்பட)', money(c30.rl)]);
         var oeT = findRow(oeTables, function(t){ return /Platinum/.test(t.title || ''); });
         var oe20 = oeT ? findRow(oeT.rows || [], function(r){ return r.label === '20s OE'; }) : null;
         if (oe20 && oe20.values && oe20.values[0] != null) lines.push(['20s OE (GST உட்பட)', money(oe20.values[0])]);
@@ -949,6 +949,7 @@ html.dark #career-date-tabs button:not(.bg-emerald-600) span,html.dark #career-c
         return h + '</div>';
       }
       yarnHtml += yarnSectionHead('cotton-yarn', 'Cotton Yarn — பருத்தி நூல்', 'அழுத்தினால் அனைத்து பருத்தி நூல் விலைகளும் தெரியும் · GST / ex-mill நிலை அட்டவணையில் உள்ளது', cottonTables.length + 1, true);
+      yarnHtml += '<h5 class="text-[13px] font-extrabold">SSM Group — Cotton, January 2027</h5><p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">“SSM Group: January rate change illa, December rate-e.” ₹/kg, GST உட்பட</p>';
       yarnHtml += '<div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-800">' +
         '<table class="w-full min-w-[280px] text-[12px] sm:text-sm">' +
         '<thead><tr class="bg-slate-100 dark:bg-slate-950/70 text-left">' +
