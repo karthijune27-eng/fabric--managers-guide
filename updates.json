@@ -109,17 +109,259 @@
   "title_ta": "திருப்பூர் செய்திகள்",
   "yarn_rates": {
     "as_of": "2027-01",
-    "reported_on": "2027-01-01",
+    "reported_on": "2027-01-02",
     "source_name": "",
     "source_url": "",
     "unit": "₹/kg (GST உட்பட)",
-    "note_ta": "“SSM Group: January rate change illa, December rate-e.” மேலே உள்ள SSM Group Cotton விலைகள் ஜனவரி 2027-க்கும் அதே விலை, ஒரு கிலோவுக்கு (₹/kg), GST உட்பட. கீழே Sulochana Mill மற்றும் KPR Mill Limited ஜனவரி 2027 விலைகள் தனியாக உள்ளன. வாங்கும் முன் இன்றைய விலையை உறுதி செய்யவும்.",
+    "note_ta": "ஜனவரி 2027 பருத்தி நூல் விலைகள் டிசம்பர் விலையிலேயே தொடர்கின்றன. மேலே உள்ள பருத்தி விலைகள் ஒரு கிலோவுக்கு (₹/kg), GST உட்பட. கீழே ஜனவரி 2027-க்கான மற்ற பருத்தி, OE, மெலாஞ்ச் மற்றும் பாலி காட்டன் விலைகள் தனித்தனி அட்டவணைகளில் உள்ளன. வாங்கும் முன் இன்றைய விலையை உறுதி செய்யவும்.",
     "added_tables": [
       {
-        "title": "Sulochana Mill — Cotton Greige/Kora, January 2027",
+        "title": "OE நூல் — 4 Star / 5 Star, ஜனவரி 2027 | OE Yarn — 4 Star / 5 Star, January 2027",
+        "section": "oe",
+        "note_ta": "₹/kg · GST உட்பட · ஜனவரி 2027",
+        "note_en": "₹/kg · incl. GST · January 2027",
+        "label_head": "Count",
+        "columns": [
+          "4 STAR",
+          "5 STAR"
+        ],
+        "rows": [
+          {
+            "label": "16s OE",
+            "values": [
+              211,
+              219
+            ]
+          },
+          {
+            "label": "20s OE",
+            "values": [
+              216,
+              224
+            ]
+          },
+          {
+            "label": "25s OE",
+            "values": [
+              236,
+              244
+            ]
+          }
+        ]
+      },
+      {
+        "title": "மெலாஞ்ச் நூல் — ஜனவரி 2027 | Melange Yarn — January 2027",
+        "section": "melange",
+        "note_ta": "₹/kg · 01/01/2027 விலைப் பட்டியல் · GST நிலையை வாங்கும் முன் உறுதி செய்யவும்",
+        "note_en": "₹/kg · price list dated 01/01/2027 · confirm GST position before buying",
+        "label_head": "Shade",
+        "columns": [
+          "20s",
+          "25s",
+          "30s",
+          "34s",
+          "40s"
+        ],
+        "rows": [
+          {
+            "label": "Ecru 98.5/1.5",
+            "values": [
+              317,
+              330,
+              335,
+              348,
+              363
+            ]
+          },
+          {
+            "label": "Lt Grey 93/7",
+            "values": [
+              319,
+              332,
+              337,
+              350,
+              365
+            ]
+          },
+          {
+            "label": "Dk Grey 88/12",
+            "values": [
+              319,
+              332,
+              337,
+              350,
+              365
+            ]
+          },
+          {
+            "label": "Andhra 55/45",
+            "values": [
+              371,
+              379,
+              384,
+              397,
+              412
+            ]
+          },
+          {
+            "label": "Charcoal 35/65",
+            "values": [
+              389,
+              397,
+              402,
+              415,
+              427
+            ]
+          },
+          {
+            "label": "Combed Slub",
+            "values": [
+              345,
+              354,
+              366,
+              378,
+              394
+            ]
+          }
+        ]
+      },
+      {
+        "title": "பாலி காட்டன் நூல் — ஜனவரி 2027 | Poly Cotton Yarn — January 2027",
+        "section": "blend",
+        "note_ta": "₹/kg · 01/01/2027 விலைப் பட்டியல் · GST நிலையை வாங்கும் முன் உறுதி செய்யவும்",
+        "note_en": "₹/kg · price list dated 01/01/2027 · confirm GST position before buying",
+        "label_head": "Blend",
+        "columns": [
+          "20s",
+          "25s",
+          "30s",
+          "34s",
+          "40s"
+        ],
+        "rows": [
+          {
+            "label": "C 60% / P 40% Semi",
+            "values": [
+              293,
+              297,
+              303,
+              315,
+              333
+            ]
+          },
+          {
+            "label": "C 60% / P 40% Combed",
+            "values": [
+              308,
+              313,
+              318,
+              330,
+              349
+            ]
+          },
+          {
+            "label": "P 65% / C 35% Semi",
+            "values": [
+              257,
+              261,
+              267,
+              279,
+              297
+            ]
+          },
+          {
+            "label": "P 65% / C 35% Combed",
+            "values": [
+              272,
+              277,
+              282,
+              294,
+              313
+            ]
+          },
+          {
+            "label": "C 80% / P 20% Semi",
+            "values": [
+              318,
+              323,
+              328,
+              340,
+              359
+            ]
+          },
+          {
+            "label": "C 80% / P 20% Combed",
+            "values": [
+              333,
+              338,
+              343,
+              355,
+              374
+            ]
+          },
+          {
+            "label": "C 52% / P 48% Semi",
+            "values": [
+              281,
+              287,
+              292,
+              304,
+              323
+            ]
+          },
+          {
+            "label": "C 52% / P 48% Combed",
+            "values": [
+              296,
+              302,
+              307,
+              319,
+              338
+            ]
+          }
+        ]
+      },
+      {
+        "title": "பருத்தி Semi நூல் — முன்பணம் செலுத்தும் விலை, ஜனவரி 2027 | Cotton Semi Yarn — Advance Payment, January 2027",
         "section": "cotton",
-        "note_ta": "“Sulochana Mill rate: Cotton GST உட்பட.” ₹/kg · ஜனவரி 1–15, 2027 வரை · Compact +₹5/kg, Slub +₹20/kg (GST-க்கு முன்)",
-        "note_en": "“Sulochana Mill rate: Cotton incl. GST.” ₹/kg · valid 1–15 Jan 2027 · Compact +₹5/kg, Slub +₹20/kg before GST",
+        "note_ta": "₹/kg · GST கூடுதல் · முன்பணம் செலுத்தும் நிபந்தனை",
+        "note_en": "₹/kg · GST extra · advance payment terms",
+        "label_head": "Count",
+        "columns": [
+          "Semi (₹/kg, GST கூடுதல்)"
+        ],
+        "rows": [
+          {
+            "label": "25s",
+            "values": [
+              293
+            ]
+          },
+          {
+            "label": "30s",
+            "values": [
+              300
+            ]
+          },
+          {
+            "label": "34s",
+            "values": [
+              307
+            ]
+          },
+          {
+            "label": "40s",
+            "values": [
+              317
+            ]
+          }
+        ]
+      },
+      {
+        "title": "பருத்தி நூல் — Greige/Kora, ஜனவரி 2027 | Cotton Greige/Kora, January 2027",
+        "section": "cotton",
+        "note_ta": "₹/kg · GST உட்பட · ஜனவரி 1–15, 2027 வரை",
+        "note_en": "₹/kg · incl. GST · valid 1–15 Jan 2027",
         "label_head": "Count",
         "columns": [
           "VL",
@@ -176,10 +418,10 @@
         ]
       },
       {
-        "title": "KPR Mill Limited — Cotton Yarn, January 2027",
+        "title": "பருத்தி நூல் — Semi Combed / Combed / Compact / RL / Organic, ஜனவரி 2027 | Cotton Yarn, January 2027",
         "section": "cotton",
-        "note_ta": "“KPR Mill Limited rate: Cotton GST உட்பட.” ₹/kg · ஜனவரி 2027 · வாங்கும் முன் இன்றைய விலையை உறுதி செய்யவும்",
-        "note_en": "“KPR Mill Limited rate: Cotton incl. GST.” ₹/kg · January 2027 · confirm today's rate before buying",
+        "note_ta": "₹/kg · GST உட்பட · ஜனவரி 2027 · வாங்கும் முன் இன்றைய விலையை உறுதி செய்யவும்",
+        "note_en": "₹/kg · incl. GST · January 2027 · confirm today's rate before buying",
         "label_head": "Count",
         "columns": [
           "Semi Combed",
@@ -262,10 +504,10 @@
         ]
       },
       {
-        "title": "Sulochana Mill — Cotton/Polyester 60/40, January 2027",
+        "title": "பருத்தி/பாலியஸ்டர் 60/40, ஜனவரி 2027 | Cotton/Polyester 60/40, January 2027",
         "section": "blend",
-        "note_ta": "“Sulochana Mill rate: 60/40 ex-mill, GST கூடுதல்.” ₹/kg · ஜனவரி 1–15, 2027 வரை",
-        "note_en": "“Sulochana Mill rate: 60/40 ex-mill, GST extra.” ₹/kg · valid 1–15 Jan 2027",
+        "note_ta": "₹/kg · ex-mill, GST கூடுதல் · ஜனவரி 1–15, 2027 வரை",
+        "note_en": "₹/kg · ex-mill, GST extra · valid 1–15 Jan 2027",
         "label_head": "Count",
         "columns": [
           "₹/kg (ex-mill, GST கூடுதல்)"
@@ -340,9 +582,9 @@
         "section": "oe"
       },
       {
-        "title": "Sulochana Mill — Melange Yarns, January 2027",
-        "note_ta": "“Sulochana Mill rate: Melange ex-mill, GST கூடுதல்.” ₹/kg · ஜனவரி 1–15, 2027 வரை செல்லும்",
-        "note_en": "“Sulochana Mill rate: Melange ex-mill, GST extra.” ₹/kg · valid 1–15 Jan 2027",
+        "title": "மெலாஞ்ச் நூல், ஜனவரி 2027 | Melange Yarns, January 2027",
+        "note_ta": "₹/kg · ex-mill, GST கூடுதல் · ஜனவரி 1–15, 2027 வரை",
+        "note_en": "₹/kg · ex-mill, GST extra · valid 1–15 Jan 2027",
         "label_head": "Shade",
         "columns": [
           "20s",
